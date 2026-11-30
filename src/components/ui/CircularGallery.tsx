@@ -95,7 +95,7 @@ const CircularGallery = React.forwardRef<HTMLDivElement, CircularGalleryProps>(
     const handlePointerMove = (e: React.PointerEvent) => {
       if (!isDraggingRef.current) return;
       const deltaX = e.clientX - startXRef.current;
-      setRotation(startRotationRef.current - deltaX * 0.35);
+      setRotation(startRotationRef.current + deltaX * 0.35);
     };
 
     const handlePointerUp = () => {

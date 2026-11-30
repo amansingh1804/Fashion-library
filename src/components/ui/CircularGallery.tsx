@@ -28,17 +28,17 @@ export interface CircularGalleryProps extends HTMLAttributes<HTMLDivElement> {
   items: GalleryItem[];
   /** Controls how far the items are from the center. */
   radius?: number;
-  /** Controls the speed of auto-rotation when not scrolling. */
+  /** Controls the speed of auto-rotation. */
   autoRotateSpeed?: number;
+  /** Whether page scroll should rotate the gallery (default: false to prevent automatic horizontal scroll trigger) */
+  scrollRotate?: boolean;
   onItemClick?: (item: GalleryItem) => void;
 }
 
 const CircularGallery = React.forwardRef<HTMLDivElement, CircularGalleryProps>(
-  ({ items, className, radius = 540, autoRotateSpeed = 0.04, onItemClick, ...props }, ref) => {
+  ({ items, className, radius = 540, autoRotateSpeed = 0.04, scrollRotate = false, onItemClick, ...props }, ref) => {
     const [rotation, setRotation] = useState(0);
-    const [isScrolling, setIsScrolling] = useState(false);
     const [effectiveRadius, setEffectiveRadius] = useState(radius);
-    const scrollTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
     const animationFrameRef = useRef<number | null>(null);
     const containerRef = useRef<HTMLDivElement | null>(null);
     const isDraggingRef = useRef(false);
@@ -61,19 +61,14 @@ const CircularGallery = React.forwardRef<HTMLDivElement, CircularGalleryProps>(
       return () => window.removeEventListener('resize', updateRadius);
     }, [radius]);
 
-    // Handle scroll-based rotation linked to document/section scroll
+    // Optional scroll-based rotation (disabled by default so page scrolling does not trigger horizontal rotation)
     useEffect(() => {
-      const handleScroll = () => {
-        setIsScrolling(true);
-        if (scrollTimeoutRef.current) {
-          clearTimeout(scrollTimeoutRef.current);
-        }
+      if (!scrollRotate) return;
 
-        // Calculate progress relative to container or window
+      const handleScroll = () => {
         if (containerRef.current) {
           const rect = containerRef.current.getBoundingClientRect();
           const viewH = window.innerHeight;
-          // Progress when container is in view
           const progress = 1 - (rect.bottom / (viewH + rect.height));
           setRotation(progress * 420);
         } else {
@@ -81,20 +76,13 @@ const CircularGallery = React.forwardRef<HTMLDivElement, CircularGalleryProps>(
           const scrollProgress = scrollableHeight > 0 ? window.scrollY / scrollableHeight : 0;
           setRotation(scrollProgress * 360);
         }
-
-        scrollTimeoutRef.current = setTimeout(() => {
-          setIsScrolling(false);
-        }, 120);
       };
 
       window.addEventListener('scroll', handleScroll, { passive: true });
       return () => {
         window.removeEventListener('scroll', handleScroll);
-        if (scrollTimeoutRef.current) {
-          clearTimeout(scrollTimeoutRef.current);
-        }
       };
-    }, []);
+    }, [scrollRotate]);
 
     // Pointer drag / swipe rotation for interactive exploration
     const handlePointerDown = (e: React.PointerEvent) => {
@@ -114,10 +102,10 @@ const CircularGallery = React.forwardRef<HTMLDivElement, CircularGalleryProps>(
       isDraggingRef.current = false;
     };
 
-    // Effect for auto-rotation when not scrolling or dragging
+    // Effect for auto-rotation when not dragging
     useEffect(() => {
       const autoRotate = () => {
-        if (!isScrolling && !isDraggingRef.current) {
+        if (!isDraggingRef.current) {
           setRotation(prev => prev + autoRotateSpeed);
         }
         animationFrameRef.current = requestAnimationFrame(autoRotate);
@@ -130,7 +118,7 @@ const CircularGallery = React.forwardRef<HTMLDivElement, CircularGalleryProps>(
           cancelAnimationFrame(animationFrameRef.current);
         }
       };
-    }, [isScrolling, autoRotateSpeed]);
+    }, [autoRotateSpeed]);
 
     const anglePerItem = 360 / items.length;
     

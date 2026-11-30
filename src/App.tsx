@@ -429,7 +429,7 @@ export default function App() {
                 photo: { url: f.image, text: f.title },
               }))}
               radius={520}
-              autoRotateSpeed={0.03}
+              slideInterval={3500}
               onItemClick={(item) => {
                 const found = films.find((f) => f.id === item.id || f.title === item.common);
                 if (found) setSelectedFilm(found);

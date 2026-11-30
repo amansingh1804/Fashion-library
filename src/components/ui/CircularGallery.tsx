@@ -28,22 +28,27 @@ export interface CircularGalleryProps extends HTMLAttributes<HTMLDivElement> {
   items: GalleryItem[];
   /** Controls how far the items are from the center. */
   radius?: number;
-  /** Controls the speed of auto-rotation. */
-  autoRotateSpeed?: number;
-  /** Whether page scroll should rotate the gallery (default: false to prevent automatic horizontal scroll trigger) */
+  /** Pause duration on each card in milliseconds (default: 3500ms = 3.5s) */
+  slideInterval?: number;
+  /** Whether auto-slide is enabled (default: true) */
+  autoSlide?: boolean;
+  /** Whether page scroll should rotate the gallery (default: false) */
   scrollRotate?: boolean;
   onItemClick?: (item: GalleryItem) => void;
 }
 
 const CircularGallery = React.forwardRef<HTMLDivElement, CircularGalleryProps>(
-  ({ items, className, radius = 540, autoRotateSpeed = 0.04, scrollRotate = false, onItemClick, ...props }, ref) => {
+  ({ items, className, radius = 540, slideInterval = 3500, autoSlide = true, scrollRotate = false, onItemClick, ...props }, ref) => {
     const [rotation, setRotation] = useState(0);
     const [effectiveRadius, setEffectiveRadius] = useState(radius);
-    const animationFrameRef = useRef<number | null>(null);
     const containerRef = useRef<HTMLDivElement | null>(null);
     const isDraggingRef = useRef(false);
     const startXRef = useRef(0);
     const startRotationRef = useRef(0);
+    const currentIndexRef = useRef(0);
+    const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+    const anglePerItem = 360 / Math.max(1, items.length);
 
     // Responsive radius adjustment
     useEffect(() => {
@@ -61,7 +66,7 @@ const CircularGallery = React.forwardRef<HTMLDivElement, CircularGalleryProps>(
       return () => window.removeEventListener('resize', updateRadius);
     }, [radius]);
 
-    // Optional scroll-based rotation (disabled by default so page scrolling does not trigger horizontal rotation)
+    // Optional scroll-based rotation
     useEffect(() => {
       if (!scrollRotate) return;
 
@@ -84,6 +89,27 @@ const CircularGallery = React.forwardRef<HTMLDivElement, CircularGalleryProps>(
       };
     }, [scrollRotate]);
 
+    // Stepped card-by-card slide: wait slideInterval (3.5s) on each card, then animate to next
+    useEffect(() => {
+      if (!autoSlide) return;
+
+      const scheduleNext = () => {
+        timerRef.current = setTimeout(() => {
+          if (!isDraggingRef.current) {
+            currentIndexRef.current += 1;
+            setRotation(-currentIndexRef.current * anglePerItem);
+          }
+          scheduleNext();
+        }, slideInterval);
+      };
+
+      scheduleNext();
+
+      return () => {
+        if (timerRef.current) clearTimeout(timerRef.current);
+      };
+    }, [autoSlide, slideInterval, anglePerItem]);
+
     // Pointer drag / swipe rotation for interactive exploration
     const handlePointerDown = (e: React.PointerEvent) => {
       isDraggingRef.current = true;
@@ -99,28 +125,13 @@ const CircularGallery = React.forwardRef<HTMLDivElement, CircularGalleryProps>(
     };
 
     const handlePointerUp = () => {
+      if (!isDraggingRef.current) return;
       isDraggingRef.current = false;
+      // Snap to nearest card upon release
+      const nearestIdx = Math.round(-rotation / anglePerItem);
+      currentIndexRef.current = nearestIdx;
+      setRotation(-nearestIdx * anglePerItem);
     };
-
-    // Effect for auto-rotation when not dragging
-    useEffect(() => {
-      const autoRotate = () => {
-        if (!isDraggingRef.current) {
-          setRotation(prev => prev + autoRotateSpeed);
-        }
-        animationFrameRef.current = requestAnimationFrame(autoRotate);
-      };
-
-      animationFrameRef.current = requestAnimationFrame(autoRotate);
-
-      return () => {
-        if (animationFrameRef.current) {
-          cancelAnimationFrame(animationFrameRef.current);
-        }
-      };
-    }, [autoRotateSpeed]);
-
-    const anglePerItem = 360 / items.length;
     
     return (
       <div
@@ -147,7 +158,7 @@ const CircularGallery = React.forwardRef<HTMLDivElement, CircularGalleryProps>(
           style={{
             transform: `rotateY(${rotation}deg)`,
             transformStyle: 'preserve-3d',
-            transition: isDraggingRef.current ? 'none' : 'transform 0.1s ease-out',
+            transition: isDraggingRef.current ? 'none' : 'transform 0.85s cubic-bezier(0.2, 0.8, 0.25, 1)',
           }}
         >
           {items.map((item, i) => {

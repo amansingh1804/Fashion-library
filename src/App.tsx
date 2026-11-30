@@ -8,6 +8,7 @@ import StrobeDivaFooter from "./components/StrobeDivaFooter";
 import MediaEditorialSection from "./components/MediaEditorialSection";
 import LibraryVideoSection from "./components/LibraryVideoSection";
 import Auralis from "./components/ui/Auralis";
+import CircularGallery, { type GalleryItem } from "./components/ui/CircularGallery";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -131,8 +132,6 @@ export default function App() {
   const root = useRef<HTMLDivElement>(null);
   const hero = useRef<HTMLElement>(null);
   const video = useRef<HTMLVideoElement>(null);
-  const filmSection = useRef<HTMLElement>(null);
-  const filmTrack = useRef<HTMLDivElement>(null);
   const citySection = useRef<HTMLElement>(null);
   const cityTrack = useRef<HTMLDivElement>(null);
   const [catalogueIndex, setCatalogueIndex] = useState(0);
@@ -171,22 +170,6 @@ export default function App() {
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reduced) return;
     const ctx = gsap.context(() => {
-      if (filmSection.current && filmTrack.current) {
-        const distance = () => Math.max(0, filmTrack.current!.scrollWidth - window.innerWidth + 60);
-        gsap.to(filmTrack.current, {
-          x: () => -distance(),
-          ease: "none",
-          scrollTrigger: {
-            trigger: filmSection.current,
-            start: "top top",
-            end: () => `+=${distance() + window.innerWidth * 0.7}`,
-            scrub: 0.7,
-            pin: true,
-            invalidateOnRefresh: true,
-          },
-        });
-      }
-
       gsap.utils.toArray<HTMLElement>(".reveal").forEach((element) => {
         gsap.from(element, {
           y: 70,
@@ -417,10 +400,10 @@ export default function App() {
         {/* Full Viewport Library Video Section */}
         <LibraryVideoSection id="top" />
 
-        <section ref={filmSection} id="films" className="films">
-          <div className="section-intro">
+        <section id="films" className="films relative min-h-[90vh] py-16 flex flex-col justify-between overflow-hidden">
+          <div className="section-intro relative z-20">
             <div>
-              <p className="eyebrow">01 / Moving image</p>
+              <p className="eyebrow" style={{ color: "#c6a36a" }}>01 / Moving image</p>
               <h2>
                 FOUNDER
                 <br />
@@ -432,26 +415,26 @@ export default function App() {
               one city and one uncompromising vision at a time.
             </p>
           </div>
-          <div ref={filmTrack} className="film-track">
-            {films.map((film, index) => (
-              <article
-                className="film-card group cursor-pointer"
-                key={film.title}
-                onClick={() => setSelectedFilm(film)}
-              >
-                <img src={film.image} alt={film.title} />
-                <span className="film-number">0{index + 1}</span>
-                <span className="film-tag-pill">{film.founder}</span>
-                <div className="film-meta">
-                  <div className="film-meta-header">
-                    <span className="film-role">{film.role}</span>
-                    <span className="film-city-badge">{film.city}</span>
-                  </div>
-                  <h3>{film.title}</h3>
-                  <p className="film-tagline">{film.tagline}</p>
-                </div>
-              </article>
-            ))}
+          <div className="w-full h-[520px] sm:h-[580px] md:h-[640px] relative z-10 my-4">
+            <CircularGallery
+              items={films.map((f) => ({
+                id: f.id,
+                common: f.title,
+                binomial: f.founder,
+                role: f.role,
+                city: f.city,
+                tagline: f.tagline,
+                summary: f.summary,
+                tags: f.tags,
+                photo: { url: f.image, text: f.title },
+              }))}
+              radius={520}
+              autoRotateSpeed={0.03}
+              onItemClick={(item) => {
+                const found = films.find((f) => f.id === item.id || f.title === item.common);
+                if (found) setSelectedFilm(found);
+              }}
+            />
           </div>
         </section>
 

@@ -610,10 +610,9 @@ main,
 }
 
 .films {
-  min-height: 100vh;
-  height: 100vh;
+  min-height: 90vh;
   background: transparent !important;
-  padding: 80px 0 20px;
+  padding: 80px 0 40px;
   overflow: hidden;
   display: flex;
   flex-direction: column;
@@ -1402,10 +1401,10 @@ main,
     margin-top: 35px;
   }
   .films {
-    height: 100vh !important;
-    min-height: 100vh !important;
+    height: auto !important;
+    min-height: 85vh !important;
     overflow: hidden !important;
-    padding: 70px 0 20px !important;
+    padding: 60px 0 30px !important;
     display: flex !important;
     flex-direction: column !important;
     justify-content: space-between !important;

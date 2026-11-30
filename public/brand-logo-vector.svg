@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 84" width="100%" height="100%" fill="none">
+  <!-- FL Monogram -->
+  <g fill="currentColor">
+    <!-- F -->
+    <path d="M 68 18 H 116 V 26 H 82 V 42 H 108 V 49 H 82 V 70 H 70 V 18 Z" />
+    <!-- Serif on F top left & bottom -->
+    <path d="M 62 18 H 82 V 22 H 62 Z M 64 67 H 86 V 71 H 64 Z" />
+    
+    <!-- L interlocking/overlapping -->
+    <path d="M 102 24 H 114 V 64 H 144 V 71 H 96 V 67 H 102 V 24 Z" />
+    <path d="M 96 24 H 118 V 27 H 96 Z" />
+  </g>
+
+  <!-- THE FASHION LIBRARY subtext -->
+  <text
+    x="140"
+    y="80"
+    text-anchor="middle"
+    fill="currentColor"
+    font-family="'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif"
+    font-size="6.8"
+    font-weight="600"
+    letter-spacing="4.8"
+  >
+    THE FASHION LIBRARY
+  </text>
+</svg>

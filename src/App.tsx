@@ -492,15 +492,15 @@ export default function App() {
 
         <section id="about" className="founder">
           <div className="founder-image reveal">
-            <img src="/images/founder.png" alt="Amara Okafor, founder of The Fashion Library" />
-            <span>Portrait, Lagos 2024</span>
+            <img src="/images/founder.png" alt="Shalika Sharma, founder of The Fashion Library" />
+            <span>Portrait, 2024</span>
           </div>
           <div className="founder-copy reveal">
-            <p className="eyebrow dark">05 / A note from the founder</p>
+            <p className="eyebrow" style={{ color: "#c6a36a" }}>05 / A note from the founder</p>
             <h2>
-              AMARA
+              SHALIKA
               <br />
-              <em>OKAFOR</em>
+              <em>SHARMA</em>
             </h2>
             <p className="founder-lede">
               “The archive isn’t about looking back. It is a way to make sure the future remembers
@@ -512,7 +512,7 @@ export default function App() {
                 independent fashion live when the season is over?
               </p>
               <p>
-                Amara created a living institution—part cinema, part publishing house, part
+                Shalika created a living institution—part cinema, part publishing house, part
                 gathering place—to preserve the voices shaping our visual culture.
               </p>
             </div>

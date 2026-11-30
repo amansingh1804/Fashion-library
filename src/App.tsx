@@ -400,7 +400,7 @@ export default function App() {
         {/* Full Viewport Library Video Section */}
         <LibraryVideoSection id="top" />
 
-        <section id="films" className="films relative min-h-[95vh] py-12 md:py-20 flex flex-col justify-between overflow-hidden bg-black/90">
+        <section id="films" className="films relative min-h-[90vh] py-16 flex flex-col justify-between overflow-hidden">
           <div className="section-intro relative z-20">
             <div>
               <p className="eyebrow" style={{ color: "#c6a36a" }}>01 / Moving image</p>
@@ -415,7 +415,7 @@ export default function App() {
               one city and one uncompromising vision at a time.
             </p>
           </div>
-          <div className="w-full relative z-10 my-4 flex items-center justify-center">
+          <div className="w-full h-[520px] sm:h-[580px] md:h-[640px] relative z-10 my-4">
             <CircularGallery
               items={films.map((f) => ({
                 id: f.id,
@@ -428,8 +428,8 @@ export default function App() {
                 tags: f.tags,
                 photo: { url: f.image, text: f.title },
               }))}
-              radius={460}
-              autoRotateSpeed={0.02}
+              radius={520}
+              autoRotateSpeed={0.03}
               onItemClick={(item) => {
                 const found = films.find((f) => f.id === item.id || f.title === item.common);
                 if (found) setSelectedFilm(found);

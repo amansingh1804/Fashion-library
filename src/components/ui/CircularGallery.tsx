@@ -44,6 +44,8 @@ const CircularGallery = React.forwardRef<HTMLDivElement, CircularGalleryProps>(
     const containerRef = useRef<HTMLDivElement | null>(null);
     const isDraggingRef = useRef(false);
     const startXRef = useRef(0);
+    const startYRef = useRef(0);
+    const startTimeRef = useRef(0);
     const startRotationRef = useRef(0);
     const currentIndexRef = useRef(0);
     const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -110,10 +112,12 @@ const CircularGallery = React.forwardRef<HTMLDivElement, CircularGalleryProps>(
       };
     }, [autoSlide, slideInterval, anglePerItem]);
 
-    // Pointer drag / swipe rotation for interactive exploration
+    // Pointer drag / swipe rotation with mobile fling / threshold detection
     const handlePointerDown = (e: React.PointerEvent) => {
       isDraggingRef.current = true;
       startXRef.current = e.clientX;
+      startYRef.current = e.clientY;
+      startTimeRef.current = Date.now();
       startRotationRef.current = rotation;
       (e.target as HTMLElement).setPointerCapture?.(e.pointerId);
     };
@@ -121,16 +125,35 @@ const CircularGallery = React.forwardRef<HTMLDivElement, CircularGalleryProps>(
     const handlePointerMove = (e: React.PointerEvent) => {
       if (!isDraggingRef.current) return;
       const deltaX = e.clientX - startXRef.current;
-      setRotation(startRotationRef.current + deltaX * 0.35);
+      // In phone view, increase sensitivity so gentle drag moves clearly
+      const sensitivity = window.innerWidth < 640 ? 0.45 : 0.35;
+      setRotation(startRotationRef.current + deltaX * sensitivity);
     };
 
-    const handlePointerUp = () => {
+    const handlePointerUp = (e: React.PointerEvent) => {
       if (!isDraggingRef.current) return;
       isDraggingRef.current = false;
-      // Snap to nearest card upon release
-      const nearestIdx = Math.round(-rotation / anglePerItem);
-      currentIndexRef.current = nearestIdx;
-      setRotation(-nearestIdx * anglePerItem);
+
+      const deltaX = e.clientX - startXRef.current;
+      const deltaTime = Date.now() - startTimeRef.current;
+      const velocity = deltaX / Math.max(1, deltaTime); // px per ms
+
+      let targetIdx = currentIndexRef.current;
+
+      // Quick flick or significant swipe (> 35px or velocity > 0.25px/ms)
+      if (deltaX > 35 || velocity > 0.25) {
+        // Swiped right -> rotate clockwise, show previous card
+        targetIdx -= 1;
+      } else if (deltaX < -35 || velocity < -0.25) {
+        // Swiped left -> rotate counter-clockwise, show next card
+        targetIdx += 1;
+      } else {
+        // Subtle move -> snap to nearest card
+        targetIdx = Math.round(-rotation / anglePerItem);
+      }
+
+      currentIndexRef.current = targetIdx;
+      setRotation(-targetIdx * anglePerItem);
     };
     
     return (
@@ -143,10 +166,10 @@ const CircularGallery = React.forwardRef<HTMLDivElement, CircularGalleryProps>(
         role="region"
         aria-label="Circular 3D Gallery"
         className={cn(
-          "relative w-full h-full flex items-center justify-center cursor-grab active:cursor-grabbing select-none",
+          "relative w-full h-full flex items-center justify-center cursor-grab active:cursor-grabbing select-none touch-pan-y",
           className
         )}
-        style={{ perspective: '2200px' }}
+        style={{ perspective: '2200px', touchAction: 'pan-y' }}
         onPointerDown={handlePointerDown}
         onPointerMove={handlePointerMove}
         onPointerUp={handlePointerUp}

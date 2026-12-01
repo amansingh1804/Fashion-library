@@ -415,7 +415,7 @@ export default function App() {
               one city and one uncompromising vision at a time.
             </p>
           </div>
-          <div className="w-full h-[520px] sm:h-[580px] md:h-[640px] relative z-10 my-4">
+          <div className="w-full h-[540px] sm:h-[580px] md:h-[620px] relative z-10 my-4">
             <CircularGallery
               items={films.map((f) => ({
                 id: f.id,
@@ -428,8 +428,8 @@ export default function App() {
                 tags: f.tags,
                 photo: { url: f.image, text: f.title },
               }))}
-              radius={520}
-              slideInterval={3500}
+              initialStop={0}
+              autoSpinDefault={false}
               onItemClick={(item) => {
                 const found = films.find((f) => f.id === item.id || f.title === item.common);
                 if (found) setSelectedFilm(found);

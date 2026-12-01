@@ -9,6 +9,7 @@ import MediaEditorialSection from "./components/MediaEditorialSection";
 import LibraryVideoSection from "./components/LibraryVideoSection";
 import Auralis from "./components/ui/Auralis";
 import CircularGallery, { type GalleryItem } from "./components/ui/CircularGallery";
+import BookPopupMenu from "./components/BookPopupMenu";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -170,13 +171,15 @@ export default function App() {
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reduced) return;
     const ctx = gsap.context(() => {
-      gsap.utils.toArray<HTMLElement>(".reveal").forEach((element) => {
+      gsap.utils.toArray<HTMLElement>(".reveal").forEach((element, idx) => {
         gsap.from(element, {
-          y: 70,
+          y: 34,
           opacity: 0,
-          duration: 1.1,
+          duration: 0.9,
+          delay: (idx % 3) * 0.06,
           ease: "power3.out",
-          scrollTrigger: { trigger: element, start: "top 88%" },
+          clearProps: "transform",
+          scrollTrigger: { trigger: element, start: "top 90%", once: true },
         });
       });
     }, root);
@@ -199,9 +202,8 @@ export default function App() {
         />
       </div>
       <header
-        className={`editorial-header ${headerVisible ? "header-visible" : "header-hidden"} ${
-          isAtTop ? "header-at-top" : "header-scrolled"
-        }`}
+        className={`editorial-header ${headerVisible ? "header-visible" : "header-hidden"} ${isAtTop ? "header-at-top" : "header-scrolled"
+          }`}
       >
         <div className="editorial-header-inner">
           {/* Left: Brand Identity with Brand Logo */}
@@ -302,108 +304,17 @@ export default function App() {
         </div>
       </header>
 
-      {/* Fullscreen Editorial Drawer Menu */}
-      <div
-        className={`editorial-drawer-overlay ${menuOpen ? "drawer-open" : "drawer-closed"}`}
-        onClick={() => setMenuOpen(false)}
-      >
-        <div
-          className="editorial-drawer-content"
-          onClick={(e) => e.stopPropagation()}
-        >
-          <div className="drawer-top-bar">
-            <img
-              src="/brand-logo.png"
-              alt="The Fashion Library"
-              className="drawer-logo"
-            />
-            <button
-              type="button"
-              className="drawer-close-btn"
-              onClick={() => setMenuOpen(false)}
-              aria-label="Close menu"
-            >
-              &times;
-            </button>
-          </div>
-
-          <div className="drawer-nav-grid">
-            <nav className="drawer-nav-links" aria-label="Main Drawer Navigation">
-              <span className="drawer-section-label">Index &amp; Navigation</span>
-              <a
-                href="#top"
-                className="drawer-nav-item"
-                onClick={() => setMenuOpen(false)}
-              >
-                <span className="drawer-num">00</span>
-                <span className="drawer-text">Home / Entrance</span>
-              </a>
-              <a
-                href="#films"
-                className="drawer-nav-item"
-                onClick={() => setMenuOpen(false)}
-              >
-                <span className="drawer-num">01</span>
-                <span className="drawer-text">Founder Films</span>
-              </a>
-              <a
-                href="#catalogue"
-                className="drawer-nav-item"
-                onClick={() => setMenuOpen(false)}
-              >
-                <span className="drawer-num">02</span>
-                <span className="drawer-text">The 3D Catalogue</span>
-              </a>
-              <a
-                href="#about"
-                className="drawer-nav-item"
-                onClick={() => setMenuOpen(false)}
-              >
-                <span className="drawer-num">03</span>
-                <span className="drawer-text">Archive &amp; Reading Room</span>
-              </a>
-              <a
-                href="#footer"
-                className="drawer-nav-item"
-                onClick={() => setMenuOpen(false)}
-              >
-                <span className="drawer-num">04</span>
-                <span className="drawer-text">Membership &amp; Finale</span>
-              </a>
-            </nav>
-
-            <div className="drawer-extra-info">
-              <div className="drawer-info-block">
-                <h4>Archive Locations</h4>
-                <p>Lagos · Paris · London · Milan · New York</p>
-              </div>
-              <div className="drawer-info-block">
-                <h4>Inquiries &amp; Editions</h4>
-                <p>curator@thefashionlibrary.org</p>
-              </div>
-              <div className="drawer-info-block">
-                <h4>Follow Our Moving Image</h4>
-                <div className="drawer-social-row">
-                  <a href="https://instagram.com" target="_blank" rel="noreferrer">Instagram</a>
-                  <a href="https://tiktok.com" target="_blank" rel="noreferrer">TikTok</a>
-                  <a href="https://spotify.com" target="_blank" rel="noreferrer">Spotify</a>
-                  <a href="https://youtube.com" target="_blank" rel="noreferrer">YouTube</a>
-                  <a href="https://x.com" target="_blank" rel="noreferrer">X (Twitter)</a>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
+      {/* 3D Book-Style Popup Navigation Menu */}
+      <BookPopupMenu open={menuOpen} onClose={() => setMenuOpen(false)} />
 
       <main className="relative z-10">
         {/* Full Viewport Library Video Section */}
         <LibraryVideoSection id="top" />
 
         <section id="films" className="films relative min-h-[90vh] py-16 flex flex-col justify-between overflow-hidden">
-          <div className="section-intro relative z-20">
+          <div className="section-intro reveal relative z-20">
             <div>
-              <p className="eyebrow" style={{ color: "#c6a36a" }}>01 / Moving image</p>
+              <p className="eyebrow" style={{ color: "#c6a570ff" }}>01 / Moving image</p>
               <h2>
                 FOUNDER
                 <br />
@@ -415,7 +326,7 @@ export default function App() {
               one city and one uncompromising vision at a time.
             </p>
           </div>
-          <div className="w-full h-[540px] sm:h-[580px] md:h-[620px] relative z-10 my-4">
+          <div className="w-full h-[500px] sm:h-[560px] md:h-[620px] relative z-10 my-2">
             <CircularGallery
               items={films.map((f) => ({
                 id: f.id,
@@ -429,7 +340,7 @@ export default function App() {
                 photo: { url: f.image, text: f.title },
               }))}
               initialStop={0}
-              autoSpinDefault={false}
+              autoSpinDefault={true}
               onItemClick={(item) => {
                 const found = films.find((f) => f.id === item.id || f.title === item.common);
                 if (found) setSelectedFilm(found);
@@ -446,7 +357,7 @@ export default function App() {
         </section>
 
         <section ref={citySection} className="cities">
-          <div className="city-heading">
+          <div className="city-heading reveal">
             <p className="eyebrow">03 / The travelling archive</p>
             <h2>
               EIGHT CITIES
@@ -457,7 +368,7 @@ export default function App() {
               {String(activeCity + 1).padStart(2, "0")} <span>/ 08</span>
             </p>
           </div>
-          <div className="city-cards-stage px-4 md:px-12 py-8 md:py-12">
+          <div className="city-cards-stage reveal px-4 md:px-12 py-8 md:py-12">
             <ExpandingCards
               items={ARCHIVE_CITIES}
               defaultActiveIndex={activeCity}
@@ -551,11 +462,11 @@ export default function App() {
 
       {selectedFilm && (
         <div
-          className="fixed inset-0 z-[100] flex items-center justify-center p-4 md:p-8 bg-black/85 backdrop-blur-md animate-fade-in"
+          className="modal-backdrop-enter fixed inset-0 z-[100] flex items-center justify-center p-4 md:p-8 bg-black/85 backdrop-blur-md"
           onClick={() => setSelectedFilm(null)}
         >
           <div
-            className="relative w-full max-w-4xl max-h-[90vh] overflow-y-auto bg-[#121214] border border-white/20 rounded-lg p-6 md:p-10 shadow-2xl text-left"
+            className="modal-panel-enter relative w-full max-w-4xl max-h-[90vh] overflow-y-auto bg-[#121214] border border-white/20 rounded-lg p-6 md:p-10 shadow-2xl text-left"
             onClick={(e) => e.stopPropagation()}
           >
             <button

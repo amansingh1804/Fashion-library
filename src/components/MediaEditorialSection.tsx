@@ -22,7 +22,7 @@ export default function MediaEditorialSection({
         </div>
 
         {/* Top Header Row: Headline on Left, Editorial Note on Right */}
-        <div className="media-editorial-header">
+        <div className="media-editorial-header reveal">
           <div className="media-editorial-title-col">
             <h2 className="media-editorial-headline">
               CRAFTED FOR THE
@@ -44,7 +44,7 @@ export default function MediaEditorialSection({
         <div className="media-editorial-grid">
           {/* Left Column: Full-Height Dramatic Vertical Portrait */}
           <div className="media-col-left">
-            <div className="media-card media-card-hero">
+            <div className="media-card media-card-hero reveal">
               <div className="media-img-wrap">
                 <img
                   src="https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&w=1200&q=85"
@@ -58,7 +58,7 @@ export default function MediaEditorialSection({
 
           {/* Middle Column: Top Text Block + Square Atmospheric Portrait */}
           <div className="media-col-mid">
-            <div className="media-text-card">
+            <div className="media-text-card reveal">
               <span className="media-kicker">ATELIER CRAFT</span>
               <h3 className="media-caption-title">HAND-FORGED SILHOUETTES</h3>
               <p className="media-caption-desc">
@@ -67,7 +67,7 @@ export default function MediaEditorialSection({
               </p>
             </div>
 
-            <div className="media-card media-card-mid-img">
+            <div className="media-card media-card-mid-img reveal">
               <div className="media-img-wrap">
                 <img
                   src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=900&q=85"
@@ -81,7 +81,7 @@ export default function MediaEditorialSection({
 
           {/* Right Column: Wide Cinematic Top Photo + Staggered Captions */}
           <div className="media-col-right">
-            <div className="media-card media-card-wide">
+            <div className="media-card media-card-wide reveal">
               <div className="media-img-wrap">
                 <img
                   src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=1400&q=85"
@@ -92,7 +92,7 @@ export default function MediaEditorialSection({
               <div className="media-card-badge">PLATE No. 03 / MOVEMENT</div>
             </div>
 
-            <div className="media-right-captions">
+            <div className="media-right-captions reveal">
               <div className="media-caption-block text-right">
                 <span className="media-kicker">PHILOSOPHY</span>
                 <h3 className="media-caption-title">TIMELESS DARK AESTHETIC</h3>

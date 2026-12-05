@@ -735,7 +735,7 @@ export default function LoadingScreen({
 
         {/* Bottom Compass Loading Bar */}
         <div
-          className="absolute bottom-7 inset-x-6 sm:bottom-9 sm:inset-x-10 z-30 flex flex-col gap-3 pointer-events-none"
+          className="absolute bottom-8 inset-x-6 sm:bottom-10 sm:inset-x-10 z-30 flex flex-col gap-4 pointer-events-none"
           style={{
             opacity: showScanElements ? 1 : 0,
             transform: showScanElements ? "translateY(0)" : "translateY(10px)",
@@ -764,10 +764,10 @@ export default function LoadingScreen({
                 transition: "left 80ms linear",
               }}
             >
-              <div className="relative w-7 h-7 rounded-full bg-[#24060b] border border-[#f3d399]/75 shadow-[0_0_16px_rgba(243,211,153,0.45)] flex items-center justify-center">
+              <div className="relative w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-[#24060b] border border-[#f3d399]/80 shadow-[0_0_22px_rgba(243,211,153,0.5)] flex items-center justify-center">
                 <svg
                   viewBox="0 0 32 32"
-                  className="w-5 h-5"
+                  className="w-8 h-8 sm:w-9 sm:h-9"
                   style={{
                     transform: `rotate(${scanProgress * 360}deg)`,
                     transition: "transform 80ms linear",
@@ -776,19 +776,29 @@ export default function LoadingScreen({
                   <circle
                     cx="16"
                     cy="16"
-                    r="13"
+                    r="13.5"
                     fill="none"
                     stroke="#c6a36a"
-                    strokeWidth="1"
+                    strokeWidth="0.9"
                     strokeOpacity="0.65"
                   />
-                  <line x1="16" y1="2" x2="16" y2="5.5" stroke="#f3d399" strokeWidth="1.2" />
-                  <line x1="16" y1="26.5" x2="16" y2="30" stroke="#c6a36a" strokeWidth="1" />
-                  <line x1="2" y1="16" x2="5.5" y2="16" stroke="#c6a36a" strokeWidth="1" />
-                  <line x1="26.5" y1="16" x2="30" y2="16" stroke="#c6a36a" strokeWidth="1" />
-                  <polygon points="16,5 19,16 16,14 13,16" fill="#f3d399" />
-                  <polygon points="16,27 19,16 16,18 13,16" fill="#8d5e32" />
-                  <circle cx="16" cy="16" r="1.6" fill="#fff7e8" />
+                  <circle
+                    cx="16"
+                    cy="16"
+                    r="10.5"
+                    fill="none"
+                    stroke="#f3d399"
+                    strokeWidth="0.5"
+                    strokeOpacity="0.35"
+                    strokeDasharray="1.5 2.5"
+                  />
+                  <line x1="16" y1="2" x2="16" y2="6" stroke="#f3d399" strokeWidth="1.3" />
+                  <line x1="16" y1="26" x2="16" y2="30" stroke="#c6a36a" strokeWidth="1" />
+                  <line x1="2" y1="16" x2="6" y2="16" stroke="#c6a36a" strokeWidth="1" />
+                  <line x1="26" y1="16" x2="30" y2="16" stroke="#c6a36a" strokeWidth="1" />
+                  <polygon points="16,4.5 19.2,16 16,14 12.8,16" fill="#f3d399" />
+                  <polygon points="16,27.5 19.2,16 16,18 12.8,16" fill="#8d5e32" />
+                  <circle cx="16" cy="16" r="1.8" fill="#fff7e8" />
                 </svg>
               </div>
             </div>

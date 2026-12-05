@@ -172,7 +172,8 @@ export const figureBox = (
   const W = F * a
   const top = h - F
   const disc = Math.min(F * 0.56, w * 0.9)
-  return { F, W, left: (w - W) / 2, top, disc, discTop: top + F * clamp(headY, 0, 1) - disc / 2, band: h * 0.44 }
+  const band = narrow ? Math.min(h * 0.44, Math.max(82, w * 0.24)) : h * 0.44
+  return { F, W, left: (w - W) / 2, top, disc, discTop: top + F * clamp(headY, 0, 1) - disc / 2, band }
 }
 
 export const STORY = { head: 0, disc: 80, letter: 220, letterStep: 46, figure: 380, scan: 950, arms: 120, armStep: 70, columns: 1000, legal: 1100 }

@@ -316,9 +316,6 @@ export default function App() {
         {/* Full Viewport Library Video Section */}
         <LibraryVideoSection id="top" />
 
-        {/* Dual-track atmospheric moving banner below hero */}
-        <MovingBanner />
-
         <section id="films" className="films relative min-h-[90vh] py-16 flex flex-col justify-between overflow-hidden">
           <div className="section-intro reveal relative z-20">
             <div>
@@ -384,6 +381,9 @@ export default function App() {
             />
           </div>
         </section>
+
+        {/* Scroll-driven atmospheric moving banner below Eight Cities So Far */}
+        <MovingBanner />
 
         <EditorialScrollHero
           maskWord="THE ARCHIVE"

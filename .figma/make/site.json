@@ -1,7 +1,11 @@
 {
+  "title": "The Fashion Library — Archive & Moving Image",
   "description": "Showcase luxury fashion collections and founder stories through immersive cinematic design. Features scroll-controlled video experiences, interactive 3D product carousels, and premium editorial content for fashion enthusiasts and collectors.",
+  "icons": {
+    "icon": "/favicon.png"
+  },
   "robots": {
-    "index": false
+    "index": true
   },
   "accessibility": {
     "addBypassLinks": false,

@@ -2166,6 +2166,174 @@ main,
   transform: translateY(-4px);
 }
 
+/* Dual-Track Atmospheric Moving Banner */
+@keyframes marqueeLeft {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes marqueeRight {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes smokeDriftA {
+  0%,
+  100% {
+    transform: translate3d(-6%, 0, 0) scale(1);
+    opacity: 0.42;
+  }
+  50% {
+    transform: translate3d(6%, -4%, 0) scale(1.08);
+    opacity: 0.62;
+  }
+}
+
+@keyframes smokeDriftB {
+  0%,
+  100% {
+    transform: translate3d(5%, 3%, 0) scale(1.05);
+    opacity: 0.35;
+  }
+  50% {
+    transform: translate3d(-5%, -2%, 0) scale(0.98);
+    opacity: 0.55;
+  }
+}
+
+.moving-banner-section {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  padding: clamp(32px, 5vw, 56px) 0;
+  background: rgba(8, 6, 8, 0.72);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  user-select: none;
+}
+
+.moving-banner-smoke {
+  position: absolute;
+  inset: -40% -20%;
+  pointer-events: none;
+  filter: blur(42px);
+}
+
+.moving-banner-smoke-a {
+  background:
+    radial-gradient(ellipse 32% 48% at 22% 45%, rgba(255, 255, 255, 0.14) 0%, transparent 70%),
+    radial-gradient(ellipse 28% 45% at 72% 55%, rgba(220, 212, 205, 0.12) 0%, transparent 72%);
+  animation: smokeDriftA 16s ease-in-out infinite;
+}
+
+.moving-banner-smoke-b {
+  background:
+    radial-gradient(ellipse 35% 50% at 48% 40%, rgba(198, 163, 106, 0.1) 0%, transparent 70%),
+    radial-gradient(ellipse 30% 45% at 86% 48%, rgba(255, 255, 255, 0.1) 0%, transparent 72%);
+  animation: smokeDriftB 22s ease-in-out infinite;
+}
+
+.moving-banner-vignette {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    rgba(6, 5, 7, 0.85) 0%,
+    rgba(6, 5, 7, 0) 10%,
+    rgba(6, 5, 7, 0) 90%,
+    rgba(6, 5, 7, 0.85) 100%
+  );
+  z-index: 3;
+}
+
+.moving-banner-inner {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(6px, 0.9vw, 12px);
+}
+
+.moving-banner-row {
+  width: 100%;
+  overflow: hidden;
+  display: flex;
+}
+
+.moving-banner-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+}
+
+.marquee-left {
+  animation: marqueeLeft 42s linear infinite;
+}
+
+.marquee-right {
+  animation: marqueeRight 46s linear infinite;
+}
+
+.moving-banner-section:hover .moving-banner-track {
+  animation-play-state: paused;
+}
+
+.moving-banner-group {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.moving-banner-item {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.moving-banner-text {
+  font-family: "DM Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: clamp(34px, 5.4vw, 82px);
+  font-weight: 700;
+  line-height: 1.02;
+  letter-spacing: -0.025em;
+  text-transform: uppercase;
+  color: #f6f2ea;
+  white-space: nowrap;
+  text-shadow: 0 2px 24px rgba(0, 0, 0, 0.6);
+}
+
+.moving-banner-dot {
+  margin: 0 clamp(14px, 2vw, 30px);
+  font-size: clamp(20px, 2.8vw, 42px);
+  line-height: 1;
+  color: #c6a36a;
+  opacity: 0.9;
+}
+
+@media (max-width: 640px) {
+  .moving-banner-section {
+    padding: 24px 0;
+  }
+  .moving-banner-text {
+    font-size: clamp(28px, 8.2vw, 40px);
+  }
+  .marquee-left {
+    animation-duration: 30s;
+  }
+  .marquee-right {
+    animation-duration: 34s;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *:before,

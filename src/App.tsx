@@ -10,6 +10,8 @@ import LibraryVideoSection from "./components/LibraryVideoSection";
 import Auralis from "./components/ui/Auralis";
 import CircularGallery, { type GalleryItem } from "./components/ui/CircularGallery";
 import BookPopupMenu from "./components/BookPopupMenu";
+import MovingBanner from "./components/MovingBanner";
+import LoadingScreen from "./components/LoadingScreen";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -142,6 +144,7 @@ export default function App() {
   const [headerVisible, setHeaderVisible] = useState(true);
   const [isAtTop, setIsAtTop] = useState(true);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [showLoader, setShowLoader] = useState(true);
 
   useEffect(() => {
     let lastScrollY = window.scrollY;
@@ -191,6 +194,8 @@ export default function App() {
 
   return (
     <div ref={root} className="site-shell relative">
+      {showLoader && <LoadingScreen onComplete={() => setShowLoader(false)} />}
+
       {/* Whole-website WebGL Auralis ambient background */}
       <div className="fixed inset-0 pointer-events-none z-0">
         <Auralis
@@ -310,6 +315,9 @@ export default function App() {
       <main className="relative z-10">
         {/* Full Viewport Library Video Section */}
         <LibraryVideoSection id="top" />
+
+        {/* Dual-track atmospheric moving banner below hero */}
+        <MovingBanner />
 
         <section id="films" className="films relative min-h-[90vh] py-16 flex flex-col justify-between overflow-hidden">
           <div className="section-intro reveal relative z-20">

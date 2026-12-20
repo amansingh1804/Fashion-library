@@ -1,4 +1,5 @@
 import React, { useEffect } from "react";
+import { navigateTo } from "../utils/navigation";
 
 interface BookPopupMenuProps {
   open: boolean;
@@ -6,11 +7,18 @@ interface BookPopupMenuProps {
 }
 
 const CHAPTERS = [
-  { num: "00", title: "Home / Entrance", href: "#top", page: "p. 01" },
-  { num: "01", title: "Founder Films", href: "#films", page: "p. 14" },
-  { num: "02", title: "The 3D Catalogue", href: "#catalogue", page: "p. 28" },
-  { num: "03", title: "Archive & Reading Room", href: "#about", page: "p. 42" },
-  { num: "04", title: "Membership & Finale", href: "#footer", page: "p. 56" },
+  { num: "00", title: "Home / Entrance", href: "/", page: "Index" },
+  { num: "01", title: "Founder Films", href: "/founder-films", page: "FF.01–06" },
+  { num: "02", title: "Cities · Notes", href: "/cities/seoul", page: "CT.01–06" },
+  { num: "03", title: "Brands A–Z", href: "/brands", page: "A–Z" },
+  { num: "04", title: "Craft", href: "/craft", page: "Notes" },
+  { num: "05", title: "People", href: "/people", page: "Portraits" },
+  { num: "06", title: "Shopping Guides", href: "/shopping-guides", page: "SG.01–09" },
+  { num: "07", title: "Journal", href: "/journal", page: "Essays" },
+  { num: "08", title: "About Us", href: "/about", page: "§ I–III" },
+  { num: "09", title: "Media", href: "/media", page: "Press" },
+  { num: "10", title: "Social", href: "/social", page: "Micro Films" },
+  { num: "11", title: "Contact", href: "/contact", page: "Enquiry" },
 ];
 
 const SOCIALS = [
@@ -64,15 +72,21 @@ export const BookPopupMenu: React.FC<BookPopupMenuProps> = ({ open, onClose }) =
                 <span className="book-edition-stamp">EST. 2019 · ARCHIVE EDITION</span>
               </div>
 
-              <div className="book-plate-frame">
+              <div
+                className="book-plate-frame cursor-pointer"
+                onClick={() => {
+                  onClose();
+                  navigateTo("/about");
+                }}
+              >
                 <img
                   src="/images/founder.png"
-                  alt="The Fashion Library Archive"
+                  alt="Shalika Sharma — The Fashion Library"
                   className="book-plate-img"
                 />
                 <div className="book-plate-caption">
                   <span>PLATE I</span>
-                  <span>THE LIVING INSTITUTION</span>
+                  <span>ABOUT SHALIKA SHARMA →</span>
                 </div>
               </div>
 
@@ -82,12 +96,21 @@ export const BookPopupMenu: React.FC<BookPopupMenuProps> = ({ open, onClose }) =
 
               <div className="book-colophon-grid">
                 <div>
-                  <h4>Archive Locations</h4>
-                  <p>Lagos · Paris · London · Milan · New York</p>
+                  <h4>Index of Places</h4>
+                  <p>Seoul · Madrid · Milan · Paris · Hong Kong · Goa</p>
                 </div>
                 <div>
-                  <h4>Inquiries &amp; Editions</h4>
-                  <p>curator@thefashionlibrary.org</p>
+                  <h4>Correspondence</h4>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      onClose();
+                      navigateTo("/contact");
+                    }}
+                    className="text-left underline decoration-[#c6a36a]/50 hover:opacity-80 cursor-pointer"
+                  >
+                    contact@the-fashion-library.com
+                  </button>
                 </div>
               </div>
 
@@ -122,10 +145,14 @@ export const BookPopupMenu: React.FC<BookPopupMenuProps> = ({ open, onClose }) =
                 {CHAPTERS.map((chapter, idx) => (
                   <a
                     key={chapter.href}
-                    href={chapter.href}
+                    href={`#${chapter.href}`}
                     className="book-chapter-row"
-                    style={{ transitionDelay: open ? `${120 + idx * 55}ms` : "0ms" }}
-                    onClick={onClose}
+                    style={{ transitionDelay: open ? `${120 + idx * 45}ms` : "0ms" }}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      onClose();
+                      navigateTo(chapter.href);
+                    }}
                   >
                     <span className="book-chapter-num">{chapter.num}</span>
                     <span className="book-chapter-name">{chapter.title}</span>
@@ -138,8 +165,17 @@ export const BookPopupMenu: React.FC<BookPopupMenuProps> = ({ open, onClose }) =
 
               {/* Mobile-only compact colophon info */}
               <div className="book-mobile-meta">
-                <p className="book-mobile-locs">Lagos · Paris · London · Milan · New York</p>
-                <p className="book-mobile-mail">curator@thefashionlibrary.org</p>
+                <p className="book-mobile-locs">Seoul · Madrid · Milan · Paris · Hong Kong · Goa</p>
+                <button
+                  type="button"
+                  onClick={() => {
+                    onClose();
+                    navigateTo("/contact");
+                  }}
+                  className="book-mobile-mail underline cursor-pointer"
+                >
+                  contact@the-fashion-library.com
+                </button>
               </div>
 
               <div className="book-toc-footer">

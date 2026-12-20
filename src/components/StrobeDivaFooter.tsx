@@ -1,4 +1,5 @@
 import * as React from "react"
+import { navigateTo } from "../utils/navigation"
 import CleanDivaFigure, { DIVA_PIVOTS } from "./CleanDivaFigure"
 import BrandLogo from "./BrandLogo"
 
@@ -192,22 +193,22 @@ const DEFAULT_COLUMNS: StrobeColumn[] = [
   {
     title: "THE INDEX",
     links: [
-      { label: "The Founder Films", href: "#films" },
-      { label: "Brands A–Z", href: "#catalogue" },
-      { label: "City Notes", href: "#cities" },
-      { label: "Craft Notes", href: "#catalogue" },
-      { label: "People of Cities", href: "#cities" },
-      { label: "Shopping Guides", href: "#catalogue" },
-      { label: "The Journal", href: "#about" },
+      { label: "The Founder Films", href: "#/founder-films" },
+      { label: "Brands A–Z", href: "#/brands" },
+      { label: "Cities", href: "#/cities/seoul" },
+      { label: "Craft Notes", href: "#/craft" },
+      { label: "People of Cities", href: "#/people" },
+      { label: "Shopping Guides", href: "#/shopping-guides" },
+      { label: "The Journal", href: "#/journal" },
     ],
   },
   {
     title: "THE LIBRARY",
     links: [
-      { label: "About Us", href: "#about" },
-      { label: "Media", href: "#editorial-media" },
-      { label: "Social", href: "https://instagram.com", external: true },
-      { label: "Contact", href: "mailto:contact@the-fashion-library.com" },
+      { label: "About Us", href: "#/about" },
+      { label: "Media", href: "#/media" },
+      { label: "Social", href: "#/social" },
+      { label: "Contact", href: "#/contact" },
     ],
   },
   {
@@ -225,7 +226,7 @@ const DEFAULT_COLUMNS: StrobeColumn[] = [
     title: "WRITE TO US",
     links: [
       { label: "contact@the-fashion-library.com", href: "mailto:contact@the-fashion-library.com" },
-      { label: "Compose an enquiry ↗", href: "mailto:contact@the-fashion-library.com?subject=Enquiry", external: true },
+      { label: "Compose an enquiry ↗", href: "#/contact" },
     ],
   },
 ]
@@ -700,7 +701,17 @@ function Column(props: { col: StrobeColumn }) {
       <ul>
         {col.links.map((l, i) => (
           <li key={i}>
-            <a href={l.href || "#"} target={l.external ? "_blank" : undefined} rel={l.external ? "noreferrer" : undefined}>
+            <a
+              href={l.href || "#"}
+              target={l.external ? "_blank" : undefined}
+              rel={l.external ? "noreferrer" : undefined}
+              onClick={(e) => {
+                if (!l.external && l.href && !l.href.startsWith("mailto:") && l.href !== "#") {
+                  e.preventDefault()
+                  navigateTo(l.href)
+                }
+              }}
+            >
               {l.label}
             </a>
           </li>

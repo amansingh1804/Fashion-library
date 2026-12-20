@@ -1,4 +1,5 @@
 import React from "react";
+import { navigateTo } from "../utils/navigation";
 
 export interface MediaEditorialSectionProps {
   id?: string;
@@ -44,7 +45,13 @@ export default function MediaEditorialSection({
         <div className="media-editorial-grid">
           {/* Left Column: Full-Height Dramatic Vertical Portrait */}
           <div className="media-col-left">
-            <div className="media-card media-card-hero reveal">
+            <div
+              className="media-card media-card-hero reveal cursor-pointer group"
+              onClick={() => navigateTo("/founder-films")}
+              role="link"
+              tabIndex={0}
+              onKeyDown={(e) => e.key === "Enter" && navigateTo("/founder-films")}
+            >
               <div className="media-img-wrap">
                 <img
                   src="https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&w=1200&q=85"
@@ -52,7 +59,7 @@ export default function MediaEditorialSection({
                   loading="lazy"
                 />
               </div>
-              <div className="media-card-badge">PLATE No. 01 / COUTURE</div>
+              <div className="media-card-badge">PLATE No. 01 / FOUNDER FILMS →</div>
             </div>
           </div>
 
@@ -67,7 +74,13 @@ export default function MediaEditorialSection({
               </p>
             </div>
 
-            <div className="media-card media-card-mid-img reveal">
+            <div
+              className="media-card media-card-mid-img reveal cursor-pointer group"
+              onClick={() => navigateTo("/craft")}
+              role="link"
+              tabIndex={0}
+              onKeyDown={(e) => e.key === "Enter" && navigateTo("/craft")}
+            >
               <div className="media-img-wrap">
                 <img
                   src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=900&q=85"
@@ -75,13 +88,19 @@ export default function MediaEditorialSection({
                   loading="lazy"
                 />
               </div>
-              <div className="media-card-badge">PLATE No. 02 / FORM</div>
+              <div className="media-card-badge">PLATE No. 02 / CRAFT →</div>
             </div>
           </div>
 
           {/* Right Column: Wide Cinematic Top Photo + Staggered Captions */}
           <div className="media-col-right">
-            <div className="media-card media-card-wide reveal">
+            <div
+              className="media-card media-card-wide reveal cursor-pointer group"
+              onClick={() => navigateTo("/journal")}
+              role="link"
+              tabIndex={0}
+              onKeyDown={(e) => e.key === "Enter" && navigateTo("/journal")}
+            >
               <div className="media-img-wrap">
                 <img
                   src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=1400&q=85"
@@ -89,7 +108,7 @@ export default function MediaEditorialSection({
                   loading="lazy"
                 />
               </div>
-              <div className="media-card-badge">PLATE No. 03 / MOVEMENT</div>
+              <div className="media-card-badge">PLATE No. 03 / THE JOURNAL →</div>
             </div>
 
             <div className="media-right-captions reveal">

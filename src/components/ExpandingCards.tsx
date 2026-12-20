@@ -9,6 +9,18 @@ import {
   Layers,
   Flag,
 } from "lucide-react";
+import { navigateTo } from "../utils/navigation";
+
+const CITY_ROUTE_MAP: Record<string, string> = {
+  lagos: "/cities/seoul",
+  paris: "/cities/paris",
+  london: "/cities/madrid",
+  seoul: "/cities/seoul",
+  accra: "/cities/goa",
+  berlin: "/cities/milan",
+  newyork: "/cities/hong-kong",
+  copenhagen: "/cities/paris",
+};
 
 export interface CityCardItem {
   id: string;
@@ -167,7 +179,13 @@ export const ExpandingCards = React.forwardRef<
             className={`group relative cursor-pointer overflow-hidden rounded-md border border-white/10 bg-[#121215] text-white shadow-xl transition-all duration-300 md:min-w-[70px] min-h-0 min-w-0`}
             onMouseEnter={() => handleInteraction(index)}
             onFocus={() => handleInteraction(index)}
-            onClick={() => handleInteraction(index)}
+            onClick={() => {
+              if (isActive) {
+                navigateTo(CITY_ROUTE_MAP[item.id] || "/cities/bangkok");
+              } else {
+                handleInteraction(index);
+              }
+            }}
             tabIndex={0}
             data-active={isActive}
           >
@@ -226,6 +244,17 @@ export const ExpandingCards = React.forwardRef<
               <p className="max-w-md text-xs sm:text-sm text-neutral-300 leading-relaxed font-sans font-light">
                 {item.description}
               </p>
+
+              <button
+                type="button"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  navigateTo(CITY_ROUTE_MAP[item.id] || "/cities/bangkok");
+                }}
+                className="mt-4 inline-flex items-center gap-2 self-start px-3.5 py-1.5 rounded-full border border-[#c6a36a]/50 bg-black/50 text-[10px] font-mono tracking-[0.2em] uppercase text-[#f3d399] hover:bg-[#c6a36a] hover:text-[#160609] transition-colors cursor-pointer"
+              >
+                Open City Index →
+              </button>
             </article>
           </li>
         );

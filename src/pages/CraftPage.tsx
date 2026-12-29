@@ -21,7 +21,7 @@ export const CraftPage: React.FC = () => {
   }, [selectedCity]);
 
   return (
-    <div className="relative z-10 text-[#f6f0e8]">
+    <div className="relative z-10 text-[#ebe9ce]">
       <EditorialPageHero
         eyebrow="§ — CRAFT · AS REMEMBERED"
         title="Craft."
@@ -29,7 +29,7 @@ export const CraftPage: React.FC = () => {
         description="The hands, histories and inherited knowledge behind extraordinary work. An exploration of craftsmanship, cultural memory and the beauty of things made with intention."
       >
         <div className="flex flex-wrap items-center gap-2">
-          <span className="text-[10px] font-mono tracking-[0.22em] uppercase text-[#c6a36a] mr-2">
+          <span className="text-[10px] font-mono tracking-[0.22em] uppercase text-[#ebe9ce]/80 mr-2">
             BY CITY
           </span>
           <button
@@ -37,8 +37,8 @@ export const CraftPage: React.FC = () => {
             onClick={() => setSelectedCity("ALL")}
             className={`px-3.5 py-2 text-[10px] font-mono tracking-[0.18em] uppercase border transition-colors cursor-pointer ${
               selectedCity === "ALL"
-                ? "bg-[#f6f0e8] text-[#17060a] border-[#f6f0e8]"
-                : "bg-transparent text-[#f6f0e8]/85 border-[#c6a36a]/35 hover:border-[#f3d399]"
+                ? "bg-[#ebe9ce] text-[#3B0A10] border-[#ebe9ce]"
+                : "bg-transparent text-[#ebe9ce]/85 border-[#ebe9ce]/35 hover:border-[#ebe9ce]"
             }`}
           >
             ALL
@@ -52,8 +52,8 @@ export const CraftPage: React.FC = () => {
                 onClick={() => setSelectedCity(city.slug)}
                 className={`px-3.5 py-2 text-[10px] font-mono tracking-[0.18em] uppercase border transition-colors cursor-pointer ${
                   active
-                    ? "bg-[#f6f0e8] text-[#17060a] border-[#f6f0e8]"
-                    : "bg-transparent text-[#f6f0e8]/85 border-[#c6a36a]/35 hover:border-[#f3d399]"
+                    ? "bg-[#ebe9ce] text-[#3B0A10] border-[#ebe9ce]"
+                    : "bg-transparent text-[#ebe9ce]/85 border-[#ebe9ce]/35 hover:border-[#ebe9ce]"
                 }`}
               >
                 {city.name.toUpperCase()}
@@ -69,9 +69,9 @@ export const CraftPage: React.FC = () => {
             <article
               key={plate.key}
               onClick={() => navigateTo(`/cities/${plate.citySlug}#craft`)}
-              className="group cursor-pointer border border-[#c6a36a]/25 bg-[#120709]/80 overflow-hidden flex flex-col"
+              className="group cursor-pointer border border-[#ebe9ce]/25 bg-[#3B0A10]/80 overflow-hidden flex flex-col"
             >
-              <div className="relative aspect-[16/10] overflow-hidden bg-[#16080b] flex items-center justify-center">
+              <div className="relative aspect-[16/10] overflow-hidden bg-[#3B0A10] flex items-center justify-center">
                 {plate.image ? (
                   <img
                     src={plate.image}
@@ -79,12 +79,11 @@ export const CraftPage: React.FC = () => {
                     className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                   />
                 ) : (
-                  <span className="text-[10px] font-mono tracking-[0.22em] uppercase text-white/45">
+                  <span className="text-[10px] font-mono tracking-[0.22em] uppercase text-[#ebe9ce]/50">
                     [CRAFT FILM OR PHOTO · {plate.cityName.toUpperCase()}]
                   </span>
                 )}
-                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
-                <div className="absolute bottom-3 left-4 right-4 flex items-center justify-between text-[10px] font-mono tracking-[0.2em] uppercase text-[#f3d399]">
+                <div className="absolute bottom-3 left-4 right-4 flex items-center justify-between text-[10px] font-mono tracking-[0.2em] uppercase text-[#ebe9ce] [text-shadow:0_2px_10px_rgba(0,0,0,0.8)]">
                   <span>
                     {plate.cityCode} {plate.cityName.toUpperCase()} · {plate.plateNo}
                   </span>
@@ -94,15 +93,15 @@ export const CraftPage: React.FC = () => {
 
               <div className="p-6 sm:p-8 flex-1 flex flex-col justify-between space-y-4">
                 <div>
-                  <h2 className="font-serif text-2xl sm:text-3xl text-[#f6f0e8] group-hover:text-[#f3d399] transition-colors mb-2.5">
+                  <h2 className="font-serif text-2xl sm:text-3xl text-[#ebe9ce] group-hover:opacity-80 transition-opacity mb-2.5">
                     {plate.title}
                   </h2>
-                  <p className="text-sm text-[#d2c9be] font-light leading-relaxed">
+                  <p className="text-sm text-[#ebe9ce]/80 font-light leading-relaxed">
                     {plate.note}
                   </p>
                 </div>
 
-                <span className="text-[10px] font-mono tracking-[0.22em] uppercase text-[#c6a36a] group-hover:text-[#f3d399] transition-colors pt-2">
+                <span className="text-[10px] font-mono tracking-[0.22em] uppercase text-[#ebe9ce]/85 group-hover:text-[#ebe9ce] transition-colors pt-2">
                   OPEN {plate.cityName.toUpperCase()} CITY NOTES →
                 </span>
               </div>

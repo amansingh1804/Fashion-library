@@ -65,11 +65,11 @@ export const BookPopupMenu: React.FC<BookPopupMenuProps> = ({ open, onClose }) =
             <div className="book-page-inner book-left-content">
               <div className="book-folio-top">
                 <img
-                  src="/brand-logo.png"
-                  alt="The Fashion Library"
+                  src="/brand-logo-official.png"
+                  alt="FL — The Fashion Library est. 2018"
                   className="book-brand-logo"
                 />
-                <span className="book-edition-stamp">EST. 2019 · ARCHIVE EDITION</span>
+                <span className="book-edition-stamp">EST. 2018 · ARCHIVE EDITION</span>
               </div>
 
               <div
@@ -107,7 +107,7 @@ export const BookPopupMenu: React.FC<BookPopupMenuProps> = ({ open, onClose }) =
                       onClose();
                       navigateTo("/contact");
                     }}
-                    className="text-left underline decoration-[#c6a36a]/50 hover:opacity-80 cursor-pointer"
+                    className="text-left underline decoration-[#3B0A10]/50 hover:opacity-80 cursor-pointer"
                   >
                     contact@the-fashion-library.com
                   </button>

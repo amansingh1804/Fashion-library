@@ -289,9 +289,8 @@ export const CylinderCarousel3D: React.FC<CircularGalleryProps> = ({
       onMouseLeave={handlePointerUp}
       className={`relative w-full h-full overflow-hidden flex items-center justify-center select-none ${className}`}
       style={{
-        color: "#FFFFFF",
-        fontFamily:
-          '"Helvetica Neue", Helvetica, Arial, Inter, system-ui, -apple-system, sans-serif',
+        color: "#ebe9ce",
+        fontFamily: '"Inter", system-ui, -apple-system, sans-serif',
       }}
       {...props}
     >
@@ -378,18 +377,18 @@ export const CylinderCarousel3D: React.FC<CircularGalleryProps> = ({
                     width: "100%",
                     height: "100%",
                     borderRadius: "0px",
-                    backgroundColor: "#0a0a0c",
+                    backgroundColor: "#3B0A10",
                     border: isFront
-                      ? "1px solid rgba(198, 163, 106, 0.34)"
-                      : "1px solid rgba(255, 255, 255, 0.1)",
+                      ? "1px solid rgba(235, 233, 206, 0.34)"
+                      : "1px solid rgba(235, 233, 206, 0.14)",
                     position: "relative",
                     overflow: "hidden",
                     display: "flex",
                     flexDirection: "column",
                     justifyContent: "space-between",
                     boxShadow: isFront
-                      ? "0 28px 68px rgba(0, 0, 0, 0.9)"
-                      : "0 20px 50px rgba(0, 0, 0, 0.78)",
+                      ? "0 20px 50px rgba(0, 0, 0, 0.45)"
+                      : "0 12px 32px rgba(0, 0, 0, 0.3)",
                     transition: "border-color 420ms ease, box-shadow 420ms ease",
                   }}
                 >
@@ -411,13 +410,13 @@ export const CylinderCarousel3D: React.FC<CircularGalleryProps> = ({
                     }}
                   />
 
-                  {/* Subtle dark editorial vignette for crisp legibility */}
+                  {/* Subtle dark edge readability only at bottom */}
                   <div
                     style={{
                       position: "absolute",
                       inset: 0,
                       background:
-                        "linear-gradient(180deg, rgba(0, 0, 0, 0.45) 0%, rgba(0, 0, 0, 0) 26%, rgba(0, 0, 0, 0.05) 50%, rgba(0, 0, 0, 0.88) 82%, rgba(0, 0, 0, 0.96) 100%)",
+                        "linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0) 65%, rgba(0, 0, 0, 0.45) 100%)",
                     }}
                   />
 
@@ -434,13 +433,13 @@ export const CylinderCarousel3D: React.FC<CircularGalleryProps> = ({
                       fontWeight: 700,
                       letterSpacing: "0.14em",
                       textTransform: "uppercase",
-                      color: "#FFFFFF",
+                      color: "#ebe9ce",
                       opacity: isFront ? 1 : 0.78,
                       transition: "opacity 420ms ease",
                     }}
                   >
                     <span style={{ opacity: 0.85 }}>{indexTag(item, i)}</span>
-                    <span style={{ color: "#c6a36a" }}>{item.binomial}</span>
+                    <span style={{ color: "#ebe9ce" }}>{item.binomial}</span>
                   </div>
 
                   {/* Bottom crisp typography */}
@@ -449,7 +448,7 @@ export const CylinderCarousel3D: React.FC<CircularGalleryProps> = ({
                       position: "relative",
                       zIndex: 2,
                       padding: "14px",
-                      color: "#FFFFFF",
+                      color: "#ebe9ce",
                       opacity: isFront ? 1 : 0.76,
                       transform: isFront ? "translateY(0)" : "translateY(4px)",
                       transition:
@@ -459,12 +458,12 @@ export const CylinderCarousel3D: React.FC<CircularGalleryProps> = ({
                     <h3
                       style={{
                         margin: "0 0 6px 0",
-                        fontSize: `${Math.max(19, Math.min(28, Math.round(layout.width * 0.082)))}px`,
-                        fontWeight: 400,
-                        lineHeight: 1.08,
-                        letterSpacing: "-0.02em",
-                        fontFamily: '"Instrument Serif", Georgia, serif',
-                        color: "#FFFFFF",
+                        fontSize: `${Math.max(20, Math.min(28, Math.round(layout.width * 0.084)))}px`,
+                        fontWeight: 500,
+                        lineHeight: 1.1,
+                        letterSpacing: "-0.01em",
+                        fontFamily: '"EB Garamond", Georgia, serif',
+                        color: "#ebe9ce",
                       }}
                     >
                       {item.common}
@@ -474,9 +473,10 @@ export const CylinderCarousel3D: React.FC<CircularGalleryProps> = ({
                       <p
                         style={{
                           margin: "0 0 10px 0",
-                          fontSize: "9.5px",
+                          fontSize: "10.5px",
                           lineHeight: 1.38,
-                          color: "rgba(255, 255, 255, 0.72)",
+                          fontFamily: '"EB Garamond", Georgia, serif',
+                          color: "rgba(235, 233, 206, 0.82)",
                         }}
                       >
                         {item.tagline}
@@ -486,7 +486,7 @@ export const CylinderCarousel3D: React.FC<CircularGalleryProps> = ({
                     <div
                       style={{
                         paddingTop: "8px",
-                        borderTop: "1px solid rgba(255, 255, 255, 0.16)",
+                        borderTop: "1px solid rgba(235, 233, 206, 0.18)",
                         display: "flex",
                         justifyContent: "space-between",
                         alignItems: "center",
@@ -496,8 +496,8 @@ export const CylinderCarousel3D: React.FC<CircularGalleryProps> = ({
                         textTransform: "uppercase",
                       }}
                     >
-                      <span style={{ color: "#c6a36a" }}>VIEW FILM →</span>
-                      <span style={{ color: "rgba(255, 255, 255, 0.5)" }}>
+                      <span style={{ color: "#ebe9ce" }}>VIEW FILM →</span>
+                      <span style={{ color: "rgba(235, 233, 206, 0.6)" }}>
                         {String(i + 1).padStart(2, "0")} / {String(count).padStart(2, "0")}
                       </span>
                     </div>

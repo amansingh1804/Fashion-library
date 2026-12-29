@@ -15,7 +15,7 @@ export const MediaPage: React.FC = () => {
   }, [selectedKind]);
 
   return (
-    <div className="relative z-10 text-[#f6f0e8]">
+    <div className="relative z-10 text-[#ebe9ce]">
       <EditorialPageHero
         eyebrow="§ — MEDIA · THE PRESS ROOM"
         title="Media."
@@ -23,7 +23,7 @@ export const MediaPage: React.FC = () => {
         description="A collection of features, appearances, conversations and mentions. The stories we have been part of and the conversations we continue to contribute to."
       >
         <div className="flex flex-wrap items-center gap-2">
-          <span className="text-[10px] font-mono tracking-[0.22em] uppercase text-[#c6a36a] mr-2">
+          <span className="text-[10px] font-mono tracking-[0.22em] uppercase text-[#ebe9ce]/80 mr-2">
             FILED UNDER
           </span>
           {MEDIA_FILTERS.map((kind) => {
@@ -35,8 +35,8 @@ export const MediaPage: React.FC = () => {
                 onClick={() => setSelectedKind(kind)}
                 className={`px-3.5 py-2 text-[10px] font-mono tracking-[0.18em] uppercase border transition-colors cursor-pointer ${
                   active
-                    ? "bg-[#f6f0e8] text-[#17060a] border-[#f6f0e8]"
-                    : "bg-transparent text-[#f6f0e8]/85 border-[#c6a36a]/35 hover:border-[#f3d399]"
+                    ? "bg-[#ebe9ce] text-[#3B0A10] border-[#ebe9ce]"
+                    : "bg-transparent text-[#ebe9ce]/85 border-[#ebe9ce]/35 hover:border-[#ebe9ce]"
                 }`}
               >
                 {kind}
@@ -52,16 +52,15 @@ export const MediaPage: React.FC = () => {
             <article
               key={item.id}
               onClick={() => setActivePress(item)}
-              className="group cursor-pointer border border-[#c6a36a]/30 bg-[#14070a]/80 overflow-hidden flex flex-col"
+              className="group cursor-pointer border border-[#ebe9ce]/30 bg-[#3B0A10]/80 overflow-hidden flex flex-col"
             >
-              <div className="relative aspect-[16/9] overflow-hidden bg-[#16080b]">
+              <div className="relative aspect-[16/9] overflow-hidden bg-[#3B0A10]">
                 <img
                   src={item.image}
                   alt={item.title}
                   className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
-                <div className="absolute bottom-3 left-4 right-4 flex items-center justify-between text-[10px] font-mono tracking-[0.2em] uppercase text-[#f3d399]">
+                <div className="absolute bottom-3 left-4 right-4 flex items-center justify-between text-[10px] font-mono tracking-[0.2em] uppercase text-[#ebe9ce] [text-shadow:0_2px_10px_rgba(0,0,0,0.8)]">
                   <span>{item.publication}</span>
                   <span>{item.date}</span>
                 </div>
@@ -69,18 +68,18 @@ export const MediaPage: React.FC = () => {
 
               <div className="p-6 sm:p-8 space-y-3 flex-1 flex flex-col justify-between">
                 <div>
-                  <p className="text-[10px] font-mono tracking-[0.22em] uppercase text-[#c6a36a] mb-2">
+                  <p className="text-[10px] font-mono tracking-[0.22em] uppercase text-[#ebe9ce]/80 mb-2">
                     {item.code} · {item.kind} · {item.cityName.toUpperCase()}
                   </p>
-                  <h2 className="font-serif text-2xl sm:text-3xl text-[#f6f0e8] group-hover:text-[#f3d399] transition-colors leading-snug mb-3">
+                  <h2 className="font-serif text-2xl sm:text-3xl text-[#ebe9ce] group-hover:opacity-80 transition-opacity leading-snug mb-3">
                     {item.title}
                   </h2>
-                  <p className="text-sm text-[#cfc6ba] font-light leading-relaxed">
+                  <p className="text-sm text-[#ebe9ce]/80 font-light leading-relaxed">
                     {item.summary}
                   </p>
                 </div>
 
-                <span className="text-[10px] font-mono tracking-[0.22em] uppercase text-[#f3d399] pt-2">
+                <span className="text-[10px] font-mono tracking-[0.22em] uppercase text-[#ebe9ce] pt-2">
                   READ FEATURE NOTE →
                 </span>
               </div>
@@ -89,19 +88,19 @@ export const MediaPage: React.FC = () => {
         </div>
       </section>
 
-      <section className="bg-[#1b1410]/80 border-t border-[#c6a36a]/20 py-14 md:py-18">
+      <section className="bg-[#3B0A10]/80 border-t border-[#ebe9ce]/20 py-14 md:py-18">
         <div className="max-w-3xl mx-auto px-6 text-center space-y-4">
-          <p className="text-[10px] font-mono tracking-[0.26em] uppercase text-[#c6a36a]">
+          <p className="text-[10px] font-mono tracking-[0.26em] uppercase text-[#ebe9ce]/80">
             PRESS ENQUIRIES &amp; SCREENINGS
           </p>
-          <h2 className="font-serif text-3xl sm:text-4xl text-[#f6f0e8]">
+          <h2 className="font-serif text-3xl sm:text-4xl text-[#ebe9ce]">
             For editorial interviews, film stills &amp; private screenings.
           </h2>
           <div className="pt-2">
             <button
               type="button"
               onClick={() => navigateTo("/contact")}
-              className="px-7 py-3.5 border border-[#c6a36a]/45 text-[11px] font-mono tracking-[0.22em] uppercase text-[#f6f0e8] hover:bg-[#c6a36a] hover:text-[#160609] transition-colors cursor-pointer"
+              className="px-7 py-3.5 border border-[#ebe9ce]/45 text-[11px] font-mono tracking-[0.22em] uppercase text-[#ebe9ce] hover:bg-[#ebe9ce] hover:text-[#3B0A10] transition-colors cursor-pointer"
             >
               CONTACT THE PRESS DESK ↗
             </button>
@@ -111,35 +110,35 @@ export const MediaPage: React.FC = () => {
 
       {activePress && (
         <div
-          className="modal-backdrop-enter fixed inset-0 z-[100] flex items-center justify-center p-4 md:p-8 bg-black/85 backdrop-blur-md"
+          className="modal-backdrop-enter fixed inset-0 z-[100] flex items-center justify-center p-4 md:p-8 bg-[#3B0A10]/85 backdrop-blur-md"
           onClick={() => setActivePress(null)}
         >
           <div
-            className="modal-panel-enter relative w-full max-w-2xl bg-[#14080b]/95 border border-[#c6a36a]/35 p-6 sm:p-9 shadow-2xl"
+            className="modal-panel-enter relative w-full max-w-2xl bg-[#3B0A10]/95 border border-[#ebe9ce]/35 p-6 sm:p-9 shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
             <button
               type="button"
               onClick={() => setActivePress(null)}
-              className="absolute top-4 right-4 text-zinc-400 hover:text-white text-2xl p-2 cursor-pointer"
+              className="absolute top-4 right-4 text-[#ebe9ce]/70 hover:text-[#ebe9ce] text-2xl p-2 cursor-pointer"
               aria-label="Close press detail"
             >
               ✕
             </button>
-            <p className="text-[10px] font-mono tracking-[0.24em] uppercase text-[#c6a36a] mb-2">
+            <p className="text-[10px] font-mono tracking-[0.24em] uppercase text-[#ebe9ce]/80 mb-2">
               {activePress.publication} · {activePress.date}
             </p>
-            <h3 className="font-serif text-3xl text-[#f6f0e8] mb-5">{activePress.title}</h3>
-            <blockquote className="font-serif italic text-lg text-[#f3d399] border-l-2 border-[#c6a36a] pl-4 py-1 mb-5">
+            <h3 className="font-serif text-3xl text-[#ebe9ce] mb-5">{activePress.title}</h3>
+            <blockquote className="font-serif italic text-lg text-[#ebe9ce] border-l-2 border-[#ebe9ce] pl-4 py-1 mb-5">
               “{activePress.excerpt}”
             </blockquote>
-            <p className="text-sm sm:text-base text-[#d2c9be] font-light leading-relaxed mb-7">
+            <p className="text-sm sm:text-base text-[#ebe9ce]/85 font-light leading-relaxed mb-7">
               {activePress.summary}
             </p>
             <button
               type="button"
               onClick={() => setActivePress(null)}
-              className="px-5 py-2.5 bg-[#f6f0e8] text-[#17060a] text-[11px] font-mono tracking-[0.18em] uppercase cursor-pointer"
+              className="px-5 py-2.5 bg-[#ebe9ce] text-[#3B0A10] text-[11px] font-mono tracking-[0.18em] uppercase cursor-pointer"
             >
               Close Record
             </button>

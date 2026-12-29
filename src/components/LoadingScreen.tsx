@@ -1,8 +1,10 @@
 import React, { useEffect, useRef, useState } from "react";
 import Auralis from "./ui/Auralis";
+import SilkBackground from "./ui/SilkBackground";
 
-interface ScanNodeConfig {
+interface CityMarkerConfig {
   id: string;
+  label: string;
   anchorX: number;
   anchorY: number;
   desktopBoxRelX: number;
@@ -15,121 +17,154 @@ interface ScanNodeConfig {
   phase: number;
   appearAt: number; // 0..1 scan progress
   fadeOutAt: number; // 0..1.2 scan progress
-  zoom: number;
-  baseScore: number;
-  targetScore: number;
   sizeDesktop: number;
   sizeMobile: number;
 }
 
-const SCAN_NODES: ScanNodeConfig[] = [
+const CITY_MARKERS: CityMarkerConfig[] = [
   {
-    id: "camera",
-    anchorX: 0.49,
-    anchorY: 0.42,
-    desktopBoxRelX: 0.27,
-    desktopBoxRelY: 0.23,
-    mobileBoxRelX: 0.2,
-    mobileBoxRelY: -0.24,
-    driftX: 0.012,
-    driftY: 0.014,
-    driftFreq: 1.9,
-    phase: 0.2,
-    appearAt: 0.02,
-    fadeOutAt: 1.05,
-    zoom: 1.9,
-    baseScore: 0.8218,
-    targetScore: 0.9942,
-    sizeDesktop: 98,
-    sizeMobile: 64,
-  },
-  {
-    id: "silk",
-    anchorX: 0.24,
-    anchorY: 0.72,
-    desktopBoxRelX: 0.1,
-    desktopBoxRelY: 0.56,
-    mobileBoxRelX: 0.26,
-    mobileBoxRelY: 1.24,
-    driftX: -0.01,
-    driftY: 0.012,
-    driftFreq: 2.1,
-    phase: 1.4,
-    appearAt: 0.12,
-    fadeOutAt: 1.02,
-    zoom: 1.85,
-    baseScore: 0.6159,
-    targetScore: 0.974,
-    sizeDesktop: 94,
-    sizeMobile: 64,
-  },
-  {
-    id: "globe",
-    anchorX: 0.61,
-    anchorY: 0.23,
-    desktopBoxRelX: 0.84,
-    desktopBoxRelY: 0.19,
-    mobileBoxRelX: 0.53,
-    mobileBoxRelY: -0.28,
-    driftX: 0.012,
-    driftY: -0.01,
-    driftFreq: 1.7,
-    phase: 2.6,
-    appearAt: 0.06,
-    fadeOutAt: 0.98,
-    zoom: 1.85,
-    baseScore: 0.953,
-    targetScore: 1.0,
-    sizeDesktop: 100,
-    sizeMobile: 66,
-  },
-  {
-    id: "eyewear",
-    anchorX: 0.69,
-    anchorY: 0.5,
-    desktopBoxRelX: 0.89,
-    desktopBoxRelY: 0.47,
-    mobileBoxRelX: 0.84,
-    mobileBoxRelY: -0.22,
-    driftX: -0.009,
-    driftY: -0.012,
-    driftFreq: 2.2,
-    phase: 0.9,
-    appearAt: 0.22,
-    fadeOutAt: 1.08,
-    zoom: 1.95,
-    baseScore: 0.8474,
-    targetScore: 0.9864,
-    sizeDesktop: 92,
-    sizeMobile: 62,
-  },
-  {
-    id: "books",
-    anchorX: 0.58,
-    anchorY: 0.72,
-    desktopBoxRelX: 0.9,
-    desktopBoxRelY: 0.77,
-    mobileBoxRelX: 0.74,
-    mobileBoxRelY: 1.24,
-    driftX: 0.01,
+    id: "paris",
+    label: "PARIS",
+    anchorX: 0.33,
+    anchorY: 0.43,
+    desktopBoxRelX: 0.14,
+    desktopBoxRelY: 0.05,
+    mobileBoxRelX: 0.24,
+    mobileBoxRelY: -0.18,
+    driftX: 0.008,
     driftY: 0.01,
+    driftFreq: 1.5,
+    phase: 0.2,
+    appearAt: 0.04,
+    fadeOutAt: 1.06,
+    sizeDesktop: 126,
+    sizeMobile: 78,
+  },
+  {
+    id: "bali",
+    label: "BALI",
+    anchorX: 0.72,
+    anchorY: 0.44,
+    desktopBoxRelX: 0.86,
+    desktopBoxRelY: 0.18,
+    mobileBoxRelX: 0.76,
+    mobileBoxRelY: -0.18,
+    driftX: -0.008,
+    driftY: 0.009,
+    driftFreq: 1.7,
+    phase: 1.5,
+    appearAt: 0.14,
+    fadeOutAt: 1.04,
+    sizeDesktop: 126,
+    sizeMobile: 78,
+  },
+  {
+    id: "bangkok",
+    label: "BANGKOK",
+    anchorX: 0.28,
+    anchorY: 0.75,
+    desktopBoxRelX: 0.06,
+    desktopBoxRelY: 0.56,
+    mobileBoxRelX: 0.24,
+    mobileBoxRelY: 1.16,
+    driftX: 0.009,
+    driftY: -0.008,
     driftFreq: 1.6,
-    phase: 3.8,
-    appearAt: 0.32,
+    phase: 2.7,
+    appearAt: 0.24,
+    fadeOutAt: 1.08,
+    sizeDesktop: 132,
+    sizeMobile: 84,
+  },
+  {
+    id: "goa",
+    label: "GOA",
+    anchorX: 0.61,
+    anchorY: 0.77,
+    desktopBoxRelX: 0.88,
+    desktopBoxRelY: 0.75,
+    mobileBoxRelX: 0.76,
+    mobileBoxRelY: 1.16,
+    driftX: -0.007,
+    driftY: -0.01,
+    driftFreq: 1.8,
+    phase: 3.9,
+    appearAt: 0.34,
     fadeOutAt: 1.1,
-    zoom: 1.8,
-    baseScore: 0.7658,
-    targetScore: 1.0,
-    sizeDesktop: 98,
-    sizeMobile: 64,
+    sizeDesktop: 126,
+    sizeMobile: 78,
+  },
+  {
+    id: "milan",
+    label: "MILAN",
+    anchorX: 0.66,
+    anchorY: 0.31,
+    desktopBoxRelX: 1.07,
+    desktopBoxRelY: 0.45,
+    mobileBoxRelX: 0.5,
+    mobileBoxRelY: -0.38,
+    driftX: -0.006,
+    driftY: 0.008,
+    driftFreq: 1.65,
+    phase: 4.6,
+    appearAt: 0.42,
+    fadeOutAt: 1.09,
+    sizeDesktop: 124,
+    sizeMobile: 76,
+  },
+  {
+    id: "zurich",
+    label: "ZURICH",
+    anchorX: 0.42,
+    anchorY: 0.66,
+    desktopBoxRelX: 0.2,
+    desktopBoxRelY: 0.96,
+    mobileBoxRelX: 0.22,
+    mobileBoxRelY: 1.42,
+    driftX: 0.007,
+    driftY: -0.007,
+    driftFreq: 1.55,
+    phase: 5.2,
+    appearAt: 0.5,
+    fadeOutAt: 1.11,
+    sizeDesktop: 124,
+    sizeMobile: 76,
+  },
+  {
+    id: "bern",
+    label: "BERN",
+    anchorX: 0.52,
+    anchorY: 0.56,
+    desktopBoxRelX: 0.54,
+    desktopBoxRelY: 0.98,
+    mobileBoxRelX: 0.78,
+    mobileBoxRelY: 1.42,
+    driftX: -0.006,
+    driftY: -0.008,
+    driftFreq: 1.75,
+    phase: 5.9,
+    appearAt: 0.58,
+    fadeOutAt: 1.12,
+    sizeDesktop: 120,
+    sizeMobile: 74,
   },
 ];
 
-const ANCHOR_LINKS: Array<[string, string]> = [
-  ["globe", "camera"],
-  ["globe", "eyewear"],
-  ["camera", "silk"],
-  ["eyewear", "books"],
+interface OrbitSparkConfig {
+  orbitIdx: 0 | 1;
+  baseAngle: number;
+  speed: number;
+  radius: number;
+  phase: number;
+}
+
+const ORBIT_SPARKS: OrbitSparkConfig[] = [
+  { orbitIdx: 0, baseAngle: 0.4, speed: 0.32, radius: 2.8, phase: 0.0 },
+  { orbitIdx: 0, baseAngle: 2.2, speed: 0.32, radius: 2.1, phase: 1.2 },
+  { orbitIdx: 0, baseAngle: 4.1, speed: 0.32, radius: 3.1, phase: 2.5 },
+  { orbitIdx: 1, baseAngle: 1.1, speed: -0.26, radius: 2.6, phase: 0.7 },
+  { orbitIdx: 1, baseAngle: 3.5, speed: -0.26, radius: 2.0, phase: 2.1 },
+  { orbitIdx: 1, baseAngle: 5.3, speed: -0.26, radius: 2.9, phase: 3.4 },
 ];
 
 type LoaderPhase = "iris" | "scanning" | "dissolve" | "logoReveal" | "swipeUp";
@@ -147,11 +182,50 @@ const GRAIN_DATA_URI =
 const clamp = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v));
 const smooth = (t: number) => t * t * (3 - 2 * t);
 
+function rotatePoint(
+  cx: number,
+  cy: number,
+  rx: number,
+  ry: number,
+  theta: number,
+  rotDeg: number
+) {
+  const rad = (rotDeg * Math.PI) / 180;
+  const ex = rx * Math.cos(theta);
+  const ey = ry * Math.sin(theta);
+  return {
+    x: cx + ex * Math.cos(rad) - ey * Math.sin(rad),
+    y: cy + ex * Math.sin(rad) + ey * Math.cos(rad),
+  };
+}
+
+/**
+ * Intersects a segment from square center (bx, by) toward (ax, ay) with the box boundary
+ * so connector lines attach cleanly to the frame border rather than crossing city labels.
+ */
+function boxEdgePoint(
+  bx: number,
+  by: number,
+  halfSize: number,
+  ax: number,
+  ay: number
+) {
+  const dx = ax - bx;
+  const dy = ay - by;
+  const absMax = Math.max(Math.abs(dx), Math.abs(dy));
+  if (absMax < 1e-3) return { x: bx, y: by };
+  const t = halfSize / absMax;
+  return {
+    x: bx + dx * Math.min(1, t),
+    y: by + dy * Math.min(1, t),
+  };
+}
+
 export default function LoadingScreen({
   onComplete,
   irisText = "The Fashion Library Archive",
   irisWordSlot,
-  imageSrc = "/images/loading-emblem.png",
+  imageSrc = "/images/loading-suitcase.png",
 }: LoadingScreenProps) {
   const frameRef = useRef<HTMLDivElement | null>(null);
   const dotRef = useRef<HTMLSpanElement | null>(null);
@@ -167,17 +241,17 @@ export default function LoadingScreen({
   const [metrics, setMetrics] = useState({
     viewW: 1280,
     viewH: 720,
-    embLeft: 140,
-    embTop: 80,
-    embW: 1000,
-    embH: 562.5,
+    embLeft: 190,
+    embTop: 72,
+    embW: 900,
+    embH: 675,
   });
   const [scanProgress, setScanProgress] = useState(0);
   const [elapsedSec, setElapsedSec] = useState(0);
   const [phase, setPhase] = useState<LoaderPhase>("iris");
   const [irisOpened, setIrisOpened] = useState(false);
 
-  // Measure viewport & emblem box for exact callout lines & magnified lens crops
+  // Measure viewport & suitcase stage box for exact marker anchors and orbital paths
   useEffect(() => {
     const updateMetrics = () => {
       const ov = frameRef.current?.getBoundingClientRect();
@@ -214,13 +288,13 @@ export default function LoadingScreen({
     };
   }, []);
 
-  // Automated IrisScroll opening -> Books + Lens calibration -> Dissolve -> Big FL Logo -> Swipe Up
+  // Automated IrisScroll opening -> Suitcase city markups -> Dissolve -> Big FL Logo -> Swipe Up
   useEffect(() => {
     const reduced = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
     const irisHoldBeforeOpenMs = reduced ? 100 : 620;
     const irisOpenMs = reduced ? 350 : 1250;
-    const scanMs = reduced ? 700 : 2700;
-    const dissolveMs = reduced ? 180 : 320;
+    const scanMs = reduced ? 700 : 2850;
+    const dissolveMs = reduced ? 180 : 340;
     const logoHoldMs = reduced ? 450 : 1150;
     const swipeUpMs = reduced ? 350 : 780;
 
@@ -235,7 +309,6 @@ export default function LoadingScreen({
       setElapsedSec(totalElapsed / 1000);
 
       if (stage === "iris") {
-        // Iris aperture timing matching IrisScroll physics
         const rawIris = clamp((totalElapsed - irisHoldBeforeOpenMs) / irisOpenMs, 0, 1);
         const k = clamp(rawIris, 0, 1);
 
@@ -263,7 +336,7 @@ export default function LoadingScreen({
           }
 
           if (emblemImgRef.current) {
-            const zoomFactor = 1.24 - 0.24 * (k * 0.6 + m * 0.4);
+            const zoomFactor = 1.22 - 0.22 * (k * 0.6 + m * 0.4);
             emblemImgRef.current.style.transformOrigin = `${x.toFixed(1)}px ${y.toFixed(1)}px`;
             emblemImgRef.current.style.transform = `scale(${zoomFactor.toFixed(4)})`;
           }
@@ -288,7 +361,7 @@ export default function LoadingScreen({
         rafId = requestAnimationFrame(tick);
       } else if (stage === "scanning") {
         const rawScan = clamp((now - scanStart) / scanMs, 0, 1);
-        const eased = 1 - Math.pow(1 - rawScan, 1.8);
+        const eased = 1 - Math.pow(1 - rawScan, 1.75);
         setScanProgress(eased);
 
         if (rawScan < 1) {
@@ -327,8 +400,8 @@ export default function LoadingScreen({
   const showLogo = phase === "logoReveal" || phase === "swipeUp";
   const isSwipingUp = phase === "swipeUp";
 
-  // Live nodes for magnified lens boxes & SVG callouts
-  const liveNodes = SCAN_NODES.map((node) => {
+  // Live city callouts & connector lines
+  const liveNodes = CITY_MARKERS.map((node) => {
     const baseRelX = isMobile ? node.mobileBoxRelX : node.desktopBoxRelX;
     const baseRelY = isMobile ? node.mobileBoxRelY : node.desktopBoxRelY;
 
@@ -337,7 +410,7 @@ export default function LoadingScreen({
     const relY =
       baseRelY + Math.cos(elapsedSec * (node.driftFreq * 0.85) + node.phase) * node.driftY;
 
-    const fadeInSpan = 0.14;
+    const fadeInSpan = 0.16;
     const fadeOutSpan = 0.16;
     const inAlpha = Math.max(0, Math.min(1, (scanProgress - node.appearAt) / fadeInSpan));
     const outAlpha =
@@ -346,15 +419,10 @@ export default function LoadingScreen({
         : 1;
     const opacity = showScanElements ? inAlpha * outAlpha : 0;
 
-    const localT = Math.max(0, Math.min(1, (scanProgress - node.appearAt) / 0.72));
-    const flicker = Math.sin(elapsedSec * 9 + node.phase) * 0.008 * (1 - localT);
-    const score = Math.min(
-      1,
-      Math.max(0, node.baseScore + (node.targetScore - node.baseScore) * localT + flicker)
-    );
+    // Animate connector line drawing outward from anchor pin toward box edge
+    const lineDraw = clamp((scanProgress - node.appearAt) / 0.22, 0, 1);
 
     const boxSize = isMobile ? node.sizeMobile : node.sizeDesktop;
-
     const ax = metrics.embLeft + node.anchorX * metrics.embW;
     const ay = metrics.embTop + node.anchorY * metrics.embH;
 
@@ -367,19 +435,41 @@ export default function LoadingScreen({
       Math.min(metrics.viewH - margin - 52, rawBoxCy)
     );
 
+    const edge = boxEdgePoint(boxCx, boxCy, boxSize / 2, ax, ay);
+
     return {
       ...node,
       ax,
       ay,
       boxCx,
       boxCy,
+      edgeX: edge.x,
+      edgeY: edge.y,
       opacity,
-      score,
+      lineDraw,
       boxSize,
     };
   });
 
-  const nodeMap = new Map(liveNodes.map((n) => [n.id, n]));
+  // Orbital ellipses sweeping around the suitcase
+  const orbitCenter = {
+    x: metrics.embLeft + 0.49 * metrics.embW,
+    y: metrics.embTop + 0.56 * metrics.embH,
+  };
+  const orbits = [
+    {
+      rx: metrics.embW * (isMobile ? 0.52 : 0.55),
+      ry: metrics.embH * (isMobile ? 0.2 : 0.24),
+      rot: -17,
+    },
+    {
+      rx: metrics.embW * (isMobile ? 0.47 : 0.5),
+      ry: metrics.embH * (isMobile ? 0.26 : 0.31),
+      rot: 15,
+    },
+  ];
+  const orbitOpacity = showScanElements ? clamp(scanProgress / 0.22, 0, 1) * 0.72 : 0;
+
   const pct = Math.min(100, Math.round(scanProgress * 100));
 
   // IrisScroll overlapping dual-text line: ground copy (#151515) & inside-circle copy (#ffffff)
@@ -390,13 +480,13 @@ export default function LoadingScreen({
       }}
       aria-hidden={copy === 1}
       className="absolute inset-0 z-30 flex items-center justify-center px-[6vw] text-center pointer-events-none"
-      style={{ color: copy === 0 ? "#151515" : "#ffffff" }}
+      style={{ color: copy === 0 ? "#3B0A10" : "#ebe9ce" }}
     >
       <span
         className="max-w-[16ch] text-[clamp(2.4rem,6.6vw,6.4rem)] leading-[0.98] tracking-[-0.045em] text-balance"
         style={{
-          fontWeight: 600,
-          fontFamily: '"Instrument Serif", Georgia, serif',
+          fontWeight: 500,
+          fontFamily: '"EB Garamond", Georgia, serif',
         }}
       >
         {words.map((word, i) => (
@@ -440,7 +530,7 @@ export default function LoadingScreen({
       ref={frameRef}
       className="fixed inset-0 z-[200] overflow-hidden select-none"
       style={{
-        backgroundColor: "#f1efe9",
+        backgroundColor: "#ebe9ce",
         transform: isSwipingUp ? "translate3d(0, -100%, 0)" : "translate3d(0, 0, 0)",
         transition: "transform 780ms cubic-bezier(0.76, 0, 0.24, 1)",
         willChange: "transform",
@@ -461,25 +551,25 @@ export default function LoadingScreen({
       {/* Iris Base Typography Line on Archival Cream Ground (#f1efe9) */}
       {renderIrisLine(0)}
 
-      {/* Iris Aperture Layer Revealing Grainy Crimson Auralis + Long-Exposure Motion + Burgundy Texture + Books + Lens Boxes + FL Logo */}
+      {/* Iris Aperture Layer Revealing Crimson Shader + Suitcase + City Callouts + FL Logo */}
       <div
         ref={layerRef}
         className="iris-open absolute inset-0 overflow-hidden"
         style={{
           clipPath: "circle(0px at 50% 50%)",
-          backgroundColor: "#0c0305",
+          backgroundColor: "#3B0A10",
         }}
       >
-        {/* Grainy dark crimson background fallback & live WebGL Auralis shader */}
+        {/* Grainy dark oxblood background fallback & live WebGL Auralis shader */}
         <img
           src="/images/loading-grain-bg.png"
           alt=""
           aria-hidden="true"
-          className="absolute inset-0 size-full object-cover pointer-events-none"
+          className="absolute inset-0 size-full object-cover pointer-events-none opacity-40"
         />
-        <div className="absolute inset-0 pointer-events-none opacity-85">
+        <div className="absolute inset-0 pointer-events-none opacity-90">
           <Auralis
-            colors={["#ef4444", "#dc2626", "#b91c1c"]}
+            colors={["#3B0A10", "#3B0A10", "#3B0A10"]}
             speed={0.3}
             grain={0.65}
             height="100vh"
@@ -487,7 +577,17 @@ export default function LoadingScreen({
           />
         </div>
 
-        {/* Long-exposure warm motion background feathered cleanly into the grainy crimson canvas */}
+        {/* Flowing WebGL satin fabric ribbons behind the suitcase */}
+        <div className="absolute inset-0 pointer-events-none opacity-85">
+          <SilkBackground
+            dark="#2a0509"
+            mid="#8e1f2a"
+            shine="#e8877a"
+            speed={1}
+          />
+        </div>
+
+        {/* Long-exposure warm motion background feathered cleanly into crimson canvas */}
         <img
           ref={bgPhotoRef}
           src="/images/loading-bg.jpg"
@@ -495,8 +595,8 @@ export default function LoadingScreen({
           aria-hidden="true"
           className="absolute inset-0 size-full object-cover will-change-transform pointer-events-none"
           style={{
-            opacity: showEmblem ? 0.78 : 0.24,
-            filter: "saturate(1.08) contrast(1.04) brightness(0.98)",
+            opacity: showEmblem ? 0.42 : 0.18,
+            filter: "saturate(1.06) contrast(1.04) brightness(0.9)",
             mixBlendMode: "screen",
             WebkitMaskImage:
               "radial-gradient(ellipse 84% 84% at 50% 50%, #000 32%, transparent 94%)",
@@ -511,18 +611,8 @@ export default function LoadingScreen({
           className="absolute inset-0 pointer-events-none"
           style={{
             background:
-              "radial-gradient(circle at 50% 48%, rgba(82, 12, 22, 0.14) 0%, rgba(40, 5, 11, 0.36) 62%, rgba(10, 1, 3, 0.62) 100%)",
+              "radial-gradient(circle at 50% 48%, rgba(82, 12, 22, 0.16) 0%, rgba(36, 4, 10, 0.42) 64%, rgba(10, 1, 3, 0.72) 100%)",
             mixBlendMode: "multiply",
-          }}
-          aria-hidden="true"
-        />
-
-        {/* Woven luxury linen / velvet micro-texture layer */}
-        <div
-          className="absolute inset-0 pointer-events-none"
-          style={{
-            backgroundImage:
-              "repeating-linear-gradient(45deg, rgba(255, 224, 196, 0.025) 0 1px, transparent 1px 6px), repeating-linear-gradient(-45deg, rgba(0, 0, 0, 0.08) 0 1px, transparent 1px 6px)",
           }}
           aria-hidden="true"
         />
@@ -533,7 +623,7 @@ export default function LoadingScreen({
           style={{
             backgroundImage: GRAIN_DATA_URI,
             backgroundRepeat: "repeat",
-            opacity: 0.28,
+            opacity: 0.24,
             mixBlendMode: "overlay",
           }}
           aria-hidden="true"
@@ -550,12 +640,12 @@ export default function LoadingScreen({
             transition: "opacity 380ms cubic-bezier(0.22, 1, 0.36, 1)",
           }}
         >
-          <span className="text-[10px] font-mono tracking-[0.22em] text-[#f3d399]/80 uppercase">
+          <span className="text-[10px] font-mono tracking-[0.22em] text-[#ebe9ce]/80 uppercase">
             THE FASHION LIBRARY
           </span>
         </div>
 
-        {/* Stage 1 Scan Layer (Books Emblem + Callout Lines + Lens Boxes) */}
+        {/* Stage 1: Centered Suitcase + Orbital Golden Curves + City Marker Boxes */}
         <div
           className="absolute inset-0 flex items-center justify-center pointer-events-none"
           style={{
@@ -565,28 +655,28 @@ export default function LoadingScreen({
               "opacity 420ms cubic-bezier(0.22, 1, 0.36, 1), transform 460ms cubic-bezier(0.22, 1, 0.36, 1)",
           }}
         >
-          {/* Large Centered Books & Globe Emblem Stage */}
+          {/* Centered 1475x1066 Transparent Suitcase PNG Stage */}
           <div
             ref={emblemRef}
-            className="relative z-10 w-full aspect-[16/9] flex items-center justify-center"
+            className="relative z-10 w-full aspect-[1475/1066] flex items-center justify-center"
             style={{
               maxWidth: isMobile
-                ? "min(94vw, calc(46vh * 1.7778))"
-                : "min(74vw, calc(80vh * 1.7778), 1120px)",
+                ? "min(88vw, calc(45vh * 1.3837))"
+                : "min(62vw, calc(70vh * 1.3837), 860px)",
             }}
           >
             <img
               ref={emblemImgRef}
               src={imageSrc}
-              alt="The Fashion Library archive emblem"
+              alt="The Fashion Library archive suitcase"
               className="w-full h-full object-contain will-change-transform"
               style={{
-                filter: "drop-shadow(0 30px 56px rgba(0, 0, 0, 0.78))",
+                filter: "drop-shadow(0 30px 64px rgba(0, 0, 0, 0.88))",
               }}
             />
           </div>
 
-          {/* Full-Viewport SVG Callout Lines + Anchor Reticle Dots */}
+          {/* Full-Viewport SVG Orbital Curves, Sparkles, Connector Lines & Pinpoint Dots */}
           <svg
             className="absolute inset-0 w-full h-full pointer-events-none z-20"
             viewBox={`0 0 ${metrics.viewW} ${metrics.viewH}`}
@@ -595,115 +685,125 @@ export default function LoadingScreen({
               transition: "opacity 360ms ease-out",
             }}
           >
-            {ANCHOR_LINKS.map(([fromId, toId]) => {
-              const fromNode = nodeMap.get(fromId);
-              const toNode = nodeMap.get(toId);
-              if (!fromNode || !toNode) return null;
-              const alpha = Math.min(fromNode.opacity, toNode.opacity) * 0.25;
-              if (alpha <= 0.02) return null;
+            <defs>
+              <radialGradient id="suitcaseSparkGlow">
+                <stop offset="0%" stopColor="#ebe9ce" stopOpacity="1" />
+                <stop offset="45%" stopColor="#ebe9ce" stopOpacity="0.85" />
+                <stop offset="100%" stopColor="#ebe9ce" stopOpacity="0" />
+              </radialGradient>
+            </defs>
 
-              return (
-                <line
-                  key={`link-${fromId}-${toId}`}
-                  x1={fromNode.ax}
-                  y1={fromNode.ay}
-                  x2={toNode.ax}
-                  y2={toNode.ay}
-                  stroke={`rgba(243, 211, 153, ${alpha.toFixed(3)})`}
-                  strokeWidth="0.85"
-                  strokeDasharray="3 4"
+            {/* Sweeping Beige Orbital Ellipses around the Suitcase */}
+            {orbitOpacity > 0.01 &&
+              orbits.map((orbit, idx) => (
+                <ellipse
+                  key={`orbit-${idx}`}
+                  cx={orbitCenter.x}
+                  cy={orbitCenter.y}
+                  rx={orbit.rx}
+                  ry={orbit.ry}
+                  fill="none"
+                  stroke={`rgba(235, 233, 206, ${(orbitOpacity * 0.45).toFixed(3)})`}
+                  strokeWidth="0.95"
+                  transform={`rotate(${orbit.rot} ${orbitCenter.x} ${orbitCenter.y})`}
                 />
-              );
-            })}
+              ))}
 
+            {/* Animated Beige Dust Sparks glinting along the Orbital Paths */}
+            {orbitOpacity > 0.01 &&
+              ORBIT_SPARKS.map((sp, i) => {
+                const orbit = orbits[sp.orbitIdx];
+                const theta = sp.baseAngle + elapsedSec * sp.speed;
+                const pos = rotatePoint(
+                  orbitCenter.x,
+                  orbitCenter.y,
+                  orbit.rx,
+                  orbit.ry,
+                  theta,
+                  orbit.rot
+                );
+                const pulse = 0.65 + 0.35 * Math.sin(elapsedSec * 3.4 + sp.phase);
+                return (
+                  <g key={`spark-${i}`} opacity={orbitOpacity * pulse}>
+                    <circle
+                      cx={pos.x}
+                      cy={pos.y}
+                      r={sp.radius * 3.4}
+                      fill="url(#suitcaseSparkGlow)"
+                    />
+                    <circle cx={pos.x} cy={pos.y} r={sp.radius * 0.65} fill="#ebe9ce" />
+                  </g>
+                );
+              })}
+
+            {/* City Marker Connector Lines & Pinpoint Dots */}
             {liveNodes.map((node) => {
               if (node.opacity <= 0.02) return null;
-              const lineAlpha = node.opacity * 0.58;
+              const lineAlpha = node.opacity * 0.72;
+              const curEndX = node.ax + (node.edgeX - node.ax) * node.lineDraw;
+              const curEndY = node.ay + (node.edgeY - node.ay) * node.lineDraw;
 
               return (
                 <g key={`callout-${node.id}`}>
                   <line
                     x1={node.ax}
                     y1={node.ay}
-                    x2={node.boxCx}
-                    y2={node.boxCy}
-                    stroke={`rgba(247, 232, 206, ${lineAlpha.toFixed(3)})`}
+                    x2={curEndX}
+                    y2={curEndY}
+                    stroke={`rgba(235, 233, 206, ${lineAlpha.toFixed(3)})`}
                     strokeWidth="1"
                   />
                   <circle
                     cx={node.ax}
                     cy={node.ay}
-                    r="6.5"
-                    fill="none"
-                    stroke={`rgba(243, 211, 153, ${(node.opacity * 0.5).toFixed(3)})`}
-                    strokeWidth="0.9"
+                    r="8"
+                    fill="url(#suitcaseSparkGlow)"
+                    opacity={node.opacity * 0.75}
                   />
                   <circle
                     cx={node.ax}
                     cy={node.ay}
-                    r="2.4"
-                    fill={`rgba(247, 232, 206, ${(node.opacity * 0.95).toFixed(3)})`}
+                    r="2.6"
+                    fill={`rgba(235, 233, 206, ${node.opacity.toFixed(3)})`}
                   />
                 </g>
               );
             })}
           </svg>
 
-          {/* Outer Magnified Lens Boxes */}
+          {/* Translucent Square Hairline Destination Boxes (PARIS · BALI · BANGKOK · GOA) */}
           {liveNodes.map((node) => {
             if (node.opacity <= 0.02) return null;
 
             const left = node.boxCx - node.boxSize / 2;
             const top = node.boxCy - node.boxSize / 2;
-            const zoomW = metrics.embW * node.zoom;
-            const zoomH = metrics.embH * node.zoom;
-            const imgOffsetX = node.boxSize / 2 - node.anchorX * zoomW;
-            const imgOffsetY = node.boxSize / 2 - node.anchorY * zoomH;
 
             return (
               <div
                 key={node.id}
-                className="absolute z-30 overflow-hidden pointer-events-none"
+                className="absolute z-30 flex items-center justify-center pointer-events-none"
                 style={{
                   left: `${left}px`,
                   top: `${top}px`,
                   width: `${node.boxSize}px`,
                   height: `${node.boxSize}px`,
                   opacity: node.opacity,
-                  border: "1px solid rgba(243, 211, 153, 0.72)",
-                  boxShadow: "0 16px 40px rgba(0, 0, 0, 0.72)",
-                  background:
-                    "radial-gradient(circle at center, #4c0d17 0%, #24050a 100%)",
+                  border: "1px solid rgba(235, 233, 206, 0.48)",
+                  backgroundColor: "rgba(59, 10, 16, 0.42)",
+                  backdropFilter: "blur(3px)",
+                  boxShadow: "0 14px 36px rgba(0, 0, 0, 0.36)",
                 }}
               >
-                <img
-                  src={imageSrc}
-                  alt=""
-                  aria-hidden="true"
-                  className="max-w-none object-contain"
+                <span
+                  className="text-center text-[11px] sm:text-[13px] md:text-[15px] tracking-[0.22em] uppercase text-[#ebe9ce]"
                   style={{
-                    position: "absolute",
-                    left: `${imgOffsetX}px`,
-                    top: `${imgOffsetY}px`,
-                    width: `${zoomW}px`,
-                    height: `${zoomH}px`,
-                    filter: "contrast(1.06) brightness(1.04)",
+                    fontFamily: '"Inter", system-ui, sans-serif',
+                    fontWeight: 500,
+                    textShadow: "0 1px 10px rgba(0, 0, 0, 0.88)",
                   }}
-                />
-
-                <div
-                  className="absolute inset-0"
-                  style={{ backgroundColor: "rgba(22, 3, 7, 0.22)" }}
-                />
-
-                <div className="relative z-10 w-full h-full flex items-center justify-center">
-                  <span
-                    className="font-mono text-[10px] sm:text-[11px] tracking-[0.06em] text-[#fdf7ee]"
-                    style={{ textShadow: "0 1px 6px rgba(0, 0, 0, 0.92)" }}
-                  >
-                    {node.score.toFixed(4)}
-                  </span>
-                </div>
+                >
+                  {node.label}
+                </span>
               </div>
             );
           })}
@@ -724,11 +824,10 @@ export default function LoadingScreen({
         >
           <img
             src="/brand-logo.png"
-            alt="FL — The Fashion Library"
-            className="w-[86vw] max-w-[400px] sm:max-w-[540px] md:max-w-[700px] lg:max-w-[820px] h-auto object-contain"
+            alt="FL — The Fashion Library est. 2018"
+            className="w-[84vw] max-w-[380px] sm:max-w-[520px] md:max-w-[660px] lg:max-w-[780px] h-auto object-contain"
             style={{
-              mixBlendMode: "screen",
-              filter: "contrast(1.2) brightness(1.06)",
+              filter: "drop-shadow(0 18px 44px rgba(0, 0, 0, 0.85))",
             }}
           />
         </div>
@@ -744,13 +843,13 @@ export default function LoadingScreen({
           }}
         >
           <div className="flex items-center justify-between text-[10px] font-mono tracking-[0.2em] uppercase">
-            <span className="text-[#f3d399]/75">ARCHIVE CALIBRATION</span>
-            <span className="text-[#f3d399]">{String(pct).padStart(3, "0")}%</span>
+            <span className="text-[#ebe9ce]/75">ARCHIVE CALIBRATION</span>
+            <span className="text-[#ebe9ce]">{String(pct).padStart(3, "0")}%</span>
           </div>
 
-          <div className="relative w-full h-[2px] bg-white/15">
+          <div className="relative w-full h-[2px] bg-[#ebe9ce]/20">
             <div
-              className="h-full bg-gradient-to-r from-[#c6a36a]/60 via-[#f3d399] to-[#fff5e4]"
+              className="h-full bg-[#ebe9ce]"
               style={{
                 width: `${pct}%`,
                 transition: "width 80ms linear",
@@ -764,7 +863,7 @@ export default function LoadingScreen({
                 transition: "left 80ms linear",
               }}
             >
-              <div className="relative w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-[#24060b] border border-[#f3d399]/80 shadow-[0_0_22px_rgba(243,211,153,0.5)] flex items-center justify-center">
+              <div className="relative w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-[#3B0A10] border border-[#ebe9ce]/85 shadow-[0_0_22px_rgba(235,233,206,0.35)] flex items-center justify-center">
                 <svg
                   viewBox="0 0 32 32"
                   className="w-8 h-8 sm:w-9 sm:h-9"
@@ -778,7 +877,7 @@ export default function LoadingScreen({
                     cy="16"
                     r="13.5"
                     fill="none"
-                    stroke="#c6a36a"
+                    stroke="#ebe9ce"
                     strokeWidth="0.9"
                     strokeOpacity="0.65"
                   />
@@ -787,18 +886,18 @@ export default function LoadingScreen({
                     cy="16"
                     r="10.5"
                     fill="none"
-                    stroke="#f3d399"
+                    stroke="#ebe9ce"
                     strokeWidth="0.5"
                     strokeOpacity="0.35"
                     strokeDasharray="1.5 2.5"
                   />
-                  <line x1="16" y1="2" x2="16" y2="6" stroke="#f3d399" strokeWidth="1.3" />
-                  <line x1="16" y1="26" x2="16" y2="30" stroke="#c6a36a" strokeWidth="1" />
-                  <line x1="2" y1="16" x2="6" y2="16" stroke="#c6a36a" strokeWidth="1" />
-                  <line x1="26" y1="16" x2="30" y2="16" stroke="#c6a36a" strokeWidth="1" />
-                  <polygon points="16,4.5 19.2,16 16,14 12.8,16" fill="#f3d399" />
-                  <polygon points="16,27.5 19.2,16 16,18 12.8,16" fill="#8d5e32" />
-                  <circle cx="16" cy="16" r="1.8" fill="#fff7e8" />
+                  <line x1="16" y1="2" x2="16" y2="6" stroke="#ebe9ce" strokeWidth="1.3" />
+                  <line x1="16" y1="26" x2="16" y2="30" stroke="#ebe9ce" strokeWidth="1" strokeOpacity="0.7" />
+                  <line x1="2" y1="16" x2="6" y2="16" stroke="#ebe9ce" strokeWidth="1" strokeOpacity="0.7" />
+                  <line x1="26" y1="16" x2="30" y2="16" stroke="#ebe9ce" strokeWidth="1" strokeOpacity="0.7" />
+                  <polygon points="16,4.5 19.2,16 16,14 12.8,16" fill="#ebe9ce" />
+                  <polygon points="16,27.5 19.2,16 16,18 12.8,16" fill="#ebe9ce" fillOpacity="0.45" />
+                  <circle cx="16" cy="16" r="1.8" fill="#ebe9ce" />
                 </svg>
               </div>
             </div>

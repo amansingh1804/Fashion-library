@@ -13,23 +13,23 @@ export const FilmDetailModal: React.FC<FilmDetailModalProps> = ({ film, onClose 
 
   return (
     <div
-      className="modal-backdrop-enter fixed inset-0 z-[100] flex items-center justify-center p-4 md:p-8 bg-black/85 backdrop-blur-md"
+      className="modal-backdrop-enter fixed inset-0 z-[100] flex items-center justify-center p-4 md:p-8 bg-[#3B0A10]/85 backdrop-blur-md"
       onClick={onClose}
     >
       <div
-        className="modal-panel-enter relative w-full max-w-4xl max-h-[90vh] overflow-y-auto bg-[#12090b]/95 border border-[#c6a36a]/30 rounded-lg p-6 md:p-10 shadow-2xl text-left text-[#f6f0e8]"
+        className="modal-panel-enter relative w-full max-w-4xl max-h-[90vh] overflow-y-auto bg-[#3B0A10]/95 border border-[#ebe9ce]/30 rounded-lg p-6 md:p-10 shadow-2xl text-left text-[#ebe9ce]"
         onClick={(e) => e.stopPropagation()}
       >
         <button
           onClick={onClose}
-          className="absolute top-5 right-5 text-zinc-400 hover:text-white p-2 text-2xl leading-none transition-colors cursor-pointer"
+          className="absolute top-5 right-5 text-[#ebe9ce]/70 hover:text-[#ebe9ce] p-2 text-2xl leading-none transition-colors cursor-pointer"
           aria-label="Close dialog"
         >
           ✕
         </button>
 
         <div className="grid md:grid-cols-2 gap-8 items-center">
-          <div className="overflow-hidden rounded-md border border-[#c6a36a]/20 aspect-[3/4] bg-[#16080b]">
+          <div className="overflow-hidden rounded-md border border-[#ebe9ce]/20 aspect-[3/4] bg-[#3B0A10]">
             <img
               src={film.image}
               alt={film.title}
@@ -39,7 +39,7 @@ export const FilmDetailModal: React.FC<FilmDetailModalProps> = ({ film, onClose 
 
           <div className="flex flex-col justify-between space-y-6">
             <div>
-              <div className="flex flex-wrap items-center gap-3 text-xs tracking-[0.2em] text-[#c6a36a] uppercase mb-2 font-mono">
+              <div className="flex flex-wrap items-center gap-3 text-xs tracking-[0.2em] text-[#ebe9ce]/80 uppercase mb-2 font-mono">
                 <span>{film.code}</span>
                 <span>·</span>
                 {hasCityPage ? (
@@ -49,7 +49,7 @@ export const FilmDetailModal: React.FC<FilmDetailModalProps> = ({ film, onClose 
                       onClose();
                       navigateTo(`/cities/${film.citySlug}`);
                     }}
-                    className="hover:underline cursor-pointer text-[#c6a36a]"
+                    className="hover:underline cursor-pointer text-[#ebe9ce]"
                   >
                     {film.cityName}
                   </button>
@@ -60,29 +60,29 @@ export const FilmDetailModal: React.FC<FilmDetailModalProps> = ({ film, onClose 
                 <span>{film.runtime}</span>
               </div>
 
-              <h3 className="text-3xl md:text-4xl font-serif text-white tracking-tight leading-tight mb-2">
+              <h3 className="text-3xl md:text-4xl font-serif text-[#ebe9ce] tracking-tight leading-tight mb-2">
                 {film.title}
               </h3>
 
-              <p className="text-xs font-medium text-[#f3d399] tracking-[0.16em] uppercase mb-4">
+              <p className="text-xs font-medium text-[#ebe9ce]/85 tracking-[0.16em] uppercase mb-4">
                 {film.founder} — {film.role}
               </p>
 
-              <p className="text-neutral-300 text-base leading-relaxed mb-4">
+              <p className="text-[#ebe9ce]/85 text-base leading-relaxed mb-4">
                 {film.summary}
               </p>
 
-              <p className="text-sm italic text-neutral-300 border-l-2 border-[#c6a36a] pl-4 py-1 font-serif">
+              <p className="text-sm italic text-[#ebe9ce]/85 border-l-2 border-[#ebe9ce] pl-4 py-1 font-serif">
                 “{film.quote}”
               </p>
             </div>
 
-            <div className="pt-5 border-t border-white/10 flex flex-wrap items-center justify-between gap-4">
+            <div className="pt-5 border-t border-[#ebe9ce]/15 flex flex-wrap items-center justify-between gap-4">
               <div className="flex flex-wrap gap-2">
                 {film.tags.map((tag) => (
                   <span
                     key={tag}
-                    className="text-[10px] tracking-wider uppercase px-2.5 py-1 bg-white/5 border border-white/10 rounded text-neutral-300"
+                    className="text-[10px] tracking-wider uppercase px-2.5 py-1 bg-[#ebe9ce]/10 border border-[#ebe9ce]/15 rounded text-[#ebe9ce]/85"
                   >
                     {tag}
                   </span>
@@ -97,7 +97,7 @@ export const FilmDetailModal: React.FC<FilmDetailModalProps> = ({ film, onClose 
                       onClose();
                       navigateTo(`/cities/${film.citySlug}`);
                     }}
-                    className="px-4 py-2.5 border border-[#c6a36a]/50 text-[#f3d399] hover:bg-[#c6a36a]/15 text-[11px] font-medium uppercase tracking-[0.16em] rounded transition-colors cursor-pointer"
+                    className="px-4 py-2.5 border border-[#ebe9ce]/50 text-[#ebe9ce] hover:bg-[#ebe9ce]/15 text-[11px] font-medium uppercase tracking-[0.16em] rounded transition-colors cursor-pointer"
                   >
                     Explore {film.cityName} →
                   </button>
@@ -108,7 +108,7 @@ export const FilmDetailModal: React.FC<FilmDetailModalProps> = ({ film, onClose 
                       onClose();
                       navigateTo("/founder-films");
                     }}
-                    className="px-4 py-2.5 border border-[#c6a36a]/50 text-[#f3d399] hover:bg-[#c6a36a]/15 text-[11px] font-medium uppercase tracking-[0.16em] rounded transition-colors cursor-pointer"
+                    className="px-4 py-2.5 border border-[#ebe9ce]/50 text-[#ebe9ce] hover:bg-[#ebe9ce]/15 text-[11px] font-medium uppercase tracking-[0.16em] rounded transition-colors cursor-pointer"
                   >
                     Founder Films →
                   </button>
@@ -117,7 +117,7 @@ export const FilmDetailModal: React.FC<FilmDetailModalProps> = ({ film, onClose 
                 <button
                   type="button"
                   onClick={onClose}
-                  className="px-4 py-2.5 bg-[#f6f0e8] text-[#14070a] hover:bg-white text-[11px] font-medium uppercase tracking-[0.16em] rounded transition-colors cursor-pointer"
+                  className="px-4 py-2.5 bg-[#ebe9ce] text-[#3B0A10] hover:opacity-90 text-[11px] font-medium uppercase tracking-[0.16em] rounded transition-colors cursor-pointer"
                 >
                   Close
                 </button>

@@ -179,15 +179,15 @@ export const figureBox = (
 
 export const STORY = { head: 0, disc: 80, letter: 220, letterStep: 46, figure: 380, scan: 950, arms: 120, armStep: 70, columns: 1000, legal: 1100 }
 
-// Preset customized directly to The Fashion Library Signature Luxe palette (--bone, --ink, and --burgundy / --gold)
+// Preset customized strictly to Brand Colours: BEIGE (#ebe9ce) and OXBLOOD (#3B0A10)
 const PRESETS: { [k: string]: StrobePalette } = {
-  fashion: { paper: "#f6f0e8", ink: "#0d0709", accent: "#4a0e1e", figure: "#0d0709", figureLight: "#f6f0e8" },
-  crimson: { paper: "#f6f0e8", ink: "#0d0709", accent: "#4a0e1e", figure: "#0d0709", figureLight: "#f6f0e8" },
-  midnight: { paper: "#0d0709", ink: "#f6f0e8", accent: "#c6a36a", figure: "#0d0709", figureLight: "#f6f0e8" },
+  fashion: { paper: "#ebe9ce", ink: "#3B0A10", accent: "#3B0A10", figure: "#3B0A10", figureLight: "#ebe9ce" },
+  crimson: { paper: "#ebe9ce", ink: "#3B0A10", accent: "#3B0A10", figure: "#3B0A10", figureLight: "#ebe9ce" },
+  midnight: { paper: "#3B0A10", ink: "#ebe9ce", accent: "#ebe9ce", figure: "#3B0A10", figureLight: "#ebe9ce" },
 }
 
-const DISPLAY_FONT = 'Impact, Haettenschweiler, "Franklin Gothic Medium", "Arial Narrow", "Helvetica Neue", Arial, sans-serif'
-const MONO_FONT = '"DM Sans", "SFMono-Regular", Menlo, Consolas, monospace'
+const DISPLAY_FONT = '"Inter", "Helvetica Neue", Arial, sans-serif'
+const MONO_FONT = '"Inter", system-ui, sans-serif'
 
 const DEFAULT_COLUMNS: StrobeColumn[] = [
   {
@@ -252,7 +252,7 @@ const SDF_CSS = `
 .sdf-seal-ring { transform-origin: 50px 50px; }
 .sdf-seal:hover .sdf-seal-ring { animation: sdf-spin 14s linear infinite; }
 .sdf-seal text { font-family: var(--sdf-mono); fill: currentColor; }
-.sdf-seal .sdf-seal-mark { font-family: "Instrument Serif", serif; font-weight: 400; }
+.sdf-seal .sdf-seal-mark { font-family: "EB Garamond", Georgia, serif; font-weight: 400; }
 .sdf-year { text-align: center; font-size: 11px; letter-spacing: 0.26em; text-transform: uppercase; padding-top: 8px; white-space: nowrap; }
 .sdf-year b { font-weight: 500; display: block; font-size: 17px; letter-spacing: 0.3em; margin-top: 2px; }
 .sdf-code { justify-self: end; width: 122px; text-align: right; }
@@ -275,7 +275,7 @@ const SDF_CSS = `
 
 .sdf-band { position: absolute; z-index: 2; left: 0; right: 0; bottom: 0; height: var(--sdf-band); background: var(--sdf-ink); overflow: hidden; }
 .sdf-word { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
-.sdf-word text { font-family: var(--sdf-display); font-weight: 900; font-size: 100px; fill: var(--sdf-accent); }
+.sdf-word text { font-family: var(--sdf-display); font-weight: 900; font-size: 100px; fill: var(--sdf-paper); }
 .sdf-word .sdf-measure { visibility: hidden; }
 .sdf-let { transform-box: fill-box; transform-origin: 50% 85%; }
 .sdf-word-lens { opacity: 0; transition: opacity 0.4s; }
@@ -295,13 +295,13 @@ const SDF_CSS = `
   .sdf-cols { grid-template-columns: 1fr 1fr !important; gap: 22px 16px !important; padding: 24px 16px 32px !important; }
   .sdf-head { padding: 14px 16px 0 !important; }
 }
-.sdf-col h3 { margin: 0 0 16px; font-size: 11px; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase; color: #8a6d3b; font-family: "DM Sans", sans-serif; }
+.sdf-col h3 { margin: 0 0 16px; font-size: 11px; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase; color: rgba(59, 10, 16, 0.72); font-family: "Inter", sans-serif; }
 .sdf[data-layout="narrow"] .sdf-col h3, @media (max-width: 640px) { .sdf-col h3 { margin-bottom: 10px; font-size: 10px; } }
 .sdf-col ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
-.sdf-col a { color: #181512; text-decoration: none; font-size: 15px; font-weight: 500; font-family: "Instrument Serif", serif; letter-spacing: 0.01em; background-image: linear-gradient(#4a0e1e, #4a0e1e); background-repeat: no-repeat; background-size: 0 1.5px; background-position: 0 100%; transition: background-size 0.3s cubic-bezier(0.2, 0.8, 0.2, 1), color 0.2s; padding-bottom: 2px; }
+.sdf-col a { color: #3B0A10; text-decoration: none; font-size: 16px; font-weight: 500; font-family: "EB Garamond", Georgia, serif; letter-spacing: 0.01em; background-image: linear-gradient(#3B0A10, #3B0A10); background-repeat: no-repeat; background-size: 0 1.5px; background-position: 0 100%; transition: background-size 0.3s cubic-bezier(0.2, 0.8, 0.2, 1), color 0.2s; padding-bottom: 2px; }
 .sdf[data-layout="narrow"] .sdf-col a, @media (max-width: 640px) { .sdf-col a { font-size: 13.5px; } }
 .sdf-flank-r .sdf-col a { background-position: 100% 100%; }
-.sdf-col a:hover, .sdf-col a:focus-visible { background-size: 100% 1.5px; color: #4a0e1e; outline: none; }
+.sdf-col a:hover, .sdf-col a:focus-visible { background-size: 100% 1.5px; color: #3B0A10; outline: none; }
 
 .sdf-legal { position: relative; z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: 18px; min-height: 56px; padding: 0 28px; background: var(--sdf-ink); color: var(--sdf-paper); font-size: 11px; letter-spacing: 0.08em; }
 .sdf[data-layout="narrow"] .sdf-legal { flex-wrap: wrap; padding: 14px 18px; gap: 10px 18px; }
@@ -559,8 +559,8 @@ function Seal(props: { id: string; text: string; mark: string }) {
     <div className="sdf-seal flex items-center justify-start">
       <img
         src="/brand-logo-official.png"
-        alt="The Fashion Library"
-        className="h-10 md:h-12 w-auto max-w-[200px] object-contain object-left select-none pointer-events-auto"
+        alt="FL — The Fashion Library est. 2018"
+        className="h-12 md:h-16 w-auto max-w-[240px] object-contain object-left select-none pointer-events-auto"
       />
     </div>
   )

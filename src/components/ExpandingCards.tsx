@@ -41,8 +41,8 @@ export const ARCHIVE_CITIES: CityCardItem[] = [
     subtitle: "FIELD NOTES · VOL. 01",
     description: "The origin point of the archive. Exploring sovereign textiles, Alára gatherings, and subverting industrial fast-fashion systems.",
     imgSrc: "https://images.unsplash.com/photo-1618828665011-0abd973f7bb8?auto=format&fit=crop&w=1200&q=80",
-    icon: <Compass className="w-5 h-5 text-amber-300" />,
-    color: "#5b151b",
+    icon: <Compass className="w-5 h-5 text-[#ebe9ce]" />,
+    color: "#3B0A10",
   },
   {
     id: "paris",
@@ -51,8 +51,8 @@ export const ARCHIVE_CITIES: CityCardItem[] = [
     subtitle: "FIELD NOTES · VOL. 02",
     description: "Hidden salons off Boulevard Saint-Germain, preserving tactile couture craft away from commercial runway spectacles.",
     imgSrc: "https://images.unsplash.com/photo-1502602898657-3e91760cbb34?auto=format&fit=crop&w=1200&q=80",
-    icon: <Sparkles className="w-5 h-5 text-amber-200" />,
-    color: "#4a0e1e",
+    icon: <Sparkles className="w-5 h-5 text-[#ebe9ce]" />,
+    color: "#3B0A10",
   },
   {
     id: "london",
@@ -61,8 +61,8 @@ export const ARCHIVE_CITIES: CityCardItem[] = [
     subtitle: "FIELD NOTES · VOL. 03",
     description: "East London design collectives, radical upcycling ateliers, and the lineage of subcultural tailoring.",
     imgSrc: "https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?auto=format&fit=crop&w=1200&q=80",
-    icon: <Layers className="w-5 h-5 text-amber-300" />,
-    color: "#2e0f17",
+    icon: <Layers className="w-5 h-5 text-[#ebe9ce]" />,
+    color: "#3B0A10",
   },
   {
     id: "seoul",
@@ -71,8 +71,8 @@ export const ARCHIVE_CITIES: CityCardItem[] = [
     subtitle: "FIELD NOTES · VOL. 04",
     description: "Hannam-dong studios bridging centuries-old botanical hanbok dyeing with avant-garde architectural suiting.",
     imgSrc: "https://images.unsplash.com/photo-1538485399081-7191377e8241?auto=format&fit=crop&w=1200&q=80",
-    icon: <MapPin className="w-5 h-5 text-rose-300" />,
-    color: "#c24026",
+    icon: <MapPin className="w-5 h-5 text-[#ebe9ce]" />,
+    color: "#3B0A10",
   },
   {
     id: "accra",
@@ -81,8 +81,8 @@ export const ARCHIVE_CITIES: CityCardItem[] = [
     subtitle: "FIELD NOTES · VOL. 05",
     description: "Osu coastal ateliers celebrating generational hand-spun organic cottons and bespoke narrative embroidery.",
     imgSrc: "https://images.unsplash.com/photo-1596401057633-54a8fe8ef647?auto=format&fit=crop&w=1200&q=80",
-    icon: <BookOpen className="w-5 h-5 text-yellow-300" />,
-    color: "#b38d20",
+    icon: <BookOpen className="w-5 h-5 text-[#ebe9ce]" />,
+    color: "#3B0A10",
   },
   {
     id: "berlin",
@@ -91,8 +91,8 @@ export const ARCHIVE_CITIES: CityCardItem[] = [
     subtitle: "FIELD NOTES · VOL. 06",
     description: "Kreuzberg industrial lofts dedicated to brutalist silhouettes, deadstock leather, and zero-waste pattern-cutting.",
     imgSrc: "https://images.unsplash.com/photo-1560969184-10fe8719e047?auto=format&fit=crop&w=1200&q=80",
-    icon: <Camera className="w-5 h-5 text-zinc-300" />,
-    color: "#4a423e",
+    icon: <Camera className="w-5 h-5 text-[#ebe9ce]" />,
+    color: "#3B0A10",
   },
   {
     id: "newyork",
@@ -101,8 +101,8 @@ export const ARCHIVE_CITIES: CityCardItem[] = [
     subtitle: "FIELD NOTES · VOL. 07",
     description: "Garment District micro-mills and downtown independent designers redefining domestic American luxury production.",
     imgSrc: "https://images.unsplash.com/photo-1496442226666-8d4d0e62e6e9?auto=format&fit=crop&w=1200&q=80",
-    icon: <Globe className="w-5 h-5 text-emerald-300" />,
-    color: "#12554b",
+    icon: <Globe className="w-5 h-5 text-[#ebe9ce]" />,
+    color: "#3B0A10",
   },
   {
     id: "copenhagen",
@@ -111,8 +111,8 @@ export const ARCHIVE_CITIES: CityCardItem[] = [
     subtitle: "FIELD NOTES · VOL. 08",
     description: "Circular textile laboratories, Scandinavian regenerative wools, and intimate design salon readings.",
     imgSrc: "https://images.unsplash.com/photo-1513622470522-26c3c8a854bc?auto=format&fit=crop&w=1200&q=80",
-    icon: <Flag className="w-5 h-5 text-amber-200" />,
-    color: "#4a0e1e",
+    icon: <Flag className="w-5 h-5 text-[#ebe9ce]" />,
+    color: "#3B0A10",
   },
 ];
 
@@ -176,7 +176,7 @@ export const ExpandingCards = React.forwardRef<
         return (
           <li
             key={item.id}
-            className={`group relative cursor-pointer overflow-hidden rounded-md border border-white/10 bg-[#121215] text-white shadow-xl transition-all duration-300 md:min-w-[70px] min-h-0 min-w-0`}
+            className={`group relative cursor-pointer overflow-hidden rounded-md border border-[#ebe9ce]/15 bg-[#3B0A10] text-[#ebe9ce] shadow-xl transition-all duration-300 md:min-w-[70px] min-h-0 min-w-0`}
             onMouseEnter={() => handleInteraction(index)}
             onFocus={() => handleInteraction(index)}
             onClick={() => {
@@ -200,26 +200,26 @@ export const ExpandingCards = React.forwardRef<
               }`}
             />
 
-            {/* Gradient Scrim */}
+            {/* Subtle neutral contrast scrim only behind bottom text when active */}
             <div className={`absolute inset-0 transition-opacity duration-300 ${
               isActive
-                ? "bg-gradient-to-t from-black/90 via-black/40 to-transparent"
-                : "bg-black/60 group-hover:bg-black/40"
+                ? "bg-gradient-to-t from-black/45 via-transparent to-transparent"
+                : "bg-black/25 group-hover:bg-black/10"
             }`} />
 
             {/* Inactive Vertical Spine Title (Desktop) */}
             <div className="absolute inset-0 hidden md:flex items-center justify-center pointer-events-none">
-              <span className={`origin-center -rotate-90 whitespace-nowrap text-xs font-medium tracking-[0.22em] uppercase text-white/70 transition-opacity duration-300 ${
+              <span className={`origin-center -rotate-90 whitespace-nowrap text-xs font-medium tracking-[0.22em] uppercase text-[#ebe9ce]/75 transition-opacity duration-300 ${
                 isActive ? "opacity-0" : "opacity-100"
               }`}>
-                <span className="text-[#c6a36a] font-serif italic mr-2">{item.number}</span>
+                <span className="text-[#ebe9ce] font-serif italic mr-2">{item.number}</span>
                 {item.title}
               </span>
             </div>
 
             {/* Inactive Label (Mobile) */}
             <div className="absolute inset-0 flex md:hidden items-center justify-between px-4 pointer-events-none">
-              <span className={`text-xs font-medium tracking-[0.2em] uppercase text-white/70 transition-opacity duration-300 ${
+              <span className={`text-xs font-medium tracking-[0.2em] uppercase text-[#ebe9ce]/75 transition-opacity duration-300 ${
                 isActive ? "opacity-0" : "opacity-100"
               }`}>
                 {item.number} · {item.title}
@@ -232,16 +232,16 @@ export const ExpandingCards = React.forwardRef<
                 isActive ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"
               }`}
             >
-              <div className="flex items-center gap-2 mb-2 text-xs font-medium tracking-[0.18em] uppercase text-[#c6a36a]">
+              <div className="flex items-center gap-2 mb-5 text-xs font-medium tracking-[0.18em] uppercase text-[#ebe9ce]/85">
                 <span>{item.icon}</span>
                 <span>{item.subtitle}</span>
               </div>
 
-              <h3 className="font-serif italic text-3xl sm:text-4xl md:text-5xl text-white mb-2 leading-none">
+              <h3 className="font-amsterdam text-3xl sm:text-4xl md:text-5xl text-[#ebe9ce] mb-5 leading-[1.8] py-1">
                 {item.title}
               </h3>
 
-              <p className="max-w-md text-xs sm:text-sm text-neutral-300 leading-relaxed font-sans font-light">
+              <p className="max-w-md text-sm sm:text-base text-[#ebe9ce]/85 leading-relaxed font-serif font-normal">
                 {item.description}
               </p>
 
@@ -251,7 +251,7 @@ export const ExpandingCards = React.forwardRef<
                   e.stopPropagation();
                   navigateTo(CITY_ROUTE_MAP[item.id] || "/cities/bangkok");
                 }}
-                className="mt-4 inline-flex items-center gap-2 self-start px-3.5 py-1.5 rounded-full border border-[#c6a36a]/50 bg-black/50 text-[10px] font-mono tracking-[0.2em] uppercase text-[#f3d399] hover:bg-[#c6a36a] hover:text-[#160609] transition-colors cursor-pointer"
+                className="mt-4 inline-flex items-center gap-2 self-start px-3.5 py-1.5 rounded-full border border-[#ebe9ce]/50 bg-[#3B0A10]/70 text-[10px] font-mono tracking-[0.2em] uppercase text-[#ebe9ce] hover:bg-[#ebe9ce] hover:text-[#3B0A10] transition-colors cursor-pointer"
               >
                 Open City Index →
               </button>

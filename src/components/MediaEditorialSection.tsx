@@ -19,16 +19,16 @@ export default function MediaEditorialSection({
         {/* Section Index / Eyebrow */}
         <div className="media-editorial-topline">
           <p className="eyebrow">02 / THE JOURNAL · BLOGS &amp; DISPATCHES</p>
-          <span className="media-editorial-year">EST. 2019 · JOURNAL ISSUE</span>
+          <span className="media-editorial-year">EST. 2018 · JOURNAL ISSUE</span>
         </div>
 
         {/* Top Header Row: Headline on Left, Editorial Note on Right */}
         <div className="media-editorial-header reveal">
           <div className="media-editorial-title-col">
             <h2 className="media-editorial-headline">
-              NOTES ON <em>FASHION</em>
+              NOTES ON <em>Fashion</em>
               <br />
-              AND <em>EVERYTHING</em>
+              AND <em>Everything</em>
               <br />
               AROUND IT
             </h2>
@@ -40,13 +40,13 @@ export default function MediaEditorialSection({
                 e.preventDefault();
                 navigateTo("/journal");
               }}
-              className="group relative inline-flex items-center gap-2 self-start md:self-end text-[11px] font-mono tracking-[0.22em] uppercase text-[#c6a36a] hover:text-[#f3d399] transition-colors duration-300 cursor-pointer pb-1"
+              className="group relative inline-flex items-center gap-2 self-start md:self-end text-[11px] font-mono tracking-[0.22em] uppercase text-[#ebe9ce] hover:text-[#ebe9ce]/80 transition-colors duration-300 cursor-pointer pb-1"
             >
               <span>Read More</span>
               <span className="inline-block transition-transform duration-300 ease-out group-hover:translate-x-1.5">
                 →
               </span>
-              <span className="pointer-events-none absolute left-0 bottom-0 h-px w-0 bg-[#f3d399] transition-all duration-300 ease-out group-hover:w-full" />
+              <span className="pointer-events-none absolute left-0 bottom-0 h-px w-0 bg-[#ebe9ce] transition-all duration-300 ease-out group-hover:w-full" />
             </a>
             <p className="media-editorial-intro">
               Essays, observations and considered perspectives on fashion, culture, design and the

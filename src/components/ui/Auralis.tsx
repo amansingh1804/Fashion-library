@@ -78,7 +78,7 @@ export interface AuralisProps {
   className?: string;
 }
 
-const DEFAULT_COLORS = ["#ef4444", "#dc2626", "#b91c1c"];
+const DEFAULT_COLORS = ["#3B0A10", "#3B0A10", "#3B0A10"];
 
 export default function Auralis({
   colors = DEFAULT_COLORS,
@@ -213,7 +213,7 @@ export default function Auralis({
     <div
       ref={containerRef}
       style={{ height }}
-      className={`relative w-full h-full overflow-hidden bg-[#010103] ${className}`}
+      className={`relative w-full h-full overflow-hidden bg-[#3B0A10] ${className}`}
     >
       <canvas
         ref={canvasRef}

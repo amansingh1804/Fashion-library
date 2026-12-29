@@ -29,7 +29,7 @@ export const FounderFilmsPage: React.FC = () => {
   );
 
   return (
-    <div className="relative z-10 text-[#f6f0e8]">
+    <div className="relative z-10 text-[#ebe9ce]">
       <EditorialPageHero
         eyebrow="FOUNDERS — INDEXED · FF"
         title={
@@ -43,7 +43,7 @@ export const FounderFilmsPage: React.FC = () => {
         description="Filmed on location, in the ateliers, studios and streets where each brand was born."
       >
         <div className="flex flex-wrap items-center gap-2">
-          <span className="text-[10px] font-mono tracking-[0.22em] uppercase text-[#c6a36a] mr-2">
+          <span className="text-[10px] font-mono tracking-[0.22em] uppercase text-[#ebe9ce]/80 mr-2">
             FILED UNDER
           </span>
           {cityTabs.map((tab) => {
@@ -55,8 +55,8 @@ export const FounderFilmsPage: React.FC = () => {
                 onClick={() => setSelectedCity(tab.slug)}
                 className={`px-3.5 py-2 text-[10px] font-mono tracking-[0.18em] uppercase border transition-colors cursor-pointer ${
                   active
-                    ? "bg-[#f6f0e8] text-[#17060a] border-[#f6f0e8]"
-                    : "bg-transparent text-[#f6f0e8]/85 border-[#c6a36a]/35 hover:border-[#f3d399]"
+                    ? "bg-[#ebe9ce] text-[#3B0A10] border-[#ebe9ce]"
+                    : "bg-transparent text-[#ebe9ce]/85 border-[#ebe9ce]/35 hover:border-[#ebe9ce]"
                 }`}
               >
                 {tab.label}
@@ -74,27 +74,26 @@ export const FounderFilmsPage: React.FC = () => {
               onClick={() => setActiveFilm(film)}
               className="group cursor-pointer flex flex-col"
             >
-              <div className="relative aspect-[2/3] overflow-hidden border border-[#c6a36a]/30 bg-[#140709] mb-4">
+              <div className="relative aspect-[2/3] overflow-hidden border border-[#ebe9ce]/30 bg-[#3B0A10] mb-4">
                 <img
                   src={film.image}
                   alt={film.founder}
                   className="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-black/20" />
-                <span className="absolute top-3 right-3 text-[9px] font-mono tracking-[0.2em] uppercase text-white/75">
+                <span className="absolute top-3 right-3 text-[9px] font-mono tracking-[0.2em] uppercase text-[#ebe9ce]/85 [text-shadow:0_1px_6px_rgba(0,0,0,0.8)]">
                   FILM STILL
                 </span>
-                <div className="absolute bottom-4 left-4 right-4">
-                  <p className="font-serif text-xl sm:text-2xl text-white leading-snug">
+                <div className="absolute bottom-4 left-4 right-4 [text-shadow:0_2px_12px_rgba(0,0,0,0.85)]">
+                  <p className="font-serif text-xl sm:text-2xl text-[#ebe9ce] leading-snug">
                     {film.locationNote}
                   </p>
-                  <p className="text-[9px] font-mono tracking-[0.22em] uppercase text-[#c6a36a] mt-1">
+                  <p className="text-[9px] font-mono tracking-[0.22em] uppercase text-[#ebe9ce]/80 mt-1">
                     A FOUNDER FILM · THE FASHION LIBRARY
                   </p>
                 </div>
               </div>
 
-              <p className="text-[10px] font-mono tracking-[0.2em] uppercase text-[#c6a36a] mb-1.5">
+              <p className="text-[10px] font-mono tracking-[0.2em] uppercase text-[#ebe9ce]/80 mb-1.5">
                 {film.code} ·{" "}
                 {hasCityPage(film.citySlug) ? (
                   <button
@@ -103,7 +102,7 @@ export const FounderFilmsPage: React.FC = () => {
                       e.stopPropagation();
                       navigateTo(`/cities/${film.citySlug}`);
                     }}
-                    className="hover:text-[#f3d399] hover:underline cursor-pointer"
+                    className="hover:text-[#ebe9ce] hover:underline cursor-pointer"
                   >
                     {film.cityName.toUpperCase()}
                   </button>
@@ -113,13 +112,13 @@ export const FounderFilmsPage: React.FC = () => {
                 · {film.runtime}
               </p>
 
-              <h2 className="font-serif text-2xl sm:text-3xl text-[#f6f0e8] group-hover:text-[#f3d399] transition-colors mb-1">
+              <h2 className="font-serif text-2xl sm:text-3xl text-[#ebe9ce] group-hover:opacity-80 transition-opacity mb-1">
                 {film.founder}
               </h2>
 
-              <p className="font-serif italic text-sm text-[#e6d5b8] mb-1.5">{film.title}</p>
+              <p className="font-serif italic text-sm text-[#ebe9ce]/85 mb-1.5">{film.title}</p>
 
-              <p className="text-sm text-[#cec5ba] font-light leading-relaxed">
+              <p className="text-sm text-[#ebe9ce]/75 font-light leading-relaxed">
                 {film.oneLine}
               </p>
             </article>

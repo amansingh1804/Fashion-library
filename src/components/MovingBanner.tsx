@@ -1,21 +1,20 @@
 import React, { useEffect, useRef } from "react";
 
 const TOP_TRACK_ITEMS = [
-  "THE FASHION LIBRARY",
-  "LIVING ARCHIVE",
-  "FOUNDER FILMS",
-  "CURATED COUTURE",
-  "HERITAGE TEXTILES",
-  "EIGHT CITIES",
+  "10+ CITIES",
+  "BRANDS",
+  "FILMS",
+  "DESIGNERS",
+  "FOUNDERS",
+  "CRAFT",
 ];
 
 const BOTTOM_TRACK_ITEMS = [
-  "ARCHIVE ACCESS OPEN",
-  "TIMELESS SILHOUETTES",
-  "INDEPENDENT VOICES",
-  "PRINT & CINEMA",
-  "ATELIER STORIES",
-  "EST. 2019",
+  "STORIES",
+  "MUSEUMS",
+  "WALKS",
+  "ATELIERS",
+  "THE FASHION LIBRARY",
 ];
 
 function ScrollTrack({

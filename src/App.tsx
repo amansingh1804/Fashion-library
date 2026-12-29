@@ -4,11 +4,12 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import BookCarousel3D from "./components/BookCarousel3D";
 import EditorialScrollHero from "./components/EditorialScrollHero";
 import ExpandingCards, { ARCHIVE_CITIES } from "./components/ExpandingCards";
-import StrobeDivaFooter from "./components/StrobeDivaFooter";
+import SkylineFooter from "./components/SkylineFooter";
 import MediaEditorialSection from "./components/MediaEditorialSection";
 import LibraryVideoSection from "./components/LibraryVideoSection";
 import Auralis from "./components/ui/Auralis";
 import CircularGallery, { type GalleryItem } from "./components/ui/CircularGallery";
+import FilmReel from "./components/ui/FilmReel";
 import BookPopupMenu from "./components/BookPopupMenu";
 import MovingBanner from "./components/MovingBanner";
 import LoadingScreen from "./components/LoadingScreen";
@@ -32,21 +33,21 @@ gsap.registerPlugin(ScrollTrigger);
 const films = FOUNDER_FILMS;
 
 const catalogue = [
-  { no: "001", title: "The Origin Issue", image: "/images/founder.png", tone: "#4a0e1e" },
-  { no: "002", title: "New Silhouettes", image: "/images/film-ivory.png", tone: "#2e0f17" },
-  { no: "003", title: "The Velvet Issue", image: "/images/film-cobalt.png", tone: "#4a0e1e" },
-  { no: "004", title: "Night Studies", image: "/images/film-noir.png", tone: "#1b0b10" },
+  { no: "001", title: "The Origin Issue", image: "/images/founder.png", tone: "#3B0A10" },
+  { no: "002", title: "New Silhouettes", image: "/images/film-ivory.png", tone: "#3B0A10" },
+  { no: "003", title: "The Velvet Issue", image: "/images/film-cobalt.png", tone: "#3B0A10" },
+  { no: "004", title: "Night Studies", image: "/images/film-noir.png", tone: "#3B0A10" },
 ];
 
 const cities = [
-  ["LAGOS", "#4a0e1e", "01"],
-  ["PARIS", "#c6a36a", "02"],
-  ["LONDON", "#38111a", "03"],
-  ["SEOUL", "#731b2f", "04"],
-  ["ACCRA", "#c6a36a", "05"],
-  ["BERLIN", "#240b12", "06"],
-  ["NEW YORK", "#4a0e1e", "07"],
-  ["COPENHAGEN", "#8f6e3c", "08"],
+  ["LAGOS", "#3B0A10", "01"],
+  ["PARIS", "#ebe9ce", "02"],
+  ["LONDON", "#3B0A10", "03"],
+  ["SEOUL", "#3B0A10", "04"],
+  ["ACCRA", "#ebe9ce", "05"],
+  ["BERLIN", "#3B0A10", "06"],
+  ["NEW YORK", "#3B0A10", "07"],
+  ["COPENHAGEN", "#ebe9ce", "08"],
 ];
 
 const faqs = [
@@ -82,32 +83,16 @@ export default function App() {
   const [openFaq, setOpenFaq] = useState(0);
   const [activeCity, setActiveCity] = useState(0);
   const [selectedFilm, setSelectedFilm] = useState<FounderFilmEntry | null>(null);
-  const [headerVisible, setHeaderVisible] = useState(true);
   const [isAtTop, setIsAtTop] = useState(true);
   const [menuOpen, setMenuOpen] = useState(false);
   const [showLoader, setShowLoader] = useState(true);
   const route = useRoute();
 
   useEffect(() => {
-    let lastScrollY = window.scrollY;
-
     const handleScroll = () => {
-      const currentScrollY = window.scrollY;
-      const atTop = currentScrollY <= 20;
-      setIsAtTop(atTop);
-
-      if (atTop) {
-        setHeaderVisible(true);
-      } else if (currentScrollY > lastScrollY && currentScrollY > 60) {
-        // Scrolling down: hide header
-        setHeaderVisible(false);
-      } else if (currentScrollY < lastScrollY) {
-        // Scrolling up: reveal header across all sections
-        setHeaderVisible(true);
-      }
-      lastScrollY = currentScrollY;
+      setIsAtTop(window.scrollY <= 20);
     };
-
+    handleScroll();
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
@@ -142,7 +127,7 @@ export default function App() {
       {/* Whole-website WebGL Auralis ambient background */}
       <div className="fixed inset-0 pointer-events-none z-0">
         <Auralis
-          colors={["#ef4444", "#dc2626", "#b91c1c"]}
+          colors={["#3B0A10", "#3B0A10", "#3B0A10"]}
           speed={0.3}
           grain={0.6}
           height="100vh"
@@ -150,8 +135,9 @@ export default function App() {
         />
       </div>
       <header
-        className={`editorial-header ${headerVisible ? "header-visible" : "header-hidden"} ${isAtTop ? "header-at-top" : "header-scrolled"
-          }`}
+        className={`editorial-header header-visible ${
+          isAtTop ? "header-at-top" : "header-scrolled"
+        }`}
       >
         <div className="editorial-header-inner">
           {/* Left: Brand Identity with Brand Logo */}
@@ -173,53 +159,12 @@ export default function App() {
             </a>
           </div>
 
-          {/* Right: Social Icons + Burger Menu Button */}
+          {/* Right: Social Icons (YouTube, Instagram) + Burger Menu Button */}
           <div className="editorial-header-right">
             <div className="editorial-socials" aria-label="Social media links">
-              {/* TikTok */}
-              <a
-                href="https://tiktok.com"
-                target="_blank"
-                rel="noreferrer"
-                className="social-icon-btn"
-                aria-label="TikTok"
-              >
-                <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
-                  <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64c.29 0 .58.04.85.12V9.4a6.33 6.33 0 0 0-.85-.06A6.34 6.34 0 0 0 3.1 15.68a6.34 6.34 0 0 0 10.83 4.48c1.69-1.68 2.62-3.96 2.62-6.34V8.41a8.27 8.27 0 0 0 4.84 1.55v-3.4a4.85 4.85 0 0 1-1.8-.87z" />
-                </svg>
-              </a>
-
-              {/* Instagram */}
-              <a
-                href="https://instagram.com"
-                target="_blank"
-                rel="noreferrer"
-                className="social-icon-btn"
-                aria-label="Instagram"
-              >
-                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.9">
-                  <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
-                  <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
-                  <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
-                </svg>
-              </a>
-
-              {/* Spotify */}
-              <a
-                href="https://spotify.com"
-                target="_blank"
-                rel="noreferrer"
-                className="social-icon-btn"
-                aria-label="Spotify"
-              >
-                <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
-                  <path d="M12 2C6.477 2 2 6.477 2 12s4.477 10 10 10 10-4.477 10-10S17.523 2 12 2zm4.586 14.424a.623.623 0 0 1-.857.207c-2.348-1.435-5.304-1.76-8.785-.964a.624.624 0 1 1-.277-1.217c3.808-.87 7.076-.496 9.712 1.117.294.18.387.564.207.857zm1.224-2.719a.78.78 0 0 1-1.072.257c-2.687-1.652-6.785-2.131-9.965-1.166a.78.78 0 0 1-.95-.55.782.782 0 0 1 .55-.95c3.633-1.103 8.147-.568 11.18 1.337.348.214.457.67.257 1.072zm.105-2.835C14.693 8.95 9.387 8.773 6.31 9.707a.936.936 0 1 1-.54-1.794c3.526-1.07 9.39-.868 13.197 1.393a.936.936 0 1 1-.983 1.597z" />
-                </svg>
-              </a>
-
               {/* YouTube */}
               <a
-                href="https://youtube.com"
+                href="https://www.youtube.com/@TheFashionLibrary26"
                 target="_blank"
                 rel="noreferrer"
                 className="social-icon-btn"
@@ -230,16 +175,18 @@ export default function App() {
                 </svg>
               </a>
 
-              {/* X / Twitter */}
+              {/* Instagram */}
               <a
-                href="https://x.com"
+                href="https://www.instagram.com/shalika_consult/"
                 target="_blank"
                 rel="noreferrer"
                 className="social-icon-btn"
-                aria-label="X (Twitter)"
+                aria-label="Instagram"
               >
-                <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor">
-                  <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.9">
+                  <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+                  <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                  <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
                 </svg>
               </a>
             </div>
@@ -291,14 +238,43 @@ export default function App() {
             {/* Full Viewport Library Video Section */}
             <LibraryVideoSection id="top" />
 
+            {/* Straight 35mm Film Negative Reel — Constant Left-to-Right, Pauses on Hover */}
+            <section aria-label="Cities Film Reel" className="relative w-full bg-transparent">
+              <FilmReel
+                items={ARCHIVE_CITIES.map((city) => ({
+                  src: city.imgSrc,
+                  alt: city.title,
+                  title: city.title,
+                }))}
+                bend={0}
+                drift={38}
+                onSelect={(idx) => {
+                  const city = ARCHIVE_CITIES[idx];
+                  if (city) {
+                    const slugMap: Record<string, string> = {
+                      lagos: "seoul",
+                      paris: "paris",
+                      london: "madrid",
+                      seoul: "seoul",
+                      accra: "goa",
+                      berlin: "milan",
+                      newyork: "hong-kong",
+                      copenhagen: "paris",
+                    };
+                    navigateTo(`/cities/${slugMap[city.id] || "paris"}`);
+                  }
+                }}
+              />
+            </section>
+
             <section id="films" className="films relative min-h-[90vh] py-16 flex flex-col justify-between overflow-hidden">
               <div className="section-intro reveal relative z-20">
                 <div>
-                  <p className="eyebrow" style={{ color: "#c6a570ff" }}>01 / Moving image</p>
+                  <p className="eyebrow" style={{ color: "#ebe9ce" }}>01 / Index of global voices</p>
                   <h2>
                     FOUNDER
                     <br />
-                    <em>FILMS</em>
+                    <em>Films</em>
                   </h2>
                 </div>
                 <p>
@@ -342,7 +318,7 @@ export default function App() {
                 <h2>
                   EIGHT CITIES
                   <br />
-                  <em>SO FAR</em>
+                  <em>So Far</em>
                 </h2>
                 <p className="city-index">
                   {String(activeCity + 1).padStart(2, "0")} <span>/ 08</span>
@@ -363,7 +339,7 @@ export default function App() {
             <EditorialScrollHero
               maskWord="THE ARCHIVE"
               eyebrow="04 / LIVING INSTITUTION"
-              headlineLines={["CRAFT MEETS", "CONVICTION.", "MADE", "ETERNAL."]}
+              headlineLines={["Craft meets", "conviction.", "Made", "eternal."]}
               imageUrl="/images/founder.png"
             />
 
@@ -379,11 +355,11 @@ export default function App() {
                 <span>Portrait, 2024 · About Shalika →</span>
               </div>
               <div className="founder-copy reveal">
-                <p className="eyebrow" style={{ color: "#c6a36a" }}>05 / A note from the founder</p>
+                <p className="eyebrow" style={{ color: "#ebe9ce" }}>05 / A note from the founder</p>
                 <h2>
                   SHALIKA
                   <br />
-                  <em>SHARMA</em>
+                  <em>Sharma</em>
                 </h2>
                 <p className="founder-lede">
                   “The archive isn’t about looking back. It is a way to make sure the future remembers
@@ -418,7 +394,7 @@ export default function App() {
               <h2 className="reveal">
                 QUESTIONS,
                 <br />
-                <em>ANSWERED</em>
+                <em>Answered</em>
               </h2>
               <div className="faq-grid">
                 <div
@@ -456,13 +432,7 @@ export default function App() {
         )}
       </main>
 
-      <StrobeDivaFooter
-        wordmark="THE FASHION LIBRARY"
-        wordmarkSecondary="ARCHIVE & READING ROOM"
-        foundingYear="2025"
-        edition="AUTUMN / WINTER ISSUE"
-        onReplay={() => console.log("Replay footer entrance")}
-      />
+      <SkylineFooter foundingYear="2018" />
 
       <FilmDetailModal film={selectedFilm} onClose={() => setSelectedFilm(null)} />
     </div>

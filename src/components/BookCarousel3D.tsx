@@ -18,19 +18,19 @@ interface BookCarousel3DProps {
 }
 
 const DEFAULT_BOOKS: Book[] = [
-  { title: 'DESIGN & ILLUSTRATION', color: '#FFC82C', textColor: '#111', spineW: 50, h: 330, img: 'https://cdn.21st.dev/assets/mirror/13/1337c2df55b023426b593e0e6dc69cdd2a792a365a603c839bb031696f01c550.jpg' },
-  { title: 'Made in North Korea',   color: '#D661A3', textColor: '#fff', spineW: 25, h: 300, img: 'https://cdn.21st.dev/assets/mirror/06/06defc3f0286eedbe5f21b980f2449eb5e18e877af5801721ec9f08db4f599a7.jpg' },
-  { title: 'DESIGN BY ACCIDENT',    color: '#2E5296', textColor: '#fff', spineW: 70, h: 370, img: 'https://cdn.21st.dev/assets/mirror/ab/abefd6ae4f7b86fe7c2bfaed21a1862f03de9fdfda983ec2efe460cf472a3fa5.jpg' },
-  { title: 'The creative act',      color: '#E03F35', textColor: '#fff', spineW: 20, h: 350, rotZ: -2.5, img: 'https://cdn.21st.dev/assets/mirror/11/11991281bc0fcea8f13b2cc7a2b552e23fbb07e14db66949638329c7da6d8729.jpg' },
-  { title: 'S M L XL',              color: '#7C3AED', textColor: '#fff', spineW: 35, h: 360, img: 'https://cdn.21st.dev/assets/mirror/c3/c32758ce3b98179fca69bf1eeaa48389d3f385a01678e0ce2ceccf79b34b4ed2.jpg' },
-  { title: 'OPTIC',                 color: '#D97706', textColor: '#fff', spineW: 50, h: 340, img: 'https://cdn.21st.dev/assets/mirror/c2/c25bd0d5231182a488a7ab2f178b787fed5d36c3544912075b94d4657e78d06c.jpg' },
-  { title: 'DEAD THIRTEEN',         color: '#FFC82C', textColor: '#111', spineW: 25, h: 320, img: 'https://cdn.21st.dev/assets/mirror/2d/2df30dc60d23046c9aacf01637d546fb710061f4c3dce82387ff8f51033a887a.jpg' },
-  { title: 'VISIBLE SIGNS',         color: '#192041', textColor: '#fff', spineW: 45, h: 360, isMain: true, img: 'https://cdn.21st.dev/assets/mirror/f2/f269f4df939bd42627fdfb9c2ed273ab8ca96a8ef1f67a3ddb633d7baac2ed76.jpg' },
-  { title: 'THE IDEAL MANUAL OF STYLE', color: '#555555', textColor: '#b0b0b0', spineW: 60, h: 370, img: 'https://cdn.21st.dev/assets/mirror/82/824bf3414918c54790f63452ae5ba1d86329b40cb19a6f936594ebbcd5b05382.jpg' },
-  { title: 'DESIGN & ILLUSTRATION', color: '#EE8EBD', textColor: '#111', spineW: 55, h: 380, img: 'https://cdn.21st.dev/assets/mirror/cd/cd6f4679f2d46dbce92233eb72a0cd6914aed7bdb3f188a6e9f3547f027a46dc.jpg' },
-  { title: 'DESIGN EMERGENCY',      color: '#227B36', textColor: '#fff', spineW: 25, h: 300, img: 'https://cdn.21st.dev/assets/mirror/06/06defc3f0286eedbe5f21b980f2449eb5e18e877af5801721ec9f08db4f599a7.jpg' },
-  { title: 'MINIMAL',               color: '#0D9488', textColor: '#fff', spineW: 15, h: 280, img: 'https://cdn.21st.dev/assets/mirror/13/1337c2df55b023426b593e0e6dc69cdd2a792a365a603c839bb031696f01c550.jpg' },
-  { title: 'PRINTABLE',             color: '#95C6EF', textColor: '#174391', spineW: 45, h: 360, rotZ: -5, img: 'https://cdn.21st.dev/assets/mirror/c3/c32758ce3b98179fca69bf1eeaa48389d3f385a01678e0ce2ceccf79b34b4ed2.jpg' },
+  { title: 'DESIGN & ILLUSTRATION', color: '#ebe9ce', textColor: '#3B0A10', spineW: 50, h: 330, img: 'https://cdn.21st.dev/assets/mirror/13/1337c2df55b023426b593e0e6dc69cdd2a792a365a603c839bb031696f01c550.jpg' },
+  { title: 'Made in North Korea',   color: '#3B0A10', textColor: '#ebe9ce', spineW: 25, h: 300, img: 'https://cdn.21st.dev/assets/mirror/06/06defc3f0286eedbe5f21b980f2449eb5e18e877af5801721ec9f08db4f599a7.jpg' },
+  { title: 'DESIGN BY ACCIDENT',    color: '#3B0A10', textColor: '#ebe9ce', spineW: 70, h: 370, img: 'https://cdn.21st.dev/assets/mirror/ab/abefd6ae4f7b86fe7c2bfaed21a1862f03de9fdfda983ec2efe460cf472a3fa5.jpg' },
+  { title: 'The creative act',      color: '#ebe9ce', textColor: '#3B0A10', spineW: 20, h: 350, rotZ: -2.5, img: 'https://cdn.21st.dev/assets/mirror/11/11991281bc0fcea8f13b2cc7a2b552e23fbb07e14db66949638329c7da6d8729.jpg' },
+  { title: 'S M L XL',              color: '#3B0A10', textColor: '#ebe9ce', spineW: 35, h: 360, img: 'https://cdn.21st.dev/assets/mirror/c3/c32758ce3b98179fca69bf1eeaa48389d3f385a01678e0ce2ceccf79b34b4ed2.jpg' },
+  { title: 'OPTIC',                 color: '#ebe9ce', textColor: '#3B0A10', spineW: 50, h: 340, img: 'https://cdn.21st.dev/assets/mirror/c2/c25bd0d5231182a488a7ab2f178b787fed5d36c3544912075b94d4657e78d06c.jpg' },
+  { title: 'DEAD THIRTEEN',         color: '#ebe9ce', textColor: '#3B0A10', spineW: 25, h: 320, img: 'https://cdn.21st.dev/assets/mirror/2d/2df30dc60d23046c9aacf01637d546fb710061f4c3dce82387ff8f51033a887a.jpg' },
+  { title: 'VISIBLE SIGNS',         color: '#3B0A10', textColor: '#ebe9ce', spineW: 45, h: 360, isMain: true, img: 'https://cdn.21st.dev/assets/mirror/f2/f269f4df939bd42627fdfb9c2ed273ab8ca96a8ef1f67a3ddb633d7baac2ed76.jpg' },
+  { title: 'THE IDEAL MANUAL OF STYLE', color: '#3B0A10', textColor: '#ebe9ce', spineW: 60, h: 370, img: 'https://cdn.21st.dev/assets/mirror/82/824bf3414918c54790f63452ae5ba1d86329b40cb19a6f936594ebbcd5b05382.jpg' },
+  { title: 'DESIGN & ILLUSTRATION', color: '#ebe9ce', textColor: '#3B0A10', spineW: 55, h: 380, img: 'https://cdn.21st.dev/assets/mirror/cd/cd6f4679f2d46dbce92233eb72a0cd6914aed7bdb3f188a6e9f3547f027a46dc.jpg' },
+  { title: 'DESIGN EMERGENCY',      color: '#3B0A10', textColor: '#ebe9ce', spineW: 25, h: 300, img: 'https://cdn.21st.dev/assets/mirror/06/06defc3f0286eedbe5f21b980f2449eb5e18e877af5801721ec9f08db4f599a7.jpg' },
+  { title: 'MINIMAL',               color: '#3B0A10', textColor: '#ebe9ce', spineW: 15, h: 280, img: 'https://cdn.21st.dev/assets/mirror/13/1337c2df55b023426b593e0e6dc69cdd2a792a365a603c839bb031696f01c550.jpg' },
+  { title: 'PRINTABLE',             color: '#ebe9ce', textColor: '#3B0A10', spineW: 45, h: 360, rotZ: -5, img: 'https://cdn.21st.dev/assets/mirror/c3/c32758ce3b98179fca69bf1eeaa48389d3f385a01678e0ce2ceccf79b34b4ed2.jpg' },
 ];
 
 const OPEN_W = 240;
@@ -264,11 +264,9 @@ export default function BookCarousel3D({
 
       {/* Section Header matching The Fashion Library editorial style */}
       <div className={`bc-top-heading ${reading ? 'hidden' : ''}`}>
-        <p className="eyebrow">02 / The printed archive</p>
+        <p className="eyebrow">02 - Index of global brands</p>
         <h2>
-          THE CATALOGUE
-          <br />
-          <em>ARCHIVE</em>
+          ON THE <em>Shelf</em>
         </h2>
         <p className="city-index bc-city-index">
           {String(activeIndex + 1).padStart(2, '0')}{' '}
@@ -341,7 +339,8 @@ export default function BookCarousel3D({
                     style={{
                       width: sW,
                       left: -sW / 2,
-                      background: b.isMain ? '#121830' : b.color,
+                      background: b.isMain ? '#3B0A10' : b.color,
+                      border: '1px solid rgba(235, 233, 206, 0.2)',
                     }}
                   >
                     <div className="bc-spine-text" style={{ color: b.textColor }}>
@@ -387,14 +386,14 @@ export default function BookCarousel3D({
 }
 
 const CSS = `
-:root { --bc-text: #ffffff; }
+:root { --bc-text: #ebe9ce; }
 
 .bc-outer-container {
   position: relative;
   width: 100%;
   height: 100vh;
   min-height: 720px;
-  background: #000000;
+  background: transparent;
   overflow: hidden;
   user-select: none;
 }
@@ -427,9 +426,9 @@ const CSS = `
   }
   .bc-top-heading h2 {
     order: 2;
-    font-size: clamp(48px, 13vw, 68px) !important;
-    line-height: 0.88 !important;
-    letter-spacing: -0.04em !important;
+    font-size: clamp(36px, 10.5vw, 62px) !important;
+    line-height: 1.16 !important;
+    letter-spacing: -0.035em !important;
   }
   .bc-city-index {
     display: none !important;
@@ -446,35 +445,42 @@ const CSS = `
   transform: translateY(-12px);
 }
 .bc-top-heading h2 {
-  font-size: clamp(48px, 6.8vw, 108px);
-  line-height: 0.82;
-  letter-spacing: -0.065em;
-  font-weight: 400;
+  font-size: clamp(40px, 5.8vw, 90px);
+  line-height: 1.24;
+  letter-spacing: -0.04em;
+  font-weight: 600;
   margin: 0;
-  color: #fff;
+  color: #ebe9ce;
   text-transform: uppercase;
 }
 .bc-top-heading h2 em {
-  color: #c6a36a;
-  font-style: italic;
-  font-family: 'Instrument Serif', serif;
+  color: #ebe9ce;
+  font-style: normal;
+  text-transform: none;
+  font-family: 'Amsterdam', 'EB Garamond', cursive;
+  font-size: 0.68em;
+  line-height: 1.4;
+  letter-spacing: 0.015em;
+  display: inline-block;
+  margin-top: 0;
+  padding: 0 0.16em 0 0.28em;
 }
 .bc-city-index {
   text-align: right;
-  font: 38px 'Instrument Serif', serif;
+  font: 38px 'EB Garamond', Georgia, serif;
   margin: 0;
-  color: #fff;
+  color: #ebe9ce;
 }
 .bc-city-index span {
-  font: 10px 'DM Sans', sans-serif;
-  color: #777;
+  font: 10px 'Inter', sans-serif;
+  color: rgba(235, 233, 206, 0.65);
 }
 
 .bc-tl, .bc-tr {
   position: absolute; top: 40px; z-index: 10; opacity: 0.8;
-  font-family: 'DM Sans', sans-serif; color: #fff;
+  font-family: 'Inter', sans-serif; color: #ebe9ce;
 }
-.bc-tl { left: 40px; font-family: 'Instrument Serif', serif; font-size: 24px; letter-spacing: 0.05em; }
+.bc-tl { left: 40px; font-family: 'EB Garamond', Georgia, serif; font-size: 24px; letter-spacing: 0.05em; }
 .bc-tr { right: 40px; font-size: 11px; font-weight: 500; letter-spacing: 0.15em; }
 
 .bc-header {
@@ -484,25 +490,25 @@ const CSS = `
 }
 .bc-header.hidden { opacity: 0; transform: translateY(-10px); }
 .bc-title {
-  font-family: 'DM Sans', sans-serif; font-size: 13px; font-weight: 400;
+  font-family: 'Inter', sans-serif; font-size: 13px; font-weight: 400;
   text-transform: uppercase; letter-spacing: 4px; margin: 0; color: rgba(255, 255, 255, 0.6);
 }
 
 .bc-close {
   position: fixed; top: 40px; right: 40px;
-  width: 44px; height: 44px; border: 1px solid rgba(255,255,255,0.2);
-  border-radius: 50%; background: rgba(0,0,0,0.6); backdrop-filter: blur(8px);
+  width: 44px; height: 44px; border: 1px solid rgba(235,233,206,0.28);
+  border-radius: 50%; background: rgba(59,10,16,0.75); backdrop-filter: blur(8px);
   cursor: pointer; z-index: 100;
   opacity: 0; pointer-events: none;
   display: flex; align-items: center; justify-content: center;
   transition: opacity 0.4s ease, transform 0.4s ease, border-color 0.4s ease;
 }
-.bc-close:hover { transform: scale(1.08); border-color: rgba(255,255,255,0.5); }
+.bc-close:hover { transform: scale(1.08); border-color: rgba(235,233,206,0.65); }
 .bc-close.visible { opacity: 1; pointer-events: auto; }
 .bc-close-wrap { position: relative; width: 14px; height: 14px; }
 .bc-line {
   position: absolute; top: 50%; left: 0; width: 100%; height: 1.5px;
-  background: #fff; transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  background: #ebe9ce; transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
 }
 .bc-close.visible .bc-line-1 { transform: translateY(-50%) rotate(45deg); }
 .bc-close.visible .bc-line-2 { transform: translateY(-50%) rotate(-45deg); }
@@ -536,18 +542,18 @@ const CSS = `
 .bc-front { width: 100%; height: 100%; top: 0; left: 0; }
 .bc-inside {
   width: 100%; height: 100%; top: 0; left: 0;
-  background: #e0e0e0; transform: rotateY(180deg) translateZ(1px);
-  background-image: linear-gradient(to right, rgba(0,0,0,0.2) 0%, rgba(0,0,0,0) 10%);
+  background: #ebe9ce; transform: rotateY(180deg) translateZ(1px);
+  background-image: linear-gradient(to right, rgba(59,10,16,0.18) 0%, rgba(59,10,16,0) 12%);
 }
 .bc-page {
   width: 236px; height: calc(100% - 4px); top: 2px; left: 2px;
-  background: #fdfdfd; box-sizing: border-box;
-  box-shadow: inset -5px 0 10px rgba(0,0,0,0.02); border-radius: 1px 3px 3px 1px;
+  background: #ebe9ce; box-sizing: border-box;
+  box-shadow: inset -5px 0 10px rgba(59,10,16,0.06); border-radius: 1px 3px 3px 1px;
 }
 .bc-page-inner { text-align: center; padding: 20px; }
-.bc-page-eyebrow { font-family: 'DM Sans', sans-serif; font-size: 10px; letter-spacing: 4px; text-transform: uppercase; color: #888; margin-bottom: 15px; }
-.bc-page-title { font-family: 'DM Sans', sans-serif; font-size: 18px; font-weight: 400; letter-spacing: 2px; text-transform: uppercase; color: #111; margin: 0; line-height: 1.4; }
-.bc-page-rule { width: 20px; height: 1px; background: #111; margin: 20px auto 0; }
+.bc-page-eyebrow { font-family: 'Inter', sans-serif; font-size: 10px; letter-spacing: 4px; text-transform: uppercase; color: rgba(59, 10, 16, 0.65); margin-bottom: 15px; }
+.bc-page-title { font-family: 'Inter', sans-serif; font-size: 18px; font-weight: 500; letter-spacing: 2px; text-transform: uppercase; color: #3B0A10; margin: 0; line-height: 1.4; }
+.bc-page-rule { width: 20px; height: 1px; background: #3B0A10; margin: 20px auto 0; }
 
 .bc-overlay {
   position: absolute; inset: 0; pointer-events: none;
@@ -558,7 +564,7 @@ const CSS = `
   width: 100%; height: 100%;
   display: flex; align-items: center; justify-content: center;
   padding: 20px; box-sizing: border-box;
-  font-family: 'DM Sans', sans-serif; font-size: 20px; font-weight: 500;
+  font-family: 'Inter', sans-serif; font-size: 20px; font-weight: 500;
   text-transform: uppercase; letter-spacing: 1px; line-height: 1.4;
   text-align: center;
 }
@@ -574,28 +580,28 @@ const CSS = `
 .bc-spine-text {
   writing-mode: vertical-rl; text-orientation: mixed;
   transform: rotate(180deg);
-  font-family: 'DM Sans', sans-serif; font-size: 13px; font-weight: 700;
+  font-family: 'Inter', sans-serif; font-size: 13px; font-weight: 700;
   letter-spacing: 1px; text-transform: uppercase;
   white-space: nowrap; padding: 20px 0; width: 100%;
   text-align: center; display: flex; align-items: center; gap: 15px;
 }
 
 .bc-pages {
-  background: #f4f4f4;
-  background-image: repeating-linear-gradient(to right, transparent, transparent 2px, rgba(0,0,0,0.05) 2px, rgba(0,0,0,0.05) 3px);
+  background: #ebe9ce;
+  background-image: repeating-linear-gradient(to right, transparent, transparent 2px, rgba(59,10,16,0.08) 2px, rgba(59,10,16,0.08) 3px);
 }
 .bc-pages-right  { width: 40px; height: 100%; top: 0; left: 220px; transform: rotateY(90deg); }
 .bc-pages-top    { width: 240px; height: 40px; left: 0; top: -20px; transform: rotateX(90deg);
-                   background-image: repeating-linear-gradient(to bottom, transparent, transparent 2px, rgba(0,0,0,0.05) 2px, rgba(0,0,0,0.05) 3px); }
+                   background-image: repeating-linear-gradient(to bottom, transparent, transparent 2px, rgba(59,10,16,0.08) 2px, rgba(59,10,16,0.08) 3px); }
 .bc-pages-bottom { width: 240px; height: 40px; left: 0; bottom: -20px; transform: rotateX(-90deg);
-                   background-image: repeating-linear-gradient(to bottom, transparent, transparent 2px, rgba(0,0,0,0.05) 2px, rgba(0,0,0,0.05) 3px);
-                   box-shadow: 0 0 15px 5px rgba(0,0,0,0.2); }
+                   background-image: repeating-linear-gradient(to bottom, transparent, transparent 2px, rgba(59,10,16,0.08) 2px, rgba(59,10,16,0.08) 3px);
+                   box-shadow: 0 0 15px 5px rgba(59,10,16,0.25); }
 
 .bc-progress {
   position: absolute; bottom: 40px; left: 50%; transform: translateX(-50%);
-  width: 200px; height: 2px; background: rgba(255,255,255,0.15); z-index: 20;
+  width: 200px; height: 2px; background: rgba(235,233,206,0.2); z-index: 20;
 }
-.bc-progress-bar { height: 100%; width: 0%; background: #ffffff; will-change: width; }
+.bc-progress-bar { height: 100%; width: 0%; background: #ebe9ce; will-change: width; }
 
 .bc-nav-controls {
   position: absolute;
@@ -619,10 +625,10 @@ const CSS = `
   width: 52px;
   height: 52px;
   border-radius: 50%;
-  border: 1px solid rgba(255, 255, 255, 0.25);
-  background: rgba(15, 13, 22, 0.45);
+  border: 1px solid rgba(235, 233, 206, 0.3);
+  background: rgba(59, 10, 16, 0.65);
   backdrop-filter: blur(12px);
-  color: #fff;
+  color: #ebe9ce;
   font-size: 18px;
   display: flex;
   align-items: center;
@@ -630,12 +636,12 @@ const CSS = `
   cursor: pointer;
   pointer-events: auto;
   transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.4);
+  box-shadow: 0 4px 18px rgba(59, 10, 16, 0.5);
 }
 .bc-nav-btn:hover:not(:disabled) {
-  background: #fff;
-  color: #000;
-  border-color: #fff;
+  background: #ebe9ce;
+  color: #3B0A10;
+  border-color: #ebe9ce;
   transform: scale(1.08);
 }
 .bc-nav-btn:disabled {

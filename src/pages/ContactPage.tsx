@@ -29,7 +29,7 @@ export const ContactPage: React.FC = () => {
   };
 
   return (
-    <div className="relative z-10 text-[#f6f0e8]">
+    <div className="relative z-10 text-[#ebe9ce]">
       <EditorialPageHero
         eyebrow="§ — CONTACT"
         title={
@@ -45,63 +45,63 @@ export const ContactPage: React.FC = () => {
 
       <section className="max-w-7xl mx-auto px-6 md:px-12 py-14 md:py-20 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
         {/* INDEX CARD · CONTACT */}
-        <aside className="lg:col-span-5 border border-[#c6a36a]/35 bg-[#120709]/80 backdrop-blur-sm p-7 sm:p-9">
-          <p className="text-[10px] font-mono tracking-[0.26em] uppercase text-[#c6a36a] pb-6 border-b border-[#c6a36a]/20">
+        <aside className="lg:col-span-5 border border-[#ebe9ce]/35 bg-[#3B0A10]/85 backdrop-blur-sm p-7 sm:p-9">
+          <p className="text-[10px] font-mono tracking-[0.26em] uppercase text-[#ebe9ce]/85 pb-6 border-b border-[#ebe9ce]/20">
             INDEX CARD · CONTACT
           </p>
 
-          <div className="divide-y divide-[#c6a36a]/20">
+          <div className="divide-y divide-[#ebe9ce]/20">
             <div className="py-5">
-              <p className="text-[10px] font-mono tracking-[0.22em] uppercase text-[#c6a36a] mb-1.5">
+              <p className="text-[10px] font-mono tracking-[0.22em] uppercase text-[#ebe9ce]/80 mb-1.5">
                 GENERAL & COLLABORATIONS
               </p>
               <a
                 href={`mailto:${SITE_CONTACT.email}`}
-                className="text-base text-[#f6f0e8] hover:text-[#f3d399] transition-colors"
+                className="text-base text-[#ebe9ce] hover:opacity-75 transition-opacity"
               >
                 {SITE_CONTACT.email}
               </a>
             </div>
 
             <div className="py-5">
-              <p className="text-[10px] font-mono tracking-[0.22em] uppercase text-[#c6a36a] mb-1.5">
+              <p className="text-[10px] font-mono tracking-[0.22em] uppercase text-[#ebe9ce]/80 mb-1.5">
                 PRESS
               </p>
               <button
                 type="button"
                 onClick={() => navigateTo("/journal")}
-                className="text-base text-[#f6f0e8] hover:text-[#f3d399] transition-colors cursor-pointer"
+                className="text-base text-[#ebe9ce] hover:opacity-75 transition-opacity cursor-pointer"
               >
                 The press room →
               </button>
             </div>
 
             <div className="py-5">
-              <p className="text-[10px] font-mono tracking-[0.22em] uppercase text-[#c6a36a] mb-1.5">
+              <p className="text-[10px] font-mono tracking-[0.22em] uppercase text-[#ebe9ce]/80 mb-1.5">
                 TELEPHONE · WHATSAPP
               </p>
-              <p className="text-base text-[#f6f0e8] font-light">{SITE_CONTACT.whatsapp}</p>
+              <p className="text-base text-[#ebe9ce] font-light">{SITE_CONTACT.whatsapp}</p>
             </div>
 
             <div className="py-5">
-              <p className="text-[10px] font-mono tracking-[0.22em] uppercase text-[#c6a36a] mb-1.5">
+              <p className="text-[10px] font-mono tracking-[0.22em] uppercase text-[#ebe9ce]/80 mb-1.5">
                 BASED IN
               </p>
-              <p className="text-base text-[#f6f0e8] font-light">{SITE_CONTACT.basedIn}</p>
+              <p className="text-base text-[#ebe9ce] font-light">{SITE_CONTACT.basedIn}</p>
             </div>
 
             <div className="pt-5">
-              <p className="text-[10px] font-mono tracking-[0.22em] uppercase text-[#c6a36a] mb-2.5">
+              <p className="text-[10px] font-mono tracking-[0.22em] uppercase text-[#ebe9ce]/80 mb-2.5">
                 ELSEWHERE
               </p>
-              <div className="flex flex-wrap gap-x-4 gap-y-2 text-sm text-[#e8e4dc]">
+              <div className="flex flex-wrap gap-x-4 gap-y-2 text-sm text-[#ebe9ce]/85">
                 {SITE_CONTACT.socials.map((soc) => (
                   <a
                     key={soc.label}
                     href={soc.href}
                     target="_blank"
                     rel="noreferrer"
-                    className="underline decoration-[#c6a36a]/50 underline-offset-4 hover:text-[#f3d399] transition-colors"
+                    className="underline decoration-[#ebe9ce]/50 underline-offset-4 hover:opacity-75 transition-opacity"
                   >
                     {soc.label}
                   </a>
@@ -113,23 +113,23 @@ export const ContactPage: React.FC = () => {
 
         {/* COMPOSE YOUR ENQUIRY */}
         <div className="lg:col-span-7">
-          <p className="text-[10px] font-mono tracking-[0.26em] uppercase text-[#c6a36a] mb-2">
+          <p className="text-[10px] font-mono tracking-[0.26em] uppercase text-[#ebe9ce]/80 mb-2">
             COMPOSE YOUR ENQUIRY
           </p>
-          <h2 className="font-serif text-3xl sm:text-4xl text-[#f6f0e8] mb-8">
+          <h2 className="font-serif text-3xl sm:text-4xl text-[#ebe9ce] mb-8">
             A few lines will do.
           </h2>
 
           {submitted ? (
-            <div className="border border-[#c6a36a]/50 bg-[#19090d]/85 p-8 sm:p-10 space-y-4">
-              <p className="text-[11px] font-mono tracking-[0.22em] uppercase text-[#f3d399]">
+            <div className="border border-[#ebe9ce]/50 bg-[#3B0A10]/85 p-8 sm:p-10 space-y-4">
+              <p className="text-[11px] font-mono tracking-[0.22em] uppercase text-[#ebe9ce]">
                 LETTER RECEIVED · FILED IN CONFIDENCE
               </p>
-              <h3 className="font-serif text-3xl text-[#f6f0e8]">
+              <h3 className="font-serif text-3xl text-[#ebe9ce]">
                 Thank you, {formState.name}.
               </h3>
-              <p className="text-sm text-[#d2c9be] leading-relaxed">
-                Your note regarding <span className="text-[#f3d399]">{formState.nature}</span>
+              <p className="text-sm text-[#ebe9ce]/85 leading-relaxed">
+                Your note regarding <span className="text-[#ebe9ce] font-medium">{formState.nature}</span>
                 {formState.brand ? ` (${formState.brand})` : ""} has been logged for our editorial
                 desk. We respond personally from <span className="underline">{SITE_CONTACT.email}</span>.
               </p>
@@ -146,7 +146,7 @@ export const ContactPage: React.FC = () => {
                     note: "",
                   });
                 }}
-                className="mt-2 px-5 py-2.5 border border-[#c6a36a]/45 text-[11px] font-mono tracking-[0.18em] uppercase text-[#f6f0e8] hover:bg-[#c6a36a] hover:text-[#140709] transition-colors cursor-pointer"
+                className="mt-2 px-5 py-2.5 border border-[#ebe9ce]/45 text-[11px] font-mono tracking-[0.18em] uppercase text-[#ebe9ce] hover:bg-[#ebe9ce] hover:text-[#3B0A10] transition-colors cursor-pointer"
               >
                 Write another letter
               </button>
@@ -155,7 +155,7 @@ export const ContactPage: React.FC = () => {
             <form onSubmit={handleSubmit} className="space-y-6">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                 <label className="block">
-                  <span className="block text-[10px] font-mono tracking-[0.22em] uppercase text-[#c6a36a] mb-2">
+                  <span className="block text-[10px] font-mono tracking-[0.22em] uppercase text-[#ebe9ce]/80 mb-2">
                     NAME *
                   </span>
                   <input
@@ -164,12 +164,12 @@ export const ContactPage: React.FC = () => {
                     value={formState.name}
                     onChange={(e) => setFormState((s) => ({ ...s, name: e.target.value }))}
                     placeholder="Your full name"
-                    className="w-full px-4 py-3 bg-[#120709]/80 border border-[#c6a36a]/30 text-sm text-[#f6f0e8] placeholder:text-white/30 focus:outline-none focus:border-[#f3d399]"
+                    className="w-full px-4 py-3 bg-[#3B0A10]/80 border border-[#ebe9ce]/30 text-sm text-[#ebe9ce] placeholder:text-[#ebe9ce]/35 focus:outline-none focus:border-[#ebe9ce]"
                   />
                 </label>
 
                 <label className="block">
-                  <span className="block text-[10px] font-mono tracking-[0.22em] uppercase text-[#c6a36a] mb-2">
+                  <span className="block text-[10px] font-mono tracking-[0.22em] uppercase text-[#ebe9ce]/80 mb-2">
                     EMAIL *
                   </span>
                   <input
@@ -178,12 +178,12 @@ export const ContactPage: React.FC = () => {
                     value={formState.email}
                     onChange={(e) => setFormState((s) => ({ ...s, email: e.target.value }))}
                     placeholder="name@house.com"
-                    className="w-full px-4 py-3 bg-[#120709]/80 border border-[#c6a36a]/30 text-sm text-[#f6f0e8] placeholder:text-white/30 focus:outline-none focus:border-[#f3d399]"
+                    className="w-full px-4 py-3 bg-[#3B0A10]/80 border border-[#ebe9ce]/30 text-sm text-[#ebe9ce] placeholder:text-[#ebe9ce]/35 focus:outline-none focus:border-[#ebe9ce]"
                   />
                 </label>
 
                 <label className="block">
-                  <span className="block text-[10px] font-mono tracking-[0.22em] uppercase text-[#c6a36a] mb-2">
+                  <span className="block text-[10px] font-mono tracking-[0.22em] uppercase text-[#ebe9ce]/80 mb-2">
                     BRAND
                   </span>
                   <input
@@ -191,12 +191,12 @@ export const ContactPage: React.FC = () => {
                     value={formState.brand}
                     onChange={(e) => setFormState((s) => ({ ...s, brand: e.target.value }))}
                     placeholder="Atelier or publication"
-                    className="w-full px-4 py-3 bg-[#120709]/80 border border-[#c6a36a]/30 text-sm text-[#f6f0e8] placeholder:text-white/30 focus:outline-none focus:border-[#f3d399]"
+                    className="w-full px-4 py-3 bg-[#3B0A10]/80 border border-[#ebe9ce]/30 text-sm text-[#ebe9ce] placeholder:text-[#ebe9ce]/35 focus:outline-none focus:border-[#ebe9ce]"
                   />
                 </label>
 
                 <label className="block">
-                  <span className="block text-[10px] font-mono tracking-[0.22em] uppercase text-[#c6a36a] mb-2">
+                  <span className="block text-[10px] font-mono tracking-[0.22em] uppercase text-[#ebe9ce]/80 mb-2">
                     CITY
                   </span>
                   <input
@@ -204,22 +204,22 @@ export const ContactPage: React.FC = () => {
                     value={formState.city}
                     onChange={(e) => setFormState((s) => ({ ...s, city: e.target.value }))}
                     placeholder="Where the work lives"
-                    className="w-full px-4 py-3 bg-[#120709]/80 border border-[#c6a36a]/30 text-sm text-[#f6f0e8] placeholder:text-white/30 focus:outline-none focus:border-[#f3d399]"
+                    className="w-full px-4 py-3 bg-[#3B0A10]/80 border border-[#ebe9ce]/30 text-sm text-[#ebe9ce] placeholder:text-[#ebe9ce]/35 focus:outline-none focus:border-[#ebe9ce]"
                   />
                 </label>
               </div>
 
               <label className="block">
-                <span className="block text-[10px] font-mono tracking-[0.22em] uppercase text-[#c6a36a] mb-2">
+                <span className="block text-[10px] font-mono tracking-[0.22em] uppercase text-[#ebe9ce]/80 mb-2">
                   THE NATURE OF YOUR ENQUIRY
                 </span>
                 <select
                   value={formState.nature}
                   onChange={(e) => setFormState((s) => ({ ...s, nature: e.target.value }))}
-                  className="w-full px-4 py-3 bg-[#120709]/95 border border-[#c6a36a]/35 text-sm text-[#f6f0e8] focus:outline-none focus:border-[#f3d399]"
+                  className="w-full px-4 py-3 bg-[#3B0A10]/95 border border-[#ebe9ce]/35 text-sm text-[#ebe9ce] focus:outline-none focus:border-[#ebe9ce]"
                 >
                   {ENQUIRY_TYPES.map((type) => (
-                    <option key={type} value={type} className="bg-[#18070a] text-[#f6f0e8]">
+                    <option key={type} value={type} className="bg-[#3B0A10] text-[#ebe9ce]">
                       {type}
                     </option>
                   ))}
@@ -227,7 +227,7 @@ export const ContactPage: React.FC = () => {
               </label>
 
               <label className="block">
-                <span className="block text-[10px] font-mono tracking-[0.22em] uppercase text-[#c6a36a] mb-2">
+                <span className="block text-[10px] font-mono tracking-[0.22em] uppercase text-[#ebe9ce]/80 mb-2">
                   YOUR NOTE
                 </span>
                 <textarea
@@ -235,13 +235,13 @@ export const ContactPage: React.FC = () => {
                   value={formState.note}
                   onChange={(e) => setFormState((s) => ({ ...s, note: e.target.value }))}
                   placeholder="Share a short introduction, city context, or timing..."
-                  className="w-full px-4 py-3 bg-[#120709]/80 border border-[#c6a36a]/30 text-sm text-[#f6f0e8] placeholder:text-white/30 focus:outline-none focus:border-[#f3d399]"
+                  className="w-full px-4 py-3 bg-[#3B0A10]/80 border border-[#ebe9ce]/30 text-sm text-[#ebe9ce] placeholder:text-[#ebe9ce]/35 focus:outline-none focus:border-[#ebe9ce]"
                 />
               </label>
 
               <button
                 type="submit"
-                className="px-7 py-3.5 bg-[#f6f0e8] text-[#17060a] hover:bg-[#f3d399] text-[11px] font-mono font-medium tracking-[0.22em] uppercase transition-colors cursor-pointer"
+                className="px-7 py-3.5 bg-[#ebe9ce] text-[#3B0A10] hover:opacity-90 text-[11px] font-mono font-medium tracking-[0.22em] uppercase transition-opacity cursor-pointer"
               >
                 SEND TO THE LIBRARY ↗
               </button>

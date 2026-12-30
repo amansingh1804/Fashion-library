@@ -32,7 +32,7 @@ export default function BrandLogo({
     <div className={`inline-flex items-center justify-center select-none ${className}`}>
       <img
         src={src}
-        alt="FL — The Fashion Library est. 2018"
+        alt="FL — The Fashion Library estd 2026"
         className={`${heightMap[size]} w-auto object-contain`}
       />
     </div>

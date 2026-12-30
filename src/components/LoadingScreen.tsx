@@ -824,7 +824,7 @@ export default function LoadingScreen({
         >
           <img
             src="/brand-logo.png"
-            alt="FL — The Fashion Library est. 2018"
+            alt="FL — The Fashion Library estd 2026"
             className="w-[84vw] max-w-[380px] sm:max-w-[520px] md:max-w-[660px] lg:max-w-[780px] h-auto object-contain"
             style={{
               filter: "drop-shadow(0 18px 44px rgba(0, 0, 0, 0.85))",

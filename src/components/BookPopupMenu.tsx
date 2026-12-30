@@ -66,7 +66,7 @@ export const BookPopupMenu: React.FC<BookPopupMenuProps> = ({ open, onClose }) =
               <div className="book-folio-top">
                 <img
                   src="/brand-logo-official.png"
-                  alt="FL — The Fashion Library est. 2018"
+                  alt="FL — The Fashion Library estd 2026"
                   className="book-brand-logo"
                 />
                 <span className="book-edition-stamp">EST. 2018 · ARCHIVE EDITION</span>

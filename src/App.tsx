@@ -309,7 +309,7 @@ export default function App() {
             <MediaEditorialSection />
 
             <section id="catalogue" className="catalogue-fullscreen">
-              <BookCarousel3D initialIndex={7} />
+              <BookCarousel3D initialIndex={2} />
             </section>
 
             <section ref={citySection} id="cities" className="cities">

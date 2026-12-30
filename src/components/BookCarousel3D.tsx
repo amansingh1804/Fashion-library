@@ -8,6 +8,8 @@ export interface Book {
   h: number;           // book height in px
   rotZ?: number;
   img?: string;
+  spineLogo?: string;
+  spineLogoRotated?: boolean;
   isMain?: boolean;
 }
 
@@ -18,19 +20,12 @@ interface BookCarousel3DProps {
 }
 
 const DEFAULT_BOOKS: Book[] = [
-  { title: 'DESIGN & ILLUSTRATION', color: '#ebe9ce', textColor: '#3B0A10', spineW: 50, h: 330, img: 'https://cdn.21st.dev/assets/mirror/13/1337c2df55b023426b593e0e6dc69cdd2a792a365a603c839bb031696f01c550.jpg' },
-  { title: 'Made in North Korea',   color: '#3B0A10', textColor: '#ebe9ce', spineW: 25, h: 300, img: 'https://cdn.21st.dev/assets/mirror/06/06defc3f0286eedbe5f21b980f2449eb5e18e877af5801721ec9f08db4f599a7.jpg' },
-  { title: 'DESIGN BY ACCIDENT',    color: '#3B0A10', textColor: '#ebe9ce', spineW: 70, h: 370, img: 'https://cdn.21st.dev/assets/mirror/ab/abefd6ae4f7b86fe7c2bfaed21a1862f03de9fdfda983ec2efe460cf472a3fa5.jpg' },
-  { title: 'The creative act',      color: '#ebe9ce', textColor: '#3B0A10', spineW: 20, h: 350, rotZ: -2.5, img: 'https://cdn.21st.dev/assets/mirror/11/11991281bc0fcea8f13b2cc7a2b552e23fbb07e14db66949638329c7da6d8729.jpg' },
-  { title: 'S M L XL',              color: '#3B0A10', textColor: '#ebe9ce', spineW: 35, h: 360, img: 'https://cdn.21st.dev/assets/mirror/c3/c32758ce3b98179fca69bf1eeaa48389d3f385a01678e0ce2ceccf79b34b4ed2.jpg' },
-  { title: 'OPTIC',                 color: '#ebe9ce', textColor: '#3B0A10', spineW: 50, h: 340, img: 'https://cdn.21st.dev/assets/mirror/c2/c25bd0d5231182a488a7ab2f178b787fed5d36c3544912075b94d4657e78d06c.jpg' },
-  { title: 'DEAD THIRTEEN',         color: '#ebe9ce', textColor: '#3B0A10', spineW: 25, h: 320, img: 'https://cdn.21st.dev/assets/mirror/2d/2df30dc60d23046c9aacf01637d546fb710061f4c3dce82387ff8f51033a887a.jpg' },
-  { title: 'VISIBLE SIGNS',         color: '#3B0A10', textColor: '#ebe9ce', spineW: 45, h: 360, isMain: true, img: 'https://cdn.21st.dev/assets/mirror/f2/f269f4df939bd42627fdfb9c2ed273ab8ca96a8ef1f67a3ddb633d7baac2ed76.jpg' },
-  { title: 'THE IDEAL MANUAL OF STYLE', color: '#3B0A10', textColor: '#ebe9ce', spineW: 60, h: 370, img: 'https://cdn.21st.dev/assets/mirror/82/824bf3414918c54790f63452ae5ba1d86329b40cb19a6f936594ebbcd5b05382.jpg' },
-  { title: 'DESIGN & ILLUSTRATION', color: '#ebe9ce', textColor: '#3B0A10', spineW: 55, h: 380, img: 'https://cdn.21st.dev/assets/mirror/cd/cd6f4679f2d46dbce92233eb72a0cd6914aed7bdb3f188a6e9f3547f027a46dc.jpg' },
-  { title: 'DESIGN EMERGENCY',      color: '#3B0A10', textColor: '#ebe9ce', spineW: 25, h: 300, img: 'https://cdn.21st.dev/assets/mirror/06/06defc3f0286eedbe5f21b980f2449eb5e18e877af5801721ec9f08db4f599a7.jpg' },
-  { title: 'MINIMAL',               color: '#3B0A10', textColor: '#ebe9ce', spineW: 15, h: 280, img: 'https://cdn.21st.dev/assets/mirror/13/1337c2df55b023426b593e0e6dc69cdd2a792a365a603c839bb031696f01c550.jpg' },
-  { title: 'PRINTABLE',             color: '#ebe9ce', textColor: '#3B0A10', spineW: 45, h: 360, rotZ: -5, img: 'https://cdn.21st.dev/assets/mirror/c3/c32758ce3b98179fca69bf1eeaa48389d3f385a01678e0ce2ceccf79b34b4ed2.jpg' },
+  { title: 'PRYNN',         color: '#3B0A10', textColor: '#ebe9ce', spineW: 52, h: 350, img: '/images/books/book-prynn.jpg',         spineLogo: '/images/books/spine-prynn.png' },
+  { title: 'DE MARQUET',    color: '#ebe9ce', textColor: '#3B0A10', spineW: 56, h: 370, img: '/images/books/book-de-marquet.jpg',    spineLogo: '/images/books/spine-de-marquet.png',    spineLogoRotated: true },
+  { title: 'HORMESIS',      color: '#3B0A10', textColor: '#ebe9ce', spineW: 54, h: 380, img: '/images/books/book-hornesis.jpg',      spineLogo: '/images/books/spine-hormesis.png',      isMain: true },
+  { title: 'PAVÉ PAVÉ',     color: '#ebe9ce', textColor: '#3B0A10', spineW: 52, h: 365, img: '/images/books/book-pave-pave.jpg',     spineLogo: '/images/books/spine-pave-pave.png',     spineLogoRotated: true },
+  { title: "IT'S MILLY",    color: '#3B0A10', textColor: '#ebe9ce', spineW: 52, h: 345, img: '/images/books/book-its-milly.jpg',     spineLogo: '/images/books/spine-its-milly.png' },
+  { title: 'PHILU MARTINS', color: '#ebe9ce', textColor: '#3B0A10', spineW: 58, h: 375, img: '/images/books/book-philu-martins.jpg', spineLogo: '/images/books/spine-philu-martins.png', spineLogoRotated: true },
 ];
 
 const OPEN_W = 240;
@@ -39,7 +34,7 @@ const smoothstep = (t: number) => (t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2
 
 export default function BookCarousel3D({
   books = DEFAULT_BOOKS,
-  initialIndex = 7,
+  initialIndex = 2,
   onOpenBook,
 }: BookCarousel3DProps) {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -343,9 +338,34 @@ export default function BookCarousel3D({
                       border: '1px solid rgba(235, 233, 206, 0.2)',
                     }}
                   >
-                    <div className="bc-spine-text" style={{ color: b.textColor }}>
-                      {b.title}
-                    </div>
+                    {b.spineLogo ? (
+                      b.spineLogoRotated ? (
+                        <div className="bc-spine-logo-rotated-wrap">
+                          <img
+                            src={b.spineLogo}
+                            alt={b.title}
+                            className="bc-spine-logo-rotated"
+                            draggable={false}
+                          />
+                        </div>
+                      ) : (
+                        <div className="bc-spine-brand-stack">
+                          <img
+                            src={b.spineLogo}
+                            alt={`${b.title} logo`}
+                            className="bc-spine-emblem"
+                            draggable={false}
+                          />
+                          <div className="bc-spine-text bc-spine-text-stacked" style={{ color: b.textColor }}>
+                            {b.title}
+                          </div>
+                        </div>
+                      )
+                    ) : (
+                      <div className="bc-spine-text" style={{ color: b.textColor }}>
+                        {b.title}
+                      </div>
+                    )}
                   </div>
 
                   <div className="bc-face bc-pages bc-pages-right" style={{ width: sW, left: OPEN_W - sW / 2 }} />
@@ -584,6 +604,50 @@ const CSS = `
   letter-spacing: 1px; text-transform: uppercase;
   white-space: nowrap; padding: 20px 0; width: 100%;
   text-align: center; display: flex; align-items: center; gap: 15px;
+}
+.bc-spine-brand-stack {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 18px;
+  width: 100%;
+  height: 100%;
+  padding: 20px 4px;
+  box-sizing: border-box;
+}
+.bc-spine-emblem {
+  width: 82%;
+  max-width: 44px;
+  max-height: 52px;
+  height: auto;
+  object-fit: contain;
+  flex-shrink: 0;
+  pointer-events: none;
+}
+.bc-spine-text-stacked {
+  padding: 0;
+  flex: 1;
+  justify-content: center;
+}
+.bc-spine-logo-rotated-wrap {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px 0;
+  box-sizing: border-box;
+}
+.bc-spine-logo-rotated {
+  width: 240px;
+  max-height: 38px;
+  height: auto;
+  object-fit: contain;
+  transform: rotate(-90deg);
+  flex-shrink: 0;
+  pointer-events: none;
 }
 
 .bc-pages {

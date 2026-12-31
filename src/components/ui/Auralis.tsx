@@ -44,6 +44,12 @@ float snoise(vec2 v) {
   return 130.0 * dot(m, g);
 }
 
+float hash12(vec2 p) {
+  vec3 p3 = fract(vec3(p.xyx) * 0.1031);
+  p3 += dot(p3, p3.yzx + 33.33);
+  return fract((p3.x + p3.y) * p3.z);
+}
+
 void main() {
   vec2 uv = vUv;
   float ratio = u_resolution.x / max(u_resolution.y, 1.0);
@@ -60,8 +66,9 @@ void main() {
   col += u_colors[0] * smoothstep(0.1, 1.0, n1) * 0.5;
   col += u_colors[1] * light;
 
-  float grain = fract(sin(dot(uv, vec2(12.9898, 78.233))) * 43758.5453 + u_time);
-  col += (grain - 0.5) * u_grain * 0.5;
+  // Pixel-locked trig-free film grain (eliminates diagonal sin/dot banding lines)
+  float grain = hash12(floor(gl_FragCoord.xy) + fract(u_time * 3.17) * 137.5);
+  col += (grain - 0.5) * u_grain * 0.22;
 
   float dist = length(uv - 0.5);
   col *= smoothstep(1.2, 0.2, dist);

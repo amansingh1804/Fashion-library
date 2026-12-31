@@ -271,10 +271,8 @@ export default function App() {
               <div className="section-intro reveal relative z-20">
                 <div>
                   <p className="eyebrow" style={{ color: "#ebe9ce" }}>01 / Index of global voices</p>
-                  <h2>
-                    FOUNDER
-                    <br />
-                    <em>Films</em>
+                  <h2 style={{ whiteSpace: "nowrap" }}>
+                    Founder <em>Films</em>
                   </h2>
                 </div>
                 <p>
@@ -314,12 +312,12 @@ export default function App() {
 
             <section ref={citySection} id="cities" className="cities">
               <div className="city-heading reveal">
-                <p className="eyebrow">03 / The travelling archive</p>
-                <h2>
-                  EIGHT CITIES
-                  <br />
-                  <em>So Far</em>
-                </h2>
+                <div>
+                  <p className="eyebrow">03 / The travelling archive</p>
+                  <h2 style={{ whiteSpace: "nowrap" }}>
+                    Eight cities <em>So far</em>
+                  </h2>
+                </div>
                 <p className="city-index">
                   {String(activeCity + 1).padStart(2, "0")} <span>/ 08</span>
                 </p>
@@ -357,7 +355,7 @@ export default function App() {
               <div className="founder-copy reveal">
                 <p className="eyebrow" style={{ color: "#ebe9ce" }}>05 / A note from the founder</p>
                 <h2>
-                  SHALIKA
+                  Shalika
                   <br />
                   <em>Sharma</em>
                 </h2>
@@ -392,7 +390,7 @@ export default function App() {
               <div className="smoke" />
               <p className="eyebrow">06 / Inquiries</p>
               <h2 className="reveal">
-                QUESTIONS,
+                Questions,
                 <br />
                 <em>Answered</em>
               </h2>

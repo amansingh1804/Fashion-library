@@ -261,7 +261,7 @@ export default function BookCarousel3D({
       <div className={`bc-top-heading ${reading ? 'hidden' : ''}`}>
         <p className="eyebrow">02 - Index of global brands</p>
         <h2>
-          ON THE <em>Shelf</em>
+          On the <em>Shelf</em>
         </h2>
         <p className="city-index bc-city-index">
           {String(activeIndex + 1).padStart(2, '0')}{' '}
@@ -411,8 +411,8 @@ const CSS = `
 .bc-outer-container {
   position: relative;
   width: 100%;
-  height: 100vh;
-  min-height: 720px;
+  height: clamp(610px, 76vh, 690px);
+  min-height: 610px;
   background: transparent;
   overflow: hidden;
   user-select: none;
@@ -421,7 +421,7 @@ const CSS = `
 .bc-top-heading {
   display: grid;
   grid-template-columns: 0.5fr 1.5fr 0.25fr;
-  padding: 6vh 4vw 0;
+  padding: 40px 4vw 0;
   align-items: start;
   position: absolute;
   top: 0;
@@ -436,19 +436,20 @@ const CSS = `
   .bc-top-heading {
     display: flex;
     flex-direction: column;
-    gap: 12px;
+    gap: 26px;
     padding: 4vh 6vw 0;
   }
   .bc-top-heading .eyebrow {
     order: 1;
-    font-size: 11.5px !important;
-    letter-spacing: 0.22em !important;
+    font-size: 10.5px !important;
+    letter-spacing: 0.2em !important;
   }
   .bc-top-heading h2 {
     order: 2;
-    font-size: clamp(36px, 10.5vw, 62px) !important;
-    line-height: 1.55 !important;
-    letter-spacing: -0.03em !important;
+    font-size: clamp(32px, 9.8vw, 56px) !important;
+    line-height: 1.65 !important;
+    letter-spacing: 0.015em !important;
+    padding-top: 6px;
   }
   .bc-city-index {
     display: none !important;
@@ -465,25 +466,26 @@ const CSS = `
   transform: translateY(-12px);
 }
 .bc-top-heading h2 {
-  font-size: clamp(40px, 5.8vw, 90px);
-  line-height: 1.65;
-  letter-spacing: -0.03em;
-  font-weight: 600;
+  font-family: 'Amsterdam 4', 'EB Garamond', cursive;
+  font-size: clamp(32px, 4.4vw, 68px);
+  line-height: 1.75;
+  letter-spacing: 0.015em;
+  font-weight: 400;
   margin: 0;
   color: #ebe9ce;
-  text-transform: uppercase;
+  text-transform: none;
 }
 .bc-top-heading h2 em {
   color: #ebe9ce;
   font-style: normal;
   text-transform: none;
-  font-family: 'Amsterdam 4', 'Amsterdam', 'EB Garamond', cursive;
-  font-size: 0.62em;
-  line-height: 1.5;
+  font-family: 'Amsterdam 4', 'EB Garamond', cursive;
+  font-size: 1em;
+  line-height: 1.75;
   letter-spacing: 0.015em;
-  display: inline-block;
+  display: inline;
   margin-top: 0;
-  padding: 0.12em 0.18em 0.12em 0.3em;
+  padding: 0;
   vertical-align: baseline;
 }
 .bc-city-index {
@@ -505,7 +507,7 @@ const CSS = `
 .bc-tr { right: 40px; font-size: 11px; font-weight: 500; letter-spacing: 0.15em; }
 
 .bc-header {
-  position: absolute; bottom: calc(8% + 420px); left: 0; width: 100%;
+  position: absolute; bottom: calc(64px + 420px); left: 0; width: 100%;
   text-align: center; z-index: 10; pointer-events: none;
   transition: opacity 0.5s ease, transform 0.5s ease;
 }
@@ -538,7 +540,7 @@ const CSS = `
 
 .bc-scene { position: absolute; inset: 0; perspective: 3000px; overflow: hidden; }
 .bc-track {
-  position: absolute; bottom: 8%; left: 50%;
+  position: absolute; bottom: 64px; left: 50%;
   transform-style: preserve-3d; will-change: transform;
 }
 
@@ -663,14 +665,14 @@ const CSS = `
                    box-shadow: 0 0 15px 5px rgba(59,10,16,0.25); }
 
 .bc-progress {
-  position: absolute; bottom: 40px; left: 50%; transform: translateX(-50%);
+  position: absolute; bottom: 28px; left: 50%; transform: translateX(-50%);
   width: 200px; height: 2px; background: rgba(235,233,206,0.2); z-index: 20;
 }
 .bc-progress-bar { height: 100%; width: 0%; background: #ebe9ce; will-change: width; }
 
 .bc-nav-controls {
   position: absolute;
-  top: 52%;
+  top: 62%;
   left: 0;
   width: 100%;
   transform: translateY(-50%);

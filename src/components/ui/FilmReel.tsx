@@ -317,6 +317,9 @@ export function FilmReel({
 
     let stopped = false;
     const build = async () => {
+      try {
+        await document.fonts.load('400 32px "Amsterdam 4"');
+      } catch {}
       await document.fonts.ready;
       const C = 512;
       const w = Math.round(C * CELL);
@@ -394,13 +397,13 @@ export function FilmReel({
           }
           ctx.restore();
 
-          // City name printed directly below the city photo
-          const cityLabel = (item.title ?? item.alt).toUpperCase();
+          // City name printed directly below the city photo in Amsterdam 4 (no all-caps)
+          const cityLabel = item.title ?? item.alt;
           ctx.fillStyle = "#ebe9ce";
-          ctx.font = `600 ${Math.round(C * 0.056)}px Inter, system-ui, sans-serif`;
+          ctx.font = `400 ${Math.round(C * 0.054)}px "Amsterdam 4", "EB Garamond", cursive`;
           ctx.textAlign = "center";
           ctx.textBaseline = "middle";
-          ctx.fillText(cityLabel, w / 2, fy + fh + C * 0.088);
+          ctx.fillText(cityLabel, w / 2, fy + fh + C * 0.086);
 
           gl.bindTexture(gl.TEXTURE_2D, textures[i]);
           gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, c);
@@ -571,7 +574,7 @@ export function FilmReel({
     <div className={`w-full overflow-hidden py-4 md:py-5 ${className}`}>
       <div
         ref={band}
-        className="relative h-[23svh] min-h-[150px] max-h-[210px] w-full cursor-grab touch-pan-y select-none data-[dragging]:cursor-grabbing data-[over]:cursor-pointer"
+        className="relative h-[34svh] min-h-[230px] max-h-[340px] w-full cursor-grab touch-pan-y select-none data-[dragging]:cursor-grabbing data-[over]:cursor-pointer"
       >
         <canvas
           ref={canvas}

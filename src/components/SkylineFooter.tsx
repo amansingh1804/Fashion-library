@@ -27,6 +27,62 @@ interface SkylineLandmark {
 const SKYLINE_WIDTH = 2688;
 const SKYLINE_HEIGHT = 970;
 
+const MOBILE_SKYLINE_WIDTH = 2160;
+const MOBILE_SKYLINE_HEIGHT = 1848;
+
+const MOBILE_SKYLINE_LANDMARKS: SkylineLandmark[] = [
+  {
+    id: "m-burj-khalifa",
+    name: "Burj Khalifa",
+    city: "Dubai",
+    points: "80,1040 80,620 100,480 116,280 139,104 162,280 176,480 198,660 198,1040",
+    baseX: 139,
+    baseY: 1040,
+    labelX: 320,
+    labelY: 90,
+  },
+  {
+    id: "m-dubai-skyline",
+    name: "Museum of the Future",
+    city: "Dubai",
+    points: "210,1040 210,690 250,586 290,620 350,690 420,760 420,1040",
+    baseX: 300,
+    baseY: 1040,
+    labelX: 310,
+    labelY: 560,
+  },
+  {
+    id: "m-duomo-di-milano",
+    name: "Duomo di Milano",
+    city: "Milan",
+    points: "680,1040 680,740 740,660 800,590 860,520 920,586 980,650 1080,760 1080,1040",
+    baseX: 880,
+    baseY: 1040,
+    labelX: 860,
+    labelY: 500,
+  },
+  {
+    id: "m-ulun-danu-beratan",
+    name: "Ulun Danu Beratan",
+    city: "Bali",
+    points: "1450,1040 1450,720 1490,620 1525,580 1560,630 1600,720 1600,1040",
+    baseX: 1525,
+    baseY: 1040,
+    labelX: 1525,
+    labelY: 556,
+  },
+  {
+    id: "m-mount-agung",
+    name: "Mount Agung",
+    city: "Bali",
+    points: "1610,1040 1610,720 1680,665 1780,645 1880,665 1960,720 1960,1040",
+    baseX: 1785,
+    baseY: 1040,
+    labelX: 1785,
+    labelY: 622,
+  },
+];
+
 const SKYLINE_LANDMARKS: SkylineLandmark[] = [
   {
     id: "big-ben",
@@ -278,7 +334,7 @@ export default function SkylineFooter({ foundingYear = "2018" }: SkylineFooterPr
       `}</style>
 
       {/* Panoramic Skyline Illustration Trimmed Cleanly to the Sky Line Above the Buildings */}
-      <div ref={stageRef} className="relative w-full overflow-hidden bg-[#ebe9ce] leading-none">
+      <div ref={stageRef} className="relative w-full overflow-hidden bg-[#ebe9ce] leading-none pt-20 md:pt-0">
         <div className="absolute inset-x-0 top-0 z-20 grid grid-cols-3 items-center px-5 sm:px-8 md:px-12 pt-5 sm:pt-7 md:pt-9 pointer-events-none">
           {/* Left: Official Oxblood FL Logo */}
           <div className="flex justify-start">
@@ -306,122 +362,232 @@ export default function SkylineFooter({ foundingYear = "2018" }: SkylineFooterPr
           </div>
         </div>
 
-        {/* Shared-viewBox interactive SVG skyline */}
-        <svg
-          viewBox={`0 0 ${SKYLINE_WIDTH} ${SKYLINE_HEIGHT}`}
-          className="block w-full h-auto select-none"
-          role="img"
-          aria-label="Interactive panoramic skyline of London, Bangkok, Dubai, Milan, and Bali"
-        >
-          <defs>
+        {/* Shared-viewBox interactive SVG skyline (Desktop) */}
+        <div className="hidden md:block relative">
+          <svg
+            viewBox={`0 0 ${SKYLINE_WIDTH} ${SKYLINE_HEIGHT}`}
+            className="block w-full h-auto select-none"
+            role="img"
+            aria-label="Interactive panoramic skyline of London, Bangkok, Dubai, Milan, and Bali"
+          >
+            <defs>
+              {SKYLINE_LANDMARKS.map((lm) => (
+                <clipPath key={lm.id} id={`skyline-clip-${lm.id}`}>
+                  <polygon points={lm.points} />
+                </clipPath>
+              ))}
+            </defs>
+
+            {/* Unmodified base skyline artwork */}
+            <image
+              href="/images/footer-skyline.svg"
+              x={0}
+              y={0}
+              width={SKYLINE_WIDTH}
+              height={SKYLINE_HEIGHT}
+              preserveAspectRatio="xMidYMid meet"
+            />
+
+            {/* Per-landmark cutout backing & lifted silhouette (active rendered last so it stays on top) */}
+            {[...SKYLINE_LANDMARKS]
+              .sort((a, b) => (a.id === activeId ? 1 : b.id === activeId ? -1 : 0))
+              .map((lm) => {
+                const isActive = activeId === lm.id;
+                return (
+                  <g key={`visual-${lm.id}`} pointerEvents="none">
+                    <polygon
+                      points={lm.points}
+                      fill="#ebe9ce"
+                      className={`skyline-landmark-backing${isActive ? " is-active" : ""}`}
+                    />
+                    <g
+                      className={`skyline-landmark-layer${isActive ? " is-active" : ""}`}
+                      style={{ transformOrigin: `${lm.baseX}px ${lm.baseY}px` }}
+                    >
+                      <image
+                        href="/images/footer-skyline.svg"
+                        x={0}
+                        y={0}
+                        width={SKYLINE_WIDTH}
+                        height={SKYLINE_HEIGHT}
+                        preserveAspectRatio="xMidYMid meet"
+                        clipPath={`url(#skyline-clip-${lm.id})`}
+                      />
+                    </g>
+                  </g>
+                );
+              })}
+
+            {/* Tight polygon hit areas aligned via the same viewBox */}
             {SKYLINE_LANDMARKS.map((lm) => (
-              <clipPath key={lm.id} id={`skyline-clip-${lm.id}`}>
-                <polygon points={lm.points} />
-              </clipPath>
+              <polygon
+                key={`hit-${lm.id}`}
+                points={lm.points}
+                fill="transparent"
+                role="button"
+                tabIndex={0}
+                aria-label={`${lm.name}, ${lm.city}`}
+                aria-pressed={tappedId === lm.id}
+                className="skyline-landmark-hit"
+                onPointerEnter={(e) => {
+                  if (e.pointerType === "mouse") setHoveredId(lm.id);
+                }}
+                onPointerLeave={(e) => {
+                  if (e.pointerType === "mouse") {
+                    setHoveredId((curr) => (curr === lm.id ? null : curr));
+                  }
+                }}
+                onFocus={() => setFocusedId(lm.id)}
+                onBlur={() => setFocusedId((curr) => (curr === lm.id ? null : curr))}
+                onClick={() => setTappedId((curr) => (curr === lm.id ? null : lm.id))}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter" || e.key === " ") {
+                    e.preventDefault();
+                    setTappedId((curr) => (curr === lm.id ? null : lm.id));
+                  } else if (e.key === "Escape") {
+                    setTappedId(null);
+                    setFocusedId(null);
+                    setHoveredId(null);
+                  }
+                }}
+              />
             ))}
-          </defs>
+          </svg>
 
-          {/* Unmodified base skyline artwork */}
-          <image
-            href="/images/footer-skyline.svg"
-            x={0}
-            y={0}
-            width={SKYLINE_WIDTH}
-            height={SKYLINE_HEIGHT}
-            preserveAspectRatio="xMidYMid meet"
-          />
-
-          {/* Per-landmark cutout backing & lifted silhouette (active rendered last so it stays on top) */}
-          {[...SKYLINE_LANDMARKS]
-            .sort((a, b) => (a.id === activeId ? 1 : b.id === activeId ? -1 : 0))
-            .map((lm) => {
+          {/* Fade-in landmark labels aligned to the shared viewBox */}
+          <div className="pointer-events-none absolute inset-0 z-10">
+            {SKYLINE_LANDMARKS.map((lm) => {
               const isActive = activeId === lm.id;
               return (
-                <g key={`visual-${lm.id}`} pointerEvents="none">
-                  <polygon
-                    points={lm.points}
-                    fill="#ebe9ce"
-                    className={`skyline-landmark-backing${isActive ? " is-active" : ""}`}
-                  />
-                  <g
-                    className={`skyline-landmark-layer${isActive ? " is-active" : ""}`}
-                    style={{ transformOrigin: `${lm.baseX}px ${lm.baseY}px` }}
-                  >
-                    <image
-                      href="/images/footer-skyline.svg"
-                      x={0}
-                      y={0}
-                      width={SKYLINE_WIDTH}
-                      height={SKYLINE_HEIGHT}
-                      preserveAspectRatio="xMidYMid meet"
-                      clipPath={`url(#skyline-clip-${lm.id})`}
-                    />
-                  </g>
-                </g>
+                <div
+                  key={`label-${lm.id}`}
+                  aria-hidden={!isActive}
+                  className={`skyline-landmark-label absolute whitespace-nowrap rounded-full bg-[#3B0A10] px-3 py-1 sm:px-3.5 sm:py-1.5 text-center shadow-[0_8px_20px_rgba(59,10,16,0.22)]${
+                    isActive ? " is-active" : ""
+                  }`}
+                  style={{
+                    left: `${(lm.labelX / SKYLINE_WIDTH) * 100}%`,
+                    top: `${(lm.labelY / SKYLINE_HEIGHT) * 100}%`,
+                  }}
+                >
+                  <span className="block font-serif text-[12px] sm:text-[13px] leading-tight text-[#ebe9ce]">
+                    {lm.name}
+                  </span>
+                  <span className="block font-sans text-[9px] sm:text-[9.5px] uppercase tracking-[0.2em] text-[#ebe9ce]/75 leading-tight mt-0.5">
+                    {lm.city}
+                  </span>
+                </div>
               );
             })}
+          </div>
+        </div>
 
-          {/* Tight polygon hit areas aligned via the same viewBox */}
-          {SKYLINE_LANDMARKS.map((lm) => (
-            <polygon
-              key={`hit-${lm.id}`}
-              points={lm.points}
-              fill="transparent"
-              role="button"
-              tabIndex={0}
-              aria-label={`${lm.name}, ${lm.city}`}
-              aria-pressed={tappedId === lm.id}
-              className="skyline-landmark-hit"
-              onPointerEnter={(e) => {
-                if (e.pointerType === "mouse") setHoveredId(lm.id);
-              }}
-              onPointerLeave={(e) => {
-                if (e.pointerType === "mouse") {
-                  setHoveredId((curr) => (curr === lm.id ? null : curr));
-                }
-              }}
-              onFocus={() => setFocusedId(lm.id)}
-              onBlur={() => setFocusedId((curr) => (curr === lm.id ? null : curr))}
-              onClick={() => setTappedId((curr) => (curr === lm.id ? null : lm.id))}
-              onKeyDown={(e) => {
-                if (e.key === "Enter" || e.key === " ") {
-                  e.preventDefault();
-                  setTappedId((curr) => (curr === lm.id ? null : lm.id));
-                } else if (e.key === "Escape") {
-                  setTappedId(null);
-                  setFocusedId(null);
-                  setHoveredId(null);
-                }
-              }}
+        {/* Shared-viewBox interactive SVG skyline (Phone view only) */}
+        <div className="block md:hidden relative">
+          <svg
+            viewBox={`0 0 ${MOBILE_SKYLINE_WIDTH} ${MOBILE_SKYLINE_HEIGHT}`}
+            className="block w-full h-auto select-none"
+            role="img"
+            aria-label="Interactive panoramic skyline of Dubai, Milan, and Bali"
+          >
+            <defs>
+              {MOBILE_SKYLINE_LANDMARKS.map((lm) => (
+                <clipPath key={lm.id} id={`skyline-clip-${lm.id}`}>
+                  <polygon points={lm.points} />
+                </clipPath>
+              ))}
+            </defs>
+
+            <image
+              href="/images/footer-skyline-mobile.svg"
+              x={0}
+              y={0}
+              width={MOBILE_SKYLINE_WIDTH}
+              height={MOBILE_SKYLINE_HEIGHT}
+              preserveAspectRatio="xMidYMid meet"
             />
-          ))}
-        </svg>
 
-        {/* Fade-in landmark labels aligned to the shared viewBox */}
-        <div className="pointer-events-none absolute inset-0 z-10">
-          {SKYLINE_LANDMARKS.map((lm) => {
-            const isActive = activeId === lm.id;
-            return (
-              <div
-                key={`label-${lm.id}`}
-                aria-hidden={!isActive}
-                className={`skyline-landmark-label absolute whitespace-nowrap rounded-full bg-[#3B0A10] px-3 py-1 sm:px-3.5 sm:py-1.5 text-center shadow-[0_8px_20px_rgba(59,10,16,0.22)]${
-                  isActive ? " is-active" : ""
-                }`}
-                style={{
-                  left: `${(lm.labelX / SKYLINE_WIDTH) * 100}%`,
-                  top: `${(lm.labelY / SKYLINE_HEIGHT) * 100}%`,
+            {[...MOBILE_SKYLINE_LANDMARKS]
+              .sort((a, b) => (a.id === activeId ? 1 : b.id === activeId ? -1 : 0))
+              .map((lm) => {
+                const isActive = activeId === lm.id;
+                return (
+                  <g key={`visual-${lm.id}`} pointerEvents="none">
+                    <polygon
+                      points={lm.points}
+                      fill="#ebe9ce"
+                      className={`skyline-landmark-backing${isActive ? " is-active" : ""}`}
+                    />
+                    <g
+                      className={`skyline-landmark-layer${isActive ? " is-active" : ""}`}
+                      style={{ transformOrigin: `${lm.baseX}px ${lm.baseY}px` }}
+                    >
+                      <image
+                        href="/images/footer-skyline-mobile.svg"
+                        x={0}
+                        y={0}
+                        width={MOBILE_SKYLINE_WIDTH}
+                        height={MOBILE_SKYLINE_HEIGHT}
+                        preserveAspectRatio="xMidYMid meet"
+                        clipPath={`url(#skyline-clip-${lm.id})`}
+                      />
+                    </g>
+                  </g>
+                );
+              })}
+
+            {MOBILE_SKYLINE_LANDMARKS.map((lm) => (
+              <polygon
+                key={`hit-${lm.id}`}
+                points={lm.points}
+                fill="transparent"
+                role="button"
+                tabIndex={0}
+                aria-label={`${lm.name}, ${lm.city}`}
+                aria-pressed={tappedId === lm.id}
+                className="skyline-landmark-hit"
+                onClick={() => setTappedId((curr) => (curr === lm.id ? null : lm.id))}
+                onFocus={() => setFocusedId(lm.id)}
+                onBlur={() => setFocusedId((curr) => (curr === lm.id ? null : curr))}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter" || e.key === " ") {
+                    e.preventDefault();
+                    setTappedId((curr) => (curr === lm.id ? null : lm.id));
+                  } else if (e.key === "Escape") {
+                    setTappedId(null);
+                    setFocusedId(null);
+                    setHoveredId(null);
+                  }
                 }}
-              >
-                <span className="block font-serif text-[12px] sm:text-[13px] leading-tight text-[#ebe9ce]">
-                  {lm.name}
-                </span>
-                <span className="block font-sans text-[9px] sm:text-[9.5px] uppercase tracking-[0.2em] text-[#ebe9ce]/75 leading-tight mt-0.5">
-                  {lm.city}
-                </span>
-              </div>
-            );
-          })}
+              />
+            ))}
+          </svg>
+
+          <div className="pointer-events-none absolute inset-0 z-10">
+            {MOBILE_SKYLINE_LANDMARKS.map((lm) => {
+              const isActive = activeId === lm.id;
+              return (
+                <div
+                  key={`label-${lm.id}`}
+                  aria-hidden={!isActive}
+                  className={`skyline-landmark-label absolute whitespace-nowrap rounded-full bg-[#3B0A10] px-2.5 py-1 text-center shadow-[0_8px_20px_rgba(59,10,16,0.22)]${
+                    isActive ? " is-active" : ""
+                  }`}
+                  style={{
+                    left: `${(lm.labelX / MOBILE_SKYLINE_WIDTH) * 100}%`,
+                    top: `${(lm.labelY / MOBILE_SKYLINE_HEIGHT) * 100}%`,
+                  }}
+                >
+                  <span className="block font-serif text-[11px] leading-tight text-[#ebe9ce]">
+                    {lm.name}
+                  </span>
+                  <span className="block font-sans text-[8.5px] uppercase tracking-[0.2em] text-[#ebe9ce]/75 leading-tight mt-0.5">
+                    {lm.city}
+                  </span>
+                </div>
+              );
+            })}
+          </div>
         </div>
       </div>
 

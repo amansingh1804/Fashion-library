@@ -29,8 +29,8 @@ const CITY_MARKERS: CityMarkerConfig[] = [
     anchorY: 0.43,
     desktopBoxRelX: 0.14,
     desktopBoxRelY: 0.05,
-    mobileBoxRelX: 0.24,
-    mobileBoxRelY: -0.18,
+    mobileBoxRelX: 0.16,
+    mobileBoxRelY: -0.22,
     driftX: 0.008,
     driftY: 0.01,
     driftFreq: 1.5,
@@ -38,7 +38,7 @@ const CITY_MARKERS: CityMarkerConfig[] = [
     appearAt: 0.04,
     fadeOutAt: 1.06,
     sizeDesktop: 126,
-    sizeMobile: 78,
+    sizeMobile: 58,
   },
   {
     id: "bali",
@@ -47,8 +47,8 @@ const CITY_MARKERS: CityMarkerConfig[] = [
     anchorY: 0.44,
     desktopBoxRelX: 0.86,
     desktopBoxRelY: 0.18,
-    mobileBoxRelX: 0.76,
-    mobileBoxRelY: -0.18,
+    mobileBoxRelX: 0.84,
+    mobileBoxRelY: -0.22,
     driftX: -0.008,
     driftY: 0.009,
     driftFreq: 1.7,
@@ -56,7 +56,7 @@ const CITY_MARKERS: CityMarkerConfig[] = [
     appearAt: 0.14,
     fadeOutAt: 1.04,
     sizeDesktop: 126,
-    sizeMobile: 78,
+    sizeMobile: 58,
   },
   {
     id: "bangkok",
@@ -65,8 +65,8 @@ const CITY_MARKERS: CityMarkerConfig[] = [
     anchorY: 0.75,
     desktopBoxRelX: 0.06,
     desktopBoxRelY: 0.56,
-    mobileBoxRelX: 0.24,
-    mobileBoxRelY: 1.16,
+    mobileBoxRelX: 0.22,
+    mobileBoxRelY: 1.14,
     driftX: 0.009,
     driftY: -0.008,
     driftFreq: 1.6,
@@ -74,7 +74,7 @@ const CITY_MARKERS: CityMarkerConfig[] = [
     appearAt: 0.24,
     fadeOutAt: 1.08,
     sizeDesktop: 132,
-    sizeMobile: 84,
+    sizeMobile: 66,
   },
   {
     id: "goa",
@@ -83,8 +83,8 @@ const CITY_MARKERS: CityMarkerConfig[] = [
     anchorY: 0.77,
     desktopBoxRelX: 0.88,
     desktopBoxRelY: 0.75,
-    mobileBoxRelX: 0.76,
-    mobileBoxRelY: 1.16,
+    mobileBoxRelX: 0.78,
+    mobileBoxRelY: 1.14,
     driftX: -0.007,
     driftY: -0.01,
     driftFreq: 1.8,
@@ -92,7 +92,7 @@ const CITY_MARKERS: CityMarkerConfig[] = [
     appearAt: 0.34,
     fadeOutAt: 1.1,
     sizeDesktop: 126,
-    sizeMobile: 78,
+    sizeMobile: 58,
   },
   {
     id: "milan",
@@ -102,7 +102,7 @@ const CITY_MARKERS: CityMarkerConfig[] = [
     desktopBoxRelX: 1.07,
     desktopBoxRelY: 0.45,
     mobileBoxRelX: 0.5,
-    mobileBoxRelY: -0.38,
+    mobileBoxRelY: -0.44,
     driftX: -0.006,
     driftY: 0.008,
     driftFreq: 1.65,
@@ -110,7 +110,7 @@ const CITY_MARKERS: CityMarkerConfig[] = [
     appearAt: 0.42,
     fadeOutAt: 1.09,
     sizeDesktop: 124,
-    sizeMobile: 76,
+    sizeMobile: 58,
   },
   {
     id: "zurich",
@@ -120,7 +120,7 @@ const CITY_MARKERS: CityMarkerConfig[] = [
     desktopBoxRelX: 0.2,
     desktopBoxRelY: 0.96,
     mobileBoxRelX: 0.22,
-    mobileBoxRelY: 1.42,
+    mobileBoxRelY: 1.56,
     driftX: 0.007,
     driftY: -0.007,
     driftFreq: 1.55,
@@ -128,7 +128,7 @@ const CITY_MARKERS: CityMarkerConfig[] = [
     appearAt: 0.5,
     fadeOutAt: 1.11,
     sizeDesktop: 124,
-    sizeMobile: 76,
+    sizeMobile: 60,
   },
   {
     id: "bern",
@@ -138,7 +138,7 @@ const CITY_MARKERS: CityMarkerConfig[] = [
     desktopBoxRelX: 0.54,
     desktopBoxRelY: 0.98,
     mobileBoxRelX: 0.78,
-    mobileBoxRelY: 1.42,
+    mobileBoxRelY: 1.56,
     driftX: -0.006,
     driftY: -0.008,
     driftFreq: 1.75,
@@ -146,7 +146,7 @@ const CITY_MARKERS: CityMarkerConfig[] = [
     appearAt: 0.58,
     fadeOutAt: 1.12,
     sizeDesktop: 120,
-    sizeMobile: 74,
+    sizeMobile: 58,
   },
 ];
 
@@ -795,7 +795,7 @@ export default function LoadingScreen({
                 }}
               >
                 <span
-                  className="text-center text-[11px] sm:text-[13px] md:text-[15px] tracking-[0.22em] uppercase text-[#ebe9ce]"
+                  className="text-center text-[8.5px] sm:text-[13px] md:text-[15px] tracking-[0.14em] sm:tracking-[0.22em] uppercase text-[#ebe9ce] px-1"
                   style={{
                     fontFamily: '"Inter", system-ui, sans-serif',
                     fontWeight: 500,

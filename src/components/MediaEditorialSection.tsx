@@ -18,19 +18,17 @@ export default function MediaEditorialSection({
       <div className="media-editorial-container">
         {/* Section Index / Eyebrow */}
         <div className="media-editorial-topline">
-          <p className="eyebrow">02 / THE JOURNAL · BLOGS &amp; DISPATCHES</p>
-          <span className="media-editorial-year">EST. 2018 · JOURNAL ISSUE</span>
+          <p className="eyebrow">02 / THE JOURNAL</p>
+          <span className="media-editorial-year hidden sm:inline">EST. 2018 · JOURNAL ISSUE</span>
         </div>
 
         {/* Top Header Row: Headline on Left, Editorial Note on Right */}
         <div className="media-editorial-header reveal">
           <div className="media-editorial-title-col">
             <h2 className="media-editorial-headline">
-              NOTES ON <em>Fashion</em>
+              <span className="sm:whitespace-nowrap">Notes on <em>Fashion</em></span>
               <br />
-              AND <em>Everything</em>
-              <br />
-              AROUND IT
+              <span className="sm:whitespace-nowrap">and <em>Everything</em> around it</span>
             </h2>
           </div>
           <div className="media-editorial-note-col">

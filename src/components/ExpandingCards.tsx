@@ -148,7 +148,9 @@ export const ExpandingCards = React.forwardRef<
       return { gridTemplateColumns: columns };
     } else {
       const rows = items
-        .map((_, index) => (index === activeIndex ? "4fr" : "1fr"))
+        .map((_, index) =>
+          index === activeIndex ? "minmax(320px, 5.5fr)" : "minmax(50px, 1fr)"
+        )
         .join(" ");
       return { gridTemplateRows: rows };
     }
@@ -161,7 +163,7 @@ export const ExpandingCards = React.forwardRef<
 
   return (
     <ul
-      className={`w-full max-w-7xl mx-auto grid gap-3 h-[620px] md:h-[520px] transition-[grid-template-columns,grid-template-rows] duration-500 ease-out select-none ${className || ""}`}
+      className={`w-full max-w-7xl mx-auto grid gap-2.5 md:gap-3 h-auto md:h-[520px] transition-[grid-template-columns,grid-template-rows] duration-500 ease-out select-none ${className || ""}`}
       style={{
         ...gridStyle,
         ...(isDesktop
@@ -176,14 +178,27 @@ export const ExpandingCards = React.forwardRef<
         return (
           <li
             key={item.id}
-            className={`group relative cursor-pointer overflow-hidden rounded-md border border-[#ebe9ce]/15 bg-[#3B0A10] text-[#ebe9ce] shadow-xl transition-all duration-300 md:min-w-[70px] min-h-0 min-w-0`}
-            onMouseEnter={() => handleInteraction(index)}
-            onFocus={() => handleInteraction(index)}
+            className={`group relative cursor-pointer overflow-hidden rounded-md border border-[#ebe9ce]/15 bg-black text-[#ebe9ce] shadow-xl transition-all duration-300 md:min-w-[70px] min-h-0 min-w-0`}
+            onPointerEnter={(e) => {
+              if (isDesktop && e.pointerType === "mouse") {
+                handleInteraction(index);
+              }
+            }}
             onClick={() => {
               if (isActive) {
                 navigateTo(CITY_ROUTE_MAP[item.id] || "/cities/bangkok");
               } else {
                 handleInteraction(index);
+              }
+            }}
+            onKeyDown={(e) => {
+              if (e.key === "Enter" || e.key === " ") {
+                e.preventDefault();
+                if (isActive) {
+                  navigateTo(CITY_ROUTE_MAP[item.id] || "/cities/bangkok");
+                } else {
+                  handleInteraction(index);
+                }
               }
             }}
             tabIndex={0}
@@ -195,16 +210,16 @@ export const ExpandingCards = React.forwardRef<
               alt={item.title}
               className={`absolute inset-0 h-full w-full object-cover transition-all duration-500 ease-out ${
                 isActive
-                  ? "scale-100 grayscale-0 brightness-95"
-                  : "scale-110 grayscale brightness-50 opacity-60 group-hover:opacity-80"
+                  ? "scale-100 grayscale-0 opacity-70"
+                  : "scale-110 grayscale brightness-50 opacity-50 group-hover:opacity-70"
               }`}
             />
 
-            {/* Subtle neutral contrast scrim only behind bottom text when active */}
+            {/* Black tint scrim for clean contrast */}
             <div className={`absolute inset-0 transition-opacity duration-300 ${
               isActive
-                ? "bg-gradient-to-t from-black/45 via-transparent to-transparent"
-                : "bg-black/25 group-hover:bg-black/10"
+                ? "bg-gradient-to-t from-black/55 via-black/25 to-black/15"
+                : "bg-black/35 group-hover:bg-black/20"
             }`} />
 
             {/* Inactive Vertical Spine Title (Desktop) */}
@@ -228,20 +243,19 @@ export const ExpandingCards = React.forwardRef<
 
             {/* Active Content Overlay */}
             <article
-              className={`absolute inset-0 flex flex-col justify-end p-5 md:p-7 transition-all duration-300 ${
+              className={`absolute inset-0 flex flex-col justify-end p-4 sm:p-5 md:p-7 transition-all duration-300 ${
                 isActive ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"
               }`}
             >
-              <div className="flex items-center gap-2 mb-5 text-xs font-medium tracking-[0.18em] uppercase text-[#ebe9ce]/85">
-                <span>{item.icon}</span>
+              <div className="flex items-center mb-2 md:mb-4 text-[10px] sm:text-xs font-medium tracking-[0.18em] uppercase text-[#ebe9ce]/90">
                 <span>{item.subtitle}</span>
               </div>
 
-              <h3 className="font-amsterdam text-3xl sm:text-4xl md:text-5xl text-[#ebe9ce] mb-5 leading-[1.8] py-1">
+              <h3 className="font-amsterdam text-2xl sm:text-3xl md:text-5xl text-[#ebe9ce] mb-2 md:mb-4 leading-[1.5] md:leading-[1.7] py-1">
                 {item.title}
               </h3>
 
-              <p className="max-w-md text-sm sm:text-base text-[#ebe9ce]/85 leading-relaxed font-serif font-normal">
+              <p className="max-w-md text-[13px] sm:text-sm md:text-base text-[#ebe9ce]/90 leading-snug md:leading-relaxed font-serif font-normal">
                 {item.description}
               </p>
 
@@ -251,7 +265,7 @@ export const ExpandingCards = React.forwardRef<
                   e.stopPropagation();
                   navigateTo(CITY_ROUTE_MAP[item.id] || "/cities/bangkok");
                 }}
-                className="mt-4 inline-flex items-center gap-2 self-start px-3.5 py-1.5 rounded-full border border-[#ebe9ce]/50 bg-[#3B0A10]/70 text-[10px] font-mono tracking-[0.2em] uppercase text-[#ebe9ce] hover:bg-[#ebe9ce] hover:text-[#3B0A10] transition-colors cursor-pointer"
+                className="mt-2.5 md:mt-3.5 inline-flex items-center gap-1.5 self-start px-3 py-1.5 rounded-full border border-[#ebe9ce]/50 bg-[#3B0A10]/80 text-[10.5px] sm:text-[11px] font-mono tracking-[0.14em] uppercase leading-tight text-[#ebe9ce] hover:bg-[#ebe9ce] hover:text-[#3B0A10] transition-colors cursor-pointer"
               >
                 Open City Index →
               </button>

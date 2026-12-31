@@ -83,7 +83,7 @@ export default function EditorialScrollHero({
             >
               {eyebrow}
             </p>
-            <h1 className="font-sans font-semibold uppercase tracking-[-0.035em] text-[#ebe9ce] text-3xl sm:text-5xl md:text-6xl lg:text-7xl leading-[1.04] [text-shadow:0_2px_20px_rgba(0,0,0,0.45)]">
+            <h1 className="font-sans font-semibold uppercase tracking-[-0.03em] text-[#ebe9ce] text-3xl sm:text-5xl md:text-6xl lg:text-7xl leading-[1.55] sm:leading-[1.6] [text-shadow:0_2px_20px_rgba(0,0,0,0.45)]">
               {headlineLines.slice(0, -2).map((line, i) => {
                 const start = 0.2 + i * 0.08;
                 const t = easeOutQuart(range(p, start, start + 0.16));
@@ -113,7 +113,7 @@ export default function EditorialScrollHero({
                     }}
                   >
                     <span>{leadWord}</span>
-                    <em className="font-amsterdam font-normal not-italic normal-case tracking-[0.015em] text-[0.68em] leading-[1.3] inline-block pl-3 sm:pl-4 align-baseline">
+                    <em className="font-amsterdam font-normal not-italic normal-case tracking-[0.015em] text-[0.62em] leading-[1.5] inline-block pl-3 sm:pl-4 pr-1 py-[0.1em] align-baseline">
                       {accentWord}
                     </em>
                   </span>

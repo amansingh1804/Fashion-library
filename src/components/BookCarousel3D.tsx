@@ -447,8 +447,8 @@ const CSS = `
   .bc-top-heading h2 {
     order: 2;
     font-size: clamp(36px, 10.5vw, 62px) !important;
-    line-height: 1.16 !important;
-    letter-spacing: -0.035em !important;
+    line-height: 1.55 !important;
+    letter-spacing: -0.03em !important;
   }
   .bc-city-index {
     display: none !important;
@@ -466,8 +466,8 @@ const CSS = `
 }
 .bc-top-heading h2 {
   font-size: clamp(40px, 5.8vw, 90px);
-  line-height: 1.24;
-  letter-spacing: -0.04em;
+  line-height: 1.65;
+  letter-spacing: -0.03em;
   font-weight: 600;
   margin: 0;
   color: #ebe9ce;
@@ -477,13 +477,14 @@ const CSS = `
   color: #ebe9ce;
   font-style: normal;
   text-transform: none;
-  font-family: 'Amsterdam', 'EB Garamond', cursive;
-  font-size: 0.68em;
-  line-height: 1.4;
+  font-family: 'Amsterdam 4', 'Amsterdam', 'EB Garamond', cursive;
+  font-size: 0.62em;
+  line-height: 1.5;
   letter-spacing: 0.015em;
   display: inline-block;
   margin-top: 0;
-  padding: 0 0.16em 0 0.28em;
+  padding: 0.12em 0.18em 0.12em 0.3em;
+  vertical-align: baseline;
 }
 .bc-city-index {
   text-align: right;

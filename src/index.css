@@ -1,6 +1,14 @@
 @import "tailwindcss";
 
 @font-face {
+  font-family: "Amsterdam 4";
+  src: local("Amsterdam Four"), local("Amsterdam 4"), url("/fonts/Amsterdam4.woff2") format("woff2"), url("/fonts/Amsterdam4.woff") format("woff"), url("/fonts/Amsterdam4.ttf") format("truetype"), url("/fonts/Amsterdam.woff") format("woff");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
   font-family: "Amsterdam";
   src: url("/fonts/Amsterdam.woff") format("woff");
   font-weight: 400;
@@ -12,7 +20,7 @@
   --font-sans: "Inter", system-ui, -apple-system, sans-serif;
   --font-serif: "EB Garamond", Georgia, serif;
   --font-mono: "Inter", system-ui, -apple-system, sans-serif;
-  --font-script: "Amsterdam", "EB Garamond", cursive;
+  --font-script: "Amsterdam 4", "Amsterdam", "EB Garamond", cursive;
 }
 
 :root {
@@ -73,12 +81,13 @@ a {
 }
 
 .font-amsterdam {
-  font-family: "Amsterdam", "EB Garamond", cursive !important;
+  font-family: "Amsterdam 4", "Amsterdam", "EB Garamond", cursive !important;
   font-style: normal !important;
   font-weight: 400 !important;
   text-transform: none !important;
   letter-spacing: 0.015em !important;
   line-height: 1.85;
+  padding-block: 0.08em;
 }
 
 .eyebrow {
@@ -567,7 +576,7 @@ em {
   font-family: "Inter", system-ui, sans-serif;
   font-size: 26px;
   font-weight: 600;
-  line-height: 1.35;
+  line-height: 1.7;
   letter-spacing: -0.02em;
   text-transform: uppercase;
   color: #3B0A10;
@@ -575,15 +584,15 @@ em {
 
 .book-toc-title em {
   color: #3B0A10;
-  font-family: "Amsterdam", "EB Garamond", cursive;
+  font-family: "Amsterdam 4", "Amsterdam", "EB Garamond", cursive;
   font-style: normal;
   font-weight: 400;
   text-transform: none;
-  font-size: 0.92em;
-  line-height: 1.35;
+  font-size: 0.72em;
+  line-height: 1.5;
   display: inline-block;
-  padding-left: 0.3em;
-  padding-right: 0.15em;
+  padding: 0.1em 0.18em 0.1em 0.34em;
+  vertical-align: baseline;
 }
 
 .book-close-btn {
@@ -983,8 +992,8 @@ main,
 .footer h2 {
   font-family: "Inter", system-ui, sans-serif;
   font-size: clamp(38px, 5.5vw, 88px);
-  line-height: 1.25;
-  letter-spacing: -0.04em;
+  line-height: 1.65;
+  letter-spacing: -0.03em;
   font-weight: 600;
   margin: 22px 0 0;
 }
@@ -995,16 +1004,17 @@ main,
 .faq h2 em,
 .footer h2 em {
   color: #ebe9ce;
-  font-family: "Amsterdam", "EB Garamond", cursive;
+  font-family: "Amsterdam 4", "Amsterdam", "EB Garamond", cursive;
   font-style: normal;
   font-weight: 400;
   text-transform: none;
   letter-spacing: 0.015em;
-  font-size: 0.66em;
-  line-height: 1.75;
+  font-size: 0.62em;
+  line-height: 1.5;
   display: inline-block;
-  margin-top: 0.34em;
-  padding: 0.14em 0.2em 0.14em 0.08em;
+  margin-top: 0;
+  padding: 0.12em 0.2em 0.12em 0.22em;
+  vertical-align: baseline;
 }
 
 .section-intro>p {
@@ -2150,7 +2160,7 @@ main,
 
 .media-editorial-headline em {
   color: #ebe9ce;
-  font-family: "Amsterdam", "EB Garamond", cursive;
+  font-family: "Amsterdam 4", "Amsterdam", "EB Garamond", cursive;
   font-weight: 400;
   font-style: normal;
   text-transform: none;
@@ -2159,6 +2169,7 @@ main,
   line-height: 1.5;
   display: inline-block;
   padding: 0.15em 0.18em 0.15em 0.38em;
+  vertical-align: baseline;
 }
 
 .media-editorial-note-col {
